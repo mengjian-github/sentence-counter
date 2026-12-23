@@ -57,18 +57,18 @@ async function verifyStripeSignature(secret, payload, header) {
   return diff === 0;
 }
 
-/** POST /api/_site/contact — rate-limited (10/hour/IP) insert, 201 {ok:true}. */
+/** POST /api/_site/contact — rate-limited (10/hour/IP) insert, 200 {ok:true}. */
 async function handleContact(request, env) {
   let payload;
   try {
     payload = await request.json();
   } catch {
-    return json({ error: "invalid_body" }, 400);
+    return json({ error: "invalid_request" }, 400);
   }
   const email = typeof payload?.email === "string" ? payload.email.trim() : "";
   const message = typeof payload?.message === "string" ? payload.message.trim() : "";
-  if (!email || !message) return json({ error: "missing_fields" }, 400);
-  if (email.length > 320 || message.length > 5000) return json({ error: "too_long" }, 400);
+  if (!message) return json({ error: "invalid_request" }, 400);
+  if (email.length > 320 || message.length > 5000) return json({ error: "invalid_request" }, 400);
 
   const db = env.DB;
   if (!db) return json({ error: "storage_unavailable" }, 503);
@@ -80,7 +80,7 @@ async function handleContact(request, env) {
     .bind(ip, now - 3600)
     .first();
   const used = row && typeof row.n === "number" ? row.n : 0;
-  if (used >= 10) return json({ error: "rate_limit_exceeded" }, 503);
+  if (used >= 10) return json({ error: "rate_limit_exceeded" }, 429);
 
   const id = crypto.randomUUID();
   await db
@@ -90,7 +90,7 @@ async function handleContact(request, env) {
     .bind(id, email, message, ip, now)
     .run();
 
-  return json({ ok: true }, 201);
+  return json({ ok: true });
 }
 
 /**
@@ -108,46 +108,33 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/auth/google/start") {
-    if (isBrowser(request)) return redirect(`${url.origin}/?sign_in=google_auth_not_configured`);
+    if (isBrowser(request)) return redirect("/?sign_in=google_auth_not_configured");
     return json({ error: "google_auth_not_configured" }, 409);
   }
 
-  if (path === "/api/auth/google/callback") return redirect(`${url.origin}/`);
+  if (path === "/api/auth/google/callback") return redirect("/");
 
   if (path === "/api/auth/me") return json({ signed_in: false, email: null, plan: "free" });
 
   if (path === "/api/auth/logout" && method === "POST") return json({ ok: true });
 
   if (path === "/api/pay/plan") {
-    return json({
-      signed_in: false,
-      signedIn: false,
-      plan: "free",
-      ready: false,
-      limits: { documents_compared: 1 },
-    });
-  }
-
-  if (path === "/api/pay/status") {
-    const mode = paymentMode(env);
-    return json({
-      keysBound: mode !== null,
-      mode: mode === null ? "setup" : mode,
-      project: env.SHIPSITE_PROJECT_ID || null,
-      products: {},
-    });
+    // Free tier is what every caller gets while the payment keys are absent.
+    return json({ plan: "free", limits: { documents_compared: 1 } });
   }
 
   // Sales are not open on this launch (free-first): nothing to buy today.
   if (path === "/api/pay/checkout") return json({ error: "checkout_not_available" }, 409);
 
-  if (path === "/api/pay/return") return redirect(`${url.origin}/pricing/`);
+  if (path === "/api/pay/return") return redirect("/pricing/");
 
   if (path === "/api/pay/portal") return json({ error: "portal_not_available" }, 409);
 
   if (path === "/api/pay/webhook") {
     const secret = env.PAYMENT_WEBHOOK_SECRET;
-    if (!secret) return json({ received: true });
+    // No signing secret on the Worker yet (free-first, no webhook registered):
+    // an unverifiable signature is a bad signature — 400, never a silent grant.
+    if (!secret) return json({ error: "bad_signature" }, 400);
     const body = await request.text();
     const signature = request.headers.get("stripe-signature") || "";
     const valid = await verifyStripeSignature(secret, body, signature);

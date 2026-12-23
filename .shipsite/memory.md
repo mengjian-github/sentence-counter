@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-23 · Maker chose build_backend: Replace the starter worker.mjs with the site's own Worker implementing the approved backend contract in backend-contract.md in full: serve the built pages AND e — why: The build check's only finding is the sandbox backend floor: the engineer's session ended on the runner after command 187 with worker.mjs never replaced, so the tree still ships the starter Worker while the plan declares WORKER_REQUIRED. Th (from run_2ea4ae78-161)
 
 ## Open issues
 _(none yet)_

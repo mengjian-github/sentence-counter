@@ -22,7 +22,7 @@ import * as React from "react";
 import { OfferCard, LimitCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 
 type PlanResponse =
-  | { signedIn: false; plan: "none"; ready: boolean }
+  | { signedIn: false; plan: "none"; ready: boolean; remaining?: number }
   | { signedIn: true; plan: "free" | "pro" | "pro-annual"; ready: boolean; planLabel?: string; remaining?: number; periodEnd?: string }
   | { error: string };
 
@@ -35,8 +35,8 @@ type Props = {
   /** What the result is worth behind this card. */
   title: string;
   bullets: string[];
-  /** "result" renders the strong card at the result; "export" at export. */
-  moment: "result" | "export";
+  /** "result" renders the strong card at the result; "export" at export; "limit" the free-plan limit card. */
+  moment: "result" | "export" | "limit";
   /** Which free allowance this card names, when the card shows that limit. */
   limitLabel: string;
   /** Optional experiment marking, forwarded to the card. */

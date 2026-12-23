@@ -106,7 +106,9 @@ export function ContactPage({ content }: NativeRouteProps) {
           {s.items?.length ? (
             <ul>
               {s.items.map((it) => (
-                <li key={it}>{it}</li>
+                <li key={it.title}>
+                  <strong>{it.title}</strong> {it.body}
+                </li>
               ))}
             </ul>
           ) : null}

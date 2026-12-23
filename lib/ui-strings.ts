@@ -3,7 +3,7 @@
 
 export type UiLanguage = "en" | "zh" | "es" | "fr" | "de";
 
-type UiStrings = {
+export type UiStrings = {
   skipToContent: string;
   brandTagline: string;
   // Tool — controls
