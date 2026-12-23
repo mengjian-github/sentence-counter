@@ -1,0 +1,48 @@
+{
+  "title": "Contact Sentence Counter",
+  "description": "Write to Sentence Counter about a wrong result, a missing feature, a paid plan or a privacy request. Messages go through the form on this page.",
+  "h1": "Contact Sentence Counter",
+  "heroText": "Write to us from this page. Use the message form below, say what you were doing and what you expected, and we read every message.",
+  "ctas": [
+    {
+      "label": "Write a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "write",
+      "title": "What to write about",
+      "body": "",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say which text you added (or the part of it) and what figure you expected. The input and the expected result are what we need to check a count."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you were trying to do and what the tool did instead. A specific example is easier to act on than a general request."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Include the date of the charge and the plan you see on your account. That lets us find the payment without asking you for more."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and which device or account it relates to. Requests about your own data are handled under the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot rewrite, proofread or correct your text for you, and we cannot promise a score, a grade or a result for a piece of writing. The counters and the readability estimate are figures computed from what you type, not judgements about your work."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Sentence Counter"
+  }
+}

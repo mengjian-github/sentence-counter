@@ -1,0 +1,105 @@
+{
+  "title": "Custom Text Reports — Sentence Counter (Pro)",
+  "description": "Build a custom text report from your own writing sample: pick the sections you need, get sentence and readability figures in one document.",
+  "h1": "Custom Text Reports",
+  "heroText": "A Pro tool for writers who need more than one number. Add your text, choose the sections the report should cover, and Sentence Counter builds a report you can keep with your draft.",
+  "ctas": [
+    {
+      "label": "Try the counter",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "about",
+      "title": "What a custom report covers",
+      "body": "Paste or load a text file in the editor, pick the sections you need, and Sentence Counter returns a single report with those figures in it. A report can carry sentence count and average sentence length, word and paragraph totals, character count with and without spaces, long sentences over your chosen word threshold, and the Flesch Reading Ease estimate with the inputs behind it. Each figure comes from your own text, and each is labelled as a count or an estimate so nobody has to guess which is which.",
+      "items": [
+        {
+          "title": "Counts you can check",
+          "body": "Sentence, word, paragraph and character counts appear as plain figures with their inputs, so a reader can verify a number against the text."
+        },
+        {
+          "title": "Long sentences in context",
+          "body": "Sentences above your word threshold are listed in the order they appear, each shown with the sentence itself so you can find it again in your draft."
+        },
+        {
+          "title": "Readability estimate",
+          "body": "The Flesch Reading Ease score and grade level come from sentence, word and syllable counts, and the report says an estimate is not a proof of quality."
+        },
+        {
+          "title": "Counts versus checkers",
+          "body": "A report carries figures. Checks that flag sentences by pattern, such as the passive voice checker, stay on their own pages, so a report never presents a heuristic as a fact."
+        },
+        {
+          "title": "Your choice of sections",
+          "body": "Only the sections you select are included, which keeps a report short when you need two figures and long when you need a full review."
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": "How the report is built",
+      "body": "",
+      "steps": [
+        {
+          "title": "Add your text",
+          "body": "Type in the editor or load a local file. The text stays in your browser while you work."
+        },
+        {
+          "title": "Choose the sections",
+          "body": "Select the parts of the report you want and set the word threshold for long sentences. The default is 25 words."
+        },
+        {
+          "title": "Read and keep the report",
+          "body": "Open the finished report, check each figure against your text, then export it as a file you can keep with your draft."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions about reports",
+      "body": "The answers below cover what a report can carry, how it is exported, and what happens to the text you add."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does a custom report include?",
+      "answer": "Whatever sections you choose: sentence and word counts, paragraph and character counts, long sentences over your threshold, and the Flesch estimate with its inputs. The report is built from the text you add, so every figure can be checked against the original."
+    },
+    {
+      "question": "Can I export a report?",
+      "answer": "Yes. A finished report can be exported as a file you keep with your draft, and a copy of the summary can be put on the clipboard."
+    },
+    {
+      "question": "Do I need an account to use the counter?",
+      "answer": "No. The free counter runs without signing in and without paid calls. A report is part of the [Pro plan](/pricing/), which adds reports and document comparison."
+    },
+    {
+      "question": "Is the Flesch score in a report a fact about my writing?",
+      "answer": "It is an estimate from sentence length, word length and syllable counts. It is useful for comparing two drafts of the same kind of text, and it does not judge content, clarity or correctness."
+    },
+    {
+      "question": "What happens to the text I add?",
+      "answer": "It is read in your browser and is not uploaded to a server while you work. See the [privacy policy](/privacy/) for what the site stores."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Custom Text Reports",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "7",
+      "priceCurrency": "USD"
+    }
+  }
+}

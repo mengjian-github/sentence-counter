@@ -1,0 +1,54 @@
+{
+  "title": "Privacy Policy — Sentence Counter",
+  "description": "What Sentence Counter collects, what it does not collect, and how to ask for your data to be deleted. Your text is read in your browser and is not uploaded.",
+  "h1": "Privacy Policy",
+  "heroText": "Your text is read in your browser while you count it. This policy says what the site does store, what it never collects, and how to ask for a copy or a deletion.",
+  "ctas": [
+    {
+      "label": "Ask about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "text",
+      "title": "Your text",
+      "body": "Text you paste, type or load from a local file is read in your browser. It is not uploaded to a server while you count it, and it is not sent to any analytics or advertising service. Nothing about your sentences, words or characters leaves the page during a count."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as that a count ran and how long it took) and never the text, the file name or the file itself."
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts and payment",
+      "body": "An account is only needed for Pro. When you sign in, the site keeps the mapping between your sign-in and your plan so your entitlements follow you between devices. Card payments are handled by Stripe, which receives the details it needs to process the charge. The site does not store your card number."
+    },
+    {
+      "id": "rights",
+      "title": "Your choices",
+      "body": "",
+      "items": [
+        {
+          "title": "A copy of your data",
+          "body": "Ask through the contact page at /contact/ and we will send what the site holds about your account."
+        },
+        {
+          "title": "Deletion",
+          "body": "Ask through the same form and we will delete your account data. Counts you ran without an account were never stored, so there is nothing to remove from them."
+        },
+        {
+          "title": "Questions about this policy",
+          "body": "The terms at /terms/ cover use of the site; this page covers data. Write through the form if the two seem to conflict."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy"
+  }
+}

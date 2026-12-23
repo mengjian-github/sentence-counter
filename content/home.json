@@ -1,0 +1,190 @@
+{
+  "title": "Sentence Counter — Count Sentences, Words & Characters Online",
+  "description": "Count sentences, words, characters and paragraphs free in your browser. Every sentence numbered with length bars, a long-sentence filter, and copy or CSV export.",
+  "h1": "Sentence Counter",
+  "heroText": "Paste or type English text and see the sentence count, word count, characters with and without spaces, paragraph count and average words per sentence immediately. Free, no sign-up: everything runs in your browser and nothing you type is uploaded. Every sentence gets a number, and a Flesch Reading Ease estimate shows how easy the text reads.",
+  "ctas": [
+    {
+      "label": "Count sentences now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "How the counting tool works",
+      "body": "Type, paste, or load a local .txt file and the counts update as you work. Each result links back to your text, so a number is never detached from the sentence it came from.",
+      "items": [
+        {
+          "title": "Numbered sentences with length bars",
+          "body": "Every sentence gets a number and a sentence length bar showing its word count. Click a bar to jump to that sentence in the text, or click a sentence to see its bar."
+        },
+        {
+          "title": "Long-sentence filter",
+          "body": "Set your own word threshold, 25 words by default. Sentences above it are highlighted where they sit in your text, so you can shorten them in context."
+        },
+        {
+          "title": "A sample, undo and reset",
+          "body": "\"Try a sample\" fills a short example text so you can see the tool work before pasting your own. Undo steps back; reset clears everything."
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "How the count is decided",
+      "body": "A sentence counter is only as trustworthy as its boundary rules and its honesty about estimates. Here is exactly how this one counts, with worked examples you can verify in the tool above.",
+      "items": [
+        {
+          "title": "Sentence boundary rules",
+          "body": "A sentence ends at a period, question mark or exclamation point, but abbreviations like Dr., initials like J. K., decimals like $3.50, links, quoted speech, ellipses and punctuation clusters do not end one. Trailing fragments without final punctuation still count."
+        },
+        {
+          "title": "A reading-level estimate, not a grade",
+          "body": "The Flesch Reading Ease estimate scores text from 0 to 100 using average sentence length and average syllables per word, and the formula inputs are shown beside the result. It is labeled as an estimate, and very short texts trigger a warning because the score is not stable on a few sentences. The formula dates back to Rudolf Flesch's 1948 test, which is [still the standard readability yardstick](https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests) bundled into word processors today."
+        },
+        {
+          "title": "Copy the summary or export CSV",
+          "body": "Copy the full statistics summary, or export a sentence-by-sentence table as a CSV file. Cells that start with characters spreadsheets treat as formulas are escaped, so =SUM(...) style input opens as text."
+        },
+        {
+          "title": "Private by design",
+          "body": "The counting runs entirely in your browser. Your text never leaves your device, there is no account to create, and no analytics sees what you paste. The [privacy policy](/privacy/) spells this out."
+        }
+      ],
+      "table": {
+        "caption": "Worked boundary examples",
+        "columns": [
+          "Input",
+          "Sentences"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Dr. Kim paid $3.50. Did it work? Yes!",
+              "3"
+            ],
+            "status": "working",
+            "recordKey": "boundary-example-payment",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "(an empty input)",
+              "0"
+            ],
+            "status": "working",
+            "recordKey": "boundary-example-empty",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "J. K. Rowling published it in 1997.",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "boundary-example-initials",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Wait... really?",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "boundary-example-ellipsis",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "https://sentence-counter.com loads fast.",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "boundary-example-link",
+            "observedAt": "2026-12-28"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this sentence counter free?",
+      "answer": "Yes. Every counting feature on this page is free and needs no account: sentence, word and character counts, paragraph count, the length bars, the long-sentence filter and the reading-level estimate. A Pro plan exists only for multi-document work, and its features are listed on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "What languages does it count?",
+      "answer": "The tool is built for English. Its sentence boundary rules, word splitting and syllable estimates are tuned to English punctuation and spelling, so counts in other languages can come out wrong. If a result looks off even for English, tell us through the [contact form](/contact/) with your input and the count you expected."
+    },
+    {
+      "question": "What does Pro add?",
+      "answer": "Two things the free page does not do. [Compare Documents](/compare-documents/) puts up to five documents side by side so you can see which one is longest or hardest to read, and [Custom Reports](/custom-reports/) builds a repeatable statistics report you can hand in or share. The free counter on this page keeps everything it does today."
+    },
+    {
+      "question": "Can I load a file instead of pasting?",
+      "answer": "Yes. The tool opens a local .txt file directly, and it reads the file in your browser the same way it reads pasted text, so the file is not uploaded anywhere. Formats other than plain text are not supported yet; copy the text out of a .docx or PDF and paste it instead."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sentence Counter",
+        "url": "https://sentence-counter.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (browser-based)",
+        "description": "Free browser-based sentence counter for English text: sentence, word and character counts, paragraph count, numbered sentences with length bars, a long-sentence filter and a Flesch Reading Ease estimate.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this sentence counter free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every counting feature on this page is free and needs no account: sentence, word and character counts, paragraph count, the length bars, the long-sentence filter and the reading-level estimate. A Pro plan exists only for multi-document work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What languages does it count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool is built for English. Its sentence boundary rules, word splitting and syllable estimates are tuned to English punctuation and spelling, so counts in other languages can come out wrong."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Pro add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compare Documents puts up to five documents side by side, and Custom Reports builds a repeatable statistics report you can hand in or share. The free counter keeps everything it does today."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I load a file instead of pasting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool opens a local .txt file directly and reads it in your browser, so the file is not uploaded anywhere. Formats other than plain text are not supported yet."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

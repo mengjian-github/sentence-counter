@@ -1,0 +1,49 @@
+{
+  "title": "Terms of Service — Sentence Counter",
+  "description": "The terms for using Sentence Counter: what the site provides, what it does not promise, and how billing and cancellations work.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover using Sentence Counter and paying for Pro. They set out what the site provides, what it does not promise, and how billing and cancellation work.",
+  "ctas": [
+    {
+      "label": "Read the plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the site",
+      "body": "The counters and the readability estimate run in your browser on the text you provide. The site gives figures computed from that text and does not claim to judge, correct or improve your writing. You are responsible for the text you add and for keeping a copy of anything you want to keep."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and cancellation",
+      "body": "Pro is billed monthly or yearly at the price shown on the pricing page. You can cancel at any time from your account settings; the plan stays active until the end of the period you paid for. Refunds are handled case by case through the [contact page](/contact/), and the [pricing page](/pricing/) lists what each plan includes."
+    },
+    {
+      "id": "scope",
+      "title": "What these terms cover",
+      "body": "",
+      "items": [
+        {
+          "title": "Availability",
+          "body": "The site may change or be unavailable at times. Figures are provided as they are, and the site is not liable for decisions made from them."
+        },
+        {
+          "title": "Your content",
+          "body": "You keep your rights to the text you add. The site does not use it for anything except showing you the count."
+        },
+        {
+          "title": "Questions",
+          "body": "Anything not covered here can be raised through the [contact page](/contact/), and data questions are answered under the [privacy policy](/privacy/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service"
+  }
+}

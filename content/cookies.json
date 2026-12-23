@@ -1,0 +1,65 @@
+{
+  "title": "Cookie Policy — Sentence Counter",
+  "description": "Which cookies Sentence Counter sets: essential cookies for sign-in and payments only. Your text stays in your browser. Read the full policy.",
+  "h1": "Cookie Policy",
+  "heroText": "This page lists every cookie Sentence Counter sets, why it exists, and how long it stays. The counting tool itself runs in your browser and sets no cookie at all.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "essential-only",
+      "title": "Essential cookies only",
+      "body": "Sentence Counter sets only the cookies the site needs to work. It runs no advertising cookies, no cross-site tracking cookies and no social media cookies. A cookie set by this site is never shared with an advertiser.",
+      "items": [
+        {
+          "title": "Session cookie",
+          "body": "Keeps you signed in after you choose to sign in. It lasts until you sign out or close your session. Without it, sign-in simply will not stick."
+        },
+        {
+          "title": "Entitlement cookie",
+          "body": "Records that your browser holds an active Pro plan, so the Compare Documents and Custom Reports pages know what your plan allows. It is set only after a purchase."
+        },
+        {
+          "title": "Payment cookie",
+          "body": "Payments are processed by Stripe. When you reach checkout, Stripe may set cookies on its own pages under its own privacy policy. This site never reads them."
+        }
+      ]
+    },
+    {
+      "id": "what-we-dont-do",
+      "title": "What the site does not store",
+      "body": "Nothing you paste, type or load is uploaded or written to a cookie. Sentence counting, word count, paragraph count and the sentence length bars are all computed on your device. A Pro document comparison sends your documents to the server only when you run one, and they are used for that comparison alone."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "You can block or delete cookies in any browser's settings. Blocking essential cookies breaks sign-in and checkout but leaves the free counting tool fully working, because the free tool sets no cookie in the first place."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you use Google Analytics or similar trackers?",
+      "answer": "No. The site ships no analytics script that reports your browsing elsewhere, so no analytics cookies are set. Server logs keep only the technical records needed to run and secure the site."
+    },
+    {
+      "question": "Does using the counter on my college essay set any cookie?",
+      "answer": "No. Checking a draft such as your Common App essay sets nothing: the count, the word count and the long sentence highlights happen in your browser with no cookie involved."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy — Sentence Counter",
+    "url": "https://sentence-counter.com/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sentence Counter",
+      "url": "https://sentence-counter.com/"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+ "collection": "counting-rules-dataset",
+ "observedAt": "2026-12-23T14:00:32.584Z",
+ "recordCount": 12,
+ "records": [
+  {
+   "name": "College Admission Essay / Personal Statement",
+   "fields": {
+    "recommended-word-character-count": "500 – 650 words",
+    "typical-reading-time": "2 – 3 minutes"
+   },
+   "sourceUrl": "https://wordcounter.wiki/Counting_Rules_Dataset"
+  },
+  {
+   "name": "Standard Academic Essay / Term Paper",
+   "fields": {
+    "recommended-word-character-count": "1,500 – 3,000 words",
+    "typical-reading-time": "7 – 15 minutes"
+   },
+   "sourceUrl": "https://wordcounter.wiki/Counting_Rules_Dataset"
+  },
+  {
+   "name": "SEO Long-Form Blog Post / Guide",
+   "fields": {
+    "recommended-word-character-count": "1,500 – 2,500 words",
+    "typical-reading-time": "8 – 12 minutes"
+   },
+   "sourceUrl": "https://wordcounter.wiki/Counting_Rules_Dataset"
+  },
+  {
+   "name": "Short Story / Flash Fiction",
+   "fields": {
+    "recommended-word-character-count": "1,000 – 5,000 words",
+    "typical-reading-time": "5 – 25 minutes"
+   },
+   "sourceUrl": "https://wordcounter.wiki/Counting_Rules_Dataset"
+  },
+  {
+   "name": "X (formerly Twitter) Post Limit",
+   "fields": {
+    "recommended-word-character-count": "280 characters",
+    "typical-reading-time": "< 15 seconds"
+   },
+   "sourceUrl": "https://wordcounter.wiki/Counting_Rules_Dataset"
+  },
+  {
+   "name": "Instagram Caption Limit",
+   "fields": {
+    "recommended-word-character-count": "2,200 characters (~300 words)",
+    "typical-reading-time": "1 – 2 minutes"
+   },
+   "sourceUrl": "https://wordcounter.wiki/Counting_Rules_Dataset"
+  },
+  {
+   "name": "LinkedIn Post Limit",
+   "fields": {
+    "recommended-word-character-count": "3,000 characters (~500 words)",
+    "typical-reading-time": "2 – 3 minutes"
+   },
+   "sourceUrl": "https://wordcounter.wiki/Counting_Rules_Dataset"
+  },
+  {
+   "name": "Meta description",
+   "fields": {
+    "55-words": "≈ 25 words",
+    "280-character-hard-limit": "~160 characters before display truncation"
+   },
+   "sourceUrl": "https://wordcount.com/"
+  },
+  {
+   "name": "College application essay (US)",
+   "fields": {
+    "55-words": "250–650 words",
+    "280-character-hard-limit": "Common App limit 650 — US-specific"
+   },
+   "sourceUrl": "https://wordcount.com/"
+  },
+  {
+   "name": "Blog post",
+   "fields": {
+    "55-words": "800–1,500 words",
+    "280-character-hard-limit": "long-form 2,000+"
+   },
+   "sourceUrl": "https://wordcount.com/"
+  },
+  {
+   "name": "Novel",
+   "fields": {
+    "55-words": "70,000–100,000 words",
+    "280-character-hard-limit": "novella 20,000–50,000"
+   },
+   "sourceUrl": "https://wordcount.com/"
+  },
+  {
+   "name": "Keyword density ×1 ×2 ×3",
+   "fields": {
+    "word": "Start typing to see keyword density",
+    "count": "Start typing to see keyword density",
+    "density": "Start typing to see keyword density"
+   },
+   "sourceUrl": "https://wordcount.com/"
+  }
+ ]
+}
