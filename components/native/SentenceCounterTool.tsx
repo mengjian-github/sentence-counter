@@ -370,7 +370,7 @@ export function SentenceCounterTool({
           ) : null}
 
           {r.sentences.length > 0 ? (
-            <div className="sc-sentence-list" data-tool-output="sentence-bars" aria-label="Sentences by length">
+            <div role="group" className="sc-sentence-list" data-tool-output="sentence-bars" aria-label="Sentences by length">
               <h3 className="sc-result-h">Every sentence, numbered</h3>
               <ol>
                 {r.sentences.map((s) => (
@@ -398,8 +398,14 @@ export function SentenceCounterTool({
           {offerIsShowable(offer) ? (
             <OfferCard
               moment="result"
-              id="sentence-count-result"
               offer={offer}
+              title="See what Pro includes"
+              bullets={[
+                "Compare two documents side by side",
+                "Build a custom text report",
+                "Export every count as CSV or PDF",
+              ]}
+              workaround="Trim the text and count again."
             />
           ) : null}
         </div>

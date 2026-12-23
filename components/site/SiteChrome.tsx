@@ -63,7 +63,7 @@ export function SiteHeader({
           ))}
         </nav>
         <div className="sc-menu-account">
-          <Link className="sc-header-cta" href="/pricing/" onClick={close}>{t.navPricing}</Link>
+          <Link className="sc-header-cta" href="/pricing/" onClick={close}>{t.offerBullets[0]}</Link>
         </div>
       </div>
     </header>

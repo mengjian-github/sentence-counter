@@ -3,7 +3,7 @@
 
 export type UiLanguage = "en" | "zh" | "es" | "fr" | "de";
 
-type UiStrings = {
+export type UiStrings = {
   skipToContent: string;
   brandTagline: string;
   // Tool — controls
@@ -43,6 +43,7 @@ type UiStrings = {
   notAFile: string;
   // Footer / chrome
   footerNote: string;
+  navPricing: string;
   menuOpen: string;
   menuClose: string;
   // Paywall cards
@@ -96,6 +97,7 @@ const strings: Record<UiLanguage, UiStrings> = {
     emptyInput: "Add some text to count.",
     notAFile: "That is not a text file. Try a .txt or .md file, or paste your text.",
     footerNote: "Counts run in your browser. Nothing is uploaded.",
+    navPricing: "Pricing",
     menuOpen: "Open menu",
     menuClose: "Close menu",
     waitOfferTitle: "Waiting on your count?",
@@ -146,6 +148,7 @@ const strings: Record<UiLanguage, UiStrings> = {
     emptyInput: "先添加要统计的文本。",
     notAFile: "这不是文本文件。试试 .txt 或 .md 文件，或直接粘贴文本。",
     footerNote: "统计在浏览器中完成，不上传任何内容。",
+    navPricing: "定价",
     menuOpen: "打开菜单",
     menuClose: "关闭菜单",
     waitOfferTitle: "统计还在进行？",
@@ -196,6 +199,7 @@ const strings: Record<UiLanguage, UiStrings> = {
     emptyInput: "Añade texto para contar.",
     notAFile: "Eso no es un archivo de texto. Prueba un .txt o .md, o pega tu texto.",
     footerNote: "El conteo se hace en tu navegador. No se sube nada.",
+    navPricing: "Precios",
     menuOpen: "Abrir menú",
     menuClose: "Cerrar menú",
     waitOfferTitle: "Esperando tu conteo?",
@@ -246,6 +250,7 @@ const strings: Record<UiLanguage, UiStrings> = {
     emptyInput: "Ajoutez du texte à compter.",
     notAFile: "Ce n'est pas un fichier texte. Essayez un .txt ou .md, ou collez votre texte.",
     footerNote: "Le compte se fait dans votre navigateur. Rien n'est envoyé.",
+    navPricing: "Tarifs",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
     waitOfferTitle: "Attente sur votre compte ?",
@@ -296,6 +301,7 @@ const strings: Record<UiLanguage, UiStrings> = {
     emptyInput: "Text zum Zählen hinzufügen.",
     notAFile: "Das ist keine Textdatei. Versuchen Sie eine .txt- oder .md-Datei oder fügen Sie Ihren Text ein.",
     footerNote: "Die Zählung läuft in Ihrem Browser. Nichts wird hochgeladen.",
+    navPricing: "Preise",
     menuOpen: "Menü öffnen",
     menuClose: "Menü schließen",
     waitOfferTitle: "Warten auf Ihre Zählung?",

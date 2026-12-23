@@ -43,7 +43,7 @@ export type PageCta = {
 // pixels are the evidence, so it renders whole ("contain") instead of being
 // cropped or upscaled to a decorative frame. Absent fit also contains —
 // forcing cover + a 16:9 box pixelated Fortnite OG art (2026-08-24).
-export type PageImage = { src: string; alt: string; caption?: string; credit?: string; sourceUrl?: string; fit?: "cover" | "contain" };
+export type PageImage = { src: string; alt: string; description?: string; caption?: string; credit?: string; sourceUrl?: string; fit?: "cover" | "contain" };
 
 export type PageTable = {
   caption?: string;

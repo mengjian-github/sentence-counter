@@ -1,3 +1,5 @@
+"use client";
+
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Section } from "@/components/native/Sections";
@@ -106,7 +108,9 @@ export function ContactPage({ content }: NativeRouteProps) {
           {s.items?.length ? (
             <ul>
               {s.items.map((it) => (
-                <li key={it}>{it}</li>
+                <li key={it.title}>
+                  <strong>{it.title}</strong> {it.body}
+                </li>
               ))}
             </ul>
           ) : null}
