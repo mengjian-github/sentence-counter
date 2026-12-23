@@ -1,0 +1,93 @@
+{
+  "title": "Refund & Cancellation Policy — Sentence Counter",
+  "description": "Refund and cancellation terms for Sentence Counter Pro: a 14-day refund on your first charge of each plan, and cancel anytime.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "Pro plans are billed in advance, and the terms below say exactly when money comes back. If the numbers on this page and your receipt ever disagree, write to us through the contact page and we will sort it out.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "refund-window",
+      "title": "14-day refund on your first charge",
+      "body": "Your first charge for each plan — monthly Pro at $7 a month or yearly Pro at $60 a year — carries a 14-day refund window. Write to us through the contact form within 14 days of that charge and the full amount is refunded to your original payment method. One refund per plan per customer; it is there for a genuine first look, not for repeat refunds."
+    },
+    {
+      "id": "after-window",
+      "title": "Cancelling after the first 14 days",
+      "body": "Cancel whenever you like and your plan simply stops renewing. You keep Pro for the rest of the period you paid for, including all limits on your plan: 5 documents per comparison, 100 comparisons a month and 100 custom reports a month. The remainder of a period is not refunded after the first-14-day window, because the plan has been delivered.",
+      "items": [
+        {
+          "title": "What cancellation keeps",
+          "body": "Your paid limits run to the end of the current billing period, then the plan lapses. Nothing is deleted; your access just ends when the period does."
+        },
+        {
+          "title": "What you lose access to",
+          "body": "When the period ends, the multi-document comparison and custom report builder stop, and the site returns to the free counting tool, which was never gated."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Open the contact page and send a message through the form. Include the email address you paid with, the date of the charge and a sentence or two about what did not work for you. Refunds go back to the original payment method through Stripe, usually within 5 business days of approval.",
+      "steps": [
+        {
+          "title": "Message us",
+          "body": "Use the form on the contact page with the payment email, charge date and what fell short. No support ticket system, no chatbot."
+        },
+        {
+          "title": "We confirm",
+          "body": "You get a reply confirming the refund and the amount. Eligibility follows the terms on this page; if a request falls outside them we say why in that reply."
+        },
+        {
+          "title": "Stripe returns the money",
+          "body": "Approved refunds are issued through Stripe to the card or method you paid with. Your bank may take a few extra days to show it."
+        }
+      ]
+    },
+    {
+      "id": "what-reports-cover",
+      "title": "If a report is not what you expected",
+      "body": "A custom report lays out your word count, average sentence length, long sentences above your chosen threshold and a Flesch Reading Ease estimate, all as explained on the site. These are statistics and honest estimates, not grammar rewrites. If you bought Pro expecting rewriting or proofreading, that is exactly what the refund window is for — write to us within 14 days of your first charge."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a partial refund for unused days?",
+      "answer": "After the first 14 days of a plan, no. Cancelling stops the next charge and keeps your access until the paid period ends, but the remainder of a delivered period is not refunded."
+    },
+    {
+      "question": "What happens to my saved work if I cancel?",
+      "answer": "Nothing you keep in your browser is touched. Even after a plan lapses, the counting tool stays free and works without any account."
+    },
+    {
+      "question": "Who processes the refund?",
+      "answer": "Stripe does, to the original payment method. Sentence Counter never sees or stores your card number."
+    },
+    {
+      "question": "Is there a chargeback I should use instead?",
+      "answer": "Please ask us first through the contact form. A direct refund is faster than a card dispute and keeps a record on our side that the money came back."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund & Cancellation Policy — Sentence Counter",
+    "url": "https://sentence-counter.com/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sentence Counter",
+      "url": "https://sentence-counter.com/"
+    }
+  }
+}

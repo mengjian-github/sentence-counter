@@ -1,0 +1,155 @@
+{
+  "title": "Compare Documents — Side-by-Side Text Statistics (Pro)",
+  "description": "Compare up to 5 documents side by side with Pro: sentences, words, characters, paragraphs, averages and reading-level estimates in one view. Part of the Pro plan.",
+  "h1": "Compare Documents",
+  "heroText": "Pro subscribers can put up to five documents side by side and read one comparison table: sentence count, words, characters with and without spaces, paragraph count, average words per sentence and a Flesch Reading Ease estimate for each document, so you can see in one glance which text is longest, densest or hardest to read.",
+  "ctas": [
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "link",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "about",
+      "title": "What a side-by-side comparison shows",
+      "body": "Writers rarely have one document in isolation: two draft versions, an original and a shortened abstract, a personal statement against its word limit, a chapter against the last one. This page puts those documents next to each other and answers the question the free counter cannot: not \"how many sentences is this?\" but \"which of these texts runs longer, and by how much?\"",
+      "items": [
+        {
+          "title": "Every count, per document",
+          "body": "Each document gets its own column with sentence count, words, characters with and without spaces, paragraph count and average words per sentence, computed with the same boundary rules as the free counter."
+        },
+        {
+          "title": "Reading level per document",
+          "body": "Each column also carries its Flesch Reading Ease estimate with its inputs, so you can see not just which text is longer but which one is harder to read."
+        },
+        {
+          "title": "Five documents, one table",
+          "body": "A single comparison takes up to five documents, pasted or loaded from local .txt files, and the Pro plan includes 100 comparisons a month, counted from your account."
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": "How to compare documents",
+      "body": "",
+      "steps": [
+        {
+          "title": "Open the comparison",
+          "body": "Sign in with your Pro account from the header. The comparison tool lives on this page behind your sign-in, and the free counter stays free for everyone."
+        },
+        {
+          "title": "Add your documents",
+          "body": "Paste each text or load local .txt files, up to five per comparison. Give each one a name you will recognize in the table, such as \"draft 2\" or \"cover letter, short version\"."
+        },
+        {
+          "title": "Read the table",
+          "body": "Scan across the row you care about. Long sentence counts and a low reading-level estimate together usually point at the document that needs editing first."
+        },
+        {
+          "title": "Act on it",
+          "body": "Take the longest sentences back into the free counter on the home page, shorten them against your threshold, and run the comparison again to confirm the gap closed."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Compare Documents questions",
+      "body": "The questions below come up before a writer's first comparison. The pricing page carries plan and billing detail, and the contact form reaches us directly if none of them covers your case."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need Pro to compare documents?",
+      "answer": "Yes. The comparison tool is part of the Pro plan; every counting feature on the home page stays free. Pro is $7 a month or $60 a year, and the [pricing page](/pricing/) lists what both include. If a comparison fails or a count looks wrong, the [contact form](/contact/) reaches us — include the texts or a short excerpt and what you expected."
+    },
+    {
+      "question": "Are my documents uploaded when I compare them?",
+      "answer": "No. Statistics are computed in your browser with the same engine as the free counter, so the text of your documents does not leave your device. Only your account sign-in and your comparison count against the monthly limit are recorded, as the [privacy policy](/privacy/) explains, and the [terms](/terms/) set the boundaries of the service."
+    },
+    {
+      "question": "What happens when I reach 100 comparisons in a month?",
+      "answer": "The comparison tool pauses until your monthly allowance resets on your billing date; your account and documents are unaffected. If you regularly need more than 100 comparisons of five documents a month, write to us through the [contact form](/contact/) and tell us your volume — it helps us plan larger limits."
+    },
+    {
+      "question": "Can I turn a comparison into a report?",
+      "answer": "Yes, that is what [Custom Reports](/custom-reports/) is for: it builds a statistics report you can name, reuse and export, including across the documents you compared here. Check the refund policy if you have just subscribed and the plan is not what you expected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Compare Documents",
+        "url": "https://sentence-counter.com/compare-documents/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (browser-based)",
+        "description": "Side-by-side text statistics for up to five documents: sentence, word and character counts, paragraph count, average words per sentence and Flesch Reading Ease estimates. Part of the Sentence Counter Pro plan."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Sentence Counter",
+            "item": "https://sentence-counter.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare Documents",
+            "item": "https://sentence-counter.com/compare-documents/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need Pro to compare documents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The comparison tool is part of the Pro plan; every counting feature on the home page stays free. Pro is $7 a month or $60 a year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my documents uploaded when I compare them?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Statistics are computed in your browser with the same engine as the free counter, so the text of your documents does not leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I reach 100 comparisons in a month?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The comparison tool pauses until your monthly allowance resets on your billing date; your account and documents are unaffected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I turn a comparison into a report?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, that is what Custom Reports is for: it builds a statistics report you can name, reuse and export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

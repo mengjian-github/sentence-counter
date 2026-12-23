@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/entities/boundary-example-payment.svg",
+    "/images/entities/boundary-example-empty.svg",
+    "/images/entities/boundary-example-initials.svg",
+    "/images/entities/boundary-example-ellipsis.svg",
+    "/images/entities/boundary-example-link.svg",
+    "/images/entities/sentences-words-character-count-paragraphs.svg",
+    "/images/entities/average-sentence-length.svg",
+    "/images/entities/long-sentence-filter-and-highlight.svg",
+    "/images/entities/readability-estimate.svg",
+    "/images/entities/copy-summary-and-csv-export.svg",
+    "/images/entities/document-comparison.svg",
+    "/images/entities/custom-reports.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,150 @@
+{
+  "title": "Pricing — Sentence Counter Free & Pro Plans",
+  "description": "Sentence Counter is free for everyday counting. Pro adds document comparison and custom reports for $7 a month or $60 a year.",
+  "h1": "Pricing",
+  "heroText": "The free plan counts your text with no sign-up and no paid calls. Pro adds the two features that work on more than one document at a time: [side-by-side document comparison](/compare-documents/) and [custom reports](/custom-reports/).",
+  "ctas": [
+    {
+      "label": "Start counting free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Open the report builder",
+      "href": "/custom-reports/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Everyday counting: sentences, words, a character count with and without spaces, paragraphs, average sentence length and the readability estimate, with long-sentence filtering and a sample to try. No account, no sign-up, no paid calls."
+        },
+        {
+          "title": "Pro — $7 a month",
+          "body": "Everything in Free, plus up to 100 document comparisons each month with up to 5 documents in one comparison, and up to 100 custom reports each month. Billed monthly."
+        },
+        {
+          "title": "Pro — $60 a year",
+          "body": "The same Pro features as the monthly plan, billed once a year at $60. One year costs less than twelve monthly payments."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Every counting feature is free. The table lists where the plans differ.",
+      "table": {
+        "caption": "Free and Pro side by side",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sentences, words, character count, paragraphs",
+              "Counted",
+              "Counted"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Average sentence length",
+              "Counted",
+              "Counted"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Long-sentence filter and highlight",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Readability estimate",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Copy summary and CSV export",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Document comparison",
+              "Not included",
+              "Up to 5 documents, 100 a month"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Custom reports",
+              "Not included",
+              "100 a month"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The answers below cover what Pro costs, cancelling, refunds and how payment works."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does Pro cost?",
+      "answer": "Pro is $7 a month, or $60 a year. Both include document comparison and custom reports, with the same limits: up to 5 documents in a comparison, 100 comparisons a month and 100 custom reports a month."
+    },
+    {
+      "question": "Do I need an account for the free counter?",
+      "answer": "No. The free counter runs in your browser without signing in. An account is only needed for Pro, so your plan follows you between devices."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account settings at any time. The plan stays active until the end of the period you already paid for, and Pro stops renewing after that."
+    },
+    {
+      "question": "When can I get a refund?",
+      "answer": "If a charge looks wrong or Pro never works as described, write through the contact page at /contact/ with your account details and the date of the charge. Refunds are handled case by case and the terms at /terms/ set out the full policy."
+    },
+    {
+      "question": "Which payment methods are accepted?",
+      "answer": "Card payments are handled by Stripe. Prices are shown in US dollars and any tax that applies is calculated at checkout."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "name": "Pricing"
+  }
+}

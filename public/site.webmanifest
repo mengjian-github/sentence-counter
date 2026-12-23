@@ -1,0 +1,16 @@
+{
+  "name": "Sentence Counter",
+  "short_name": "Sentence Counter",
+  "description": "Free sentence counter: count sentences, words, characters and paragraphs; each sentence numbered, long ones highlighted. No sign-up — text never leaves your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2f4f7",
+  "theme_color": "#f2f4f7",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
