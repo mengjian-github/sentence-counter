@@ -2,7 +2,7 @@
 
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section } from "@/components/native/Sections";
+import { Section, RichText } from "@/components/native/Sections";
 
 /**
  * /contact/ — the address where the eye lands, then the form. The form
@@ -104,12 +104,12 @@ export function ContactPage({ content }: NativeRouteProps) {
 
       {(content.sections ?? []).map((s, i) => (
         <Section key={s.id} id={s.id} title={s.title} band={i % 2 === 1}>
-          {s.body}
+          <RichText text={s.body} />
           {s.items?.length ? (
             <ul>
               {s.items.map((it) => (
                 <li key={it.title}>
-                  <strong>{it.title}</strong> {it.body}
+                  <strong>{it.title}</strong> <RichText text={it.body} />
                 </li>
               ))}
             </ul>

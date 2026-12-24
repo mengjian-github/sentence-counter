@@ -3,15 +3,6 @@
   "description": "Free sentence counter: count sentences, words, characters and paragraphs; each sentence numbered, long ones highlighted. No sign-up — text never leaves your browser.",
   "brandName": "Sentence Counter",
   "domain": "sentence-counter.com",
-  "analyticsTags": {
-    "ga4": "G-61XXT80ZLS",
-    "clarity": "zxkhn320vr",
-    "gtm": "GTM-K3SH4G45",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "sentence-counter.com"
-    }
-  },
   "language": "en",
   "locales": [],
   "routes": [

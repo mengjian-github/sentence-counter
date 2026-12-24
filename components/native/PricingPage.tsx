@@ -2,7 +2,7 @@
 
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Faq } from "@/components/native/Sections";
+import { Faq, RichText } from "@/components/native/Sections";
 
 /**
  * /pricing/ — the pricing contract made visible: three tiers, one
@@ -126,7 +126,9 @@ export function PricingPage({ content }: NativeRouteProps) {
         <section className="sc-hero sc-hero-plain">
           <div className="sc-container sc-hero-inner">
             <h1 className="sc-h1">{plan.h1 ?? content.h1}</h1>
-            <p className="sc-lede sc-hero-lede">{plan.heroText ?? content.heroText}</p>
+            <p className="sc-lede sc-hero-lede">
+            <RichText text={plan.heroText ?? content.heroText ?? ""} />
+          </p>
           </div>
         </section>
 
@@ -195,7 +197,7 @@ export function PricingPage({ content }: NativeRouteProps) {
           </div>
         </section>
 
-        <section className="sc-section" id="compare" data-section="compare">
+        <section className="sc-section" id="comparison" data-section="comparison">
           <div className="sc-container">
             <h2 className="sc-h2">Free and Pro, line by line</h2>
             <div className="ss-scroll">

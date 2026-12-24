@@ -35,13 +35,36 @@ export function Section({
   );
 }
 
+/**
+ * Renders approved copy as text, turning the copy's inline
+ * [label](target) links into real anchors instead of raw bracket syntax.
+ */
+export function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+        if (!m) return <span key={i}>{part}</span>;
+        return (
+          <a key={i} href={m[2]}>
+            {m[1]}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
 export function Faq({ items }: { items?: { question: string; answer: string }[] }) {
   return (
     <div className="faq-list">
       {(items ?? []).map((f) => (
         <details className="faq-item" key={f.question}>
           <summary>{f.question}</summary>
-          <div className="faq-answer">{f.answer}</div>
+          <div className="faq-answer">
+            <RichText text={f.answer} />
+          </div>
         </details>
       ))}
     </div>
@@ -57,7 +80,12 @@ function renderItem(it: Item, key: string): ReactNode {
   return (
     <li key={key}>
       {it.title ? <strong>{it.title}</strong> : null}
-      {it.body ? <span>{it.body}</span> : null}
+      {it.body ? (
+        <span>
+          {" "}
+          <RichText text={it.body} />
+        </span>
+      ) : null}
     </li>
   );
 }
@@ -75,7 +103,11 @@ export function PageSections({ sections }: { sections?: Item[] }) {
           typeof s === "string" ? { body: s } : (s as { id?: string; title?: string; body?: string; items?: Item[] });
         return (
           <Section key={o.id ?? `s${i}`} id={o.id} title={o.title} band={i % 2 === 1}>
-            {o.body ? <p>{o.body}</p> : null}
+            {o.body ? (
+              <p>
+                <RichText text={o.body} />
+              </p>
+            ) : null}
             {o.items?.length ? <ul>{o.items.map((it, j) => renderItem(it, String(j)))}</ul> : null}
           </Section>
         );
