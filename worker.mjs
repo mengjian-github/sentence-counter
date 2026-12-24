@@ -24,7 +24,9 @@ const cspManifestCache = new WeakMap();
 // The site's own API (.shipsite/plan/backend-contract.md). Every path the
 // contract declares is answered here, before the static asset layer, so a
 // miss in /api/* is a JSON 404 instead of the exported 404 page.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -201,6 +203,16 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+/** The platform's api headers on every /api answer, whichever handler made it. */
+function withApiHeaders(apiResponse, env) {
+  const apiHeaders = new Headers(apiResponse.headers);
+  apiHeaders.set("X-Content-Type-Options", "nosniff");
+  apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  if (env.SHIPSITE_ENVIRONMENT !== "preview") apiHeaders.set("X-Frame-Options", "DENY");
+  if (env.CF_VERSION_METADATA?.id) apiHeaders.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+  return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -208,13 +220,16 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      // Platform sign-in (Google OAuth, session issue and refresh) and the
+      // signed payment relay are answered by the platform's read-only modules
+      // before the site's own handlers. /api/auth/me, /api/auth/logout and
+      // /api/pay/webhook fall through to handleApi below.
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return withApiHeaders(authResponse, env);
+      const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+      if (relayResponse) return withApiHeaders(relayResponse, env);
       const apiResponse = await handleApi(request, env);
-      const apiHeaders = new Headers(apiResponse.headers);
-      apiHeaders.set("X-Content-Type-Options", "nosniff");
-      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-      if (env.SHIPSITE_ENVIRONMENT !== "preview") apiHeaders.set("X-Frame-Options", "DENY");
-      if (env.CF_VERSION_METADATA?.id) apiHeaders.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
-      return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
+      return withApiHeaders(apiResponse, env);
     }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);

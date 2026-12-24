@@ -6,8 +6,8 @@
 
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8" };
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...extraHeaders } });
 }
 
 function redirect(location, status = 302) {
@@ -57,77 +57,276 @@ async function verifyStripeSignature(secret, payload, header) {
   return diff === 0;
 }
 
-/** How old, in seconds, a Stripe-Signature timestamp may be and still count
- *  as fresh. A replayed probe or event older than this is refused. */
-const RELAY_SIGNATURE_MAX_AGE_SECONDS = 300;
-
-function relaySignatureAge(header) {
-  const match = /(?:^|,)\s*t\s*=\s*(\d+)/.exec(header || "");
-  if (!match) return Number.POSITIVE_INFINITY;
-  return Math.abs(Math.floor(Date.now() / 1000) - Number(match[1]));
+/** The value of one request cookie, or "". */
+function readCookie(request, name) {
+  const header = request.headers.get("cookie") || "";
+  for (const part of header.split(/;\s*/)) {
+    const eq = part.indexOf("=");
+    if (eq > 0 && part.slice(0, eq).trim() === name) return part.slice(eq + 1).trim();
+  }
+  return "";
 }
 
-/** The hostname this site's configured public origin names — no scheme, no
- *  port, never a value taken from a request header or the probe itself. */
-function relayHostName(env) {
-  const raw = typeof env.NEXT_PUBLIC_SITE_URL === "string" ? env.NEXT_PUBLIC_SITE_URL.trim() : "";
-  if (!raw) return "";
-  let url;
-  try {
-    url = new URL(raw);
-  } catch {
-    return "";
-  }
-  if (url.protocol !== "https:" || url.port) return "";
-  return url.hostname.toLowerCase();
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/** POST /api/pay/relay — Shipsite's relay receiver. The signature is verified
- *  against the exact raw body with OWNER_RELAY_SECRET and a freshness window
- *  before anything is read, and the handler fails closed when the secret is
- *  not on the Worker. A verified probe (shipsite.relay.probe) is answered
- *  only when its project and host both match this site's own configuration,
- *  and it never reads or writes business data. A real event must carry a
- *  provider event id; granting still happens only through the signed webhook
- *  path, which keeps every live-mode and entitlement check. */
-export async function handlePayRelay(request, env) {
-  const secret = env.OWNER_RELAY_SECRET;
-  if (typeof secret !== "string" || secret.length === 0) {
-    return json({ error: "relay_not_configured" }, 503);
-  }
-  const rawBody = await request.text();
-  const signatureHeader = request.headers.get("stripe-signature") || "";
-  if (relaySignatureAge(signatureHeader) > RELAY_SIGNATURE_MAX_AGE_SECONDS) {
-    return json({ error: "stale_signature" }, 400);
-  }
-  const valid = await verifyStripeSignature(secret, rawBody, signatureHeader);
-  if (!valid) {
-    return json({ error: "invalid_signature" }, 400);
-  }
-  let payload;
+/** The shipsite_sessions row written by the platform auth module for this
+ *  request's session token, when it exists and has not expired. */
+async function sessionForRow(request, env) {
+  const token = readCookie(request, "shipsite_session");
+  if (!token || !env.DB) return null;
+  const tokenHash = await sha256Hex(token);
+  const row = await env.DB
+    .prepare("SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?")
+    .bind(tokenHash, new Date().toISOString())
+    .first()
+    .catch(() => null);
+  return row || null;
+}
+
+/** GET /api/auth/me — the session the auth module wrote, plus this site's
+ *  entitlement. 401 {signedIn:false} when there is no unexpired session. */
+async function handleMe(request, env) {
+  const session = await sessionForRow(request, env);
+  if (!session) return json({ signedIn: false }, 401);
+  let name = null;
+  let picture = null;
   try {
-    payload = JSON.parse(rawBody);
-  } catch {
-    return json({ error: "invalid_payload" }, 400);
-  }
-  if (payload?.type !== "shipsite.relay.probe") {
-    // A real payment event relayed through: it must identify itself like any
-    // webhook event. No business data is touched here; the webhook remains
-    // the only granting path.
-    if (typeof payload?.id !== "string" || payload.id.length === 0) {
-      return json({ error: "missing_event_id" }, 400);
+    const identity = await env.DB.prepare("SELECT name, picture FROM shipsite_auth_identities WHERE sub = ?")
+      .bind(session.user_sub)
+      .first();
+    if (identity) {
+      name = identity.name ?? null;
+      picture = identity.picture ?? null;
     }
-    return json({ received: true });
-  }
-  const expectedProject = env.SHIPSITE_PROJECT_ID;
-  const expectedHost = relayHostName(env);
-  if (payload.project !== expectedProject || payload.host !== expectedHost) {
-    return json({ error: "forbidden" }, 403);
-  }
-  return new Response(null, {
-    status: 204,
-    headers: { "x-shipsite-relay-host": expectedHost },
+  } catch {}
+  let plan = "free";
+  let subscription = false;
+  try {
+    const order = await env.DB
+      .prepare(
+        "SELECT tier, plan, subscription_ref FROM orders WHERE buyer_email = ? AND status IN ('paid', 'active') ORDER BY COALESCE(updated_at_ms, 0) DESC LIMIT 1",
+      )
+      .bind(session.user_email ?? "")
+      .first();
+    if (order) {
+      plan = order.tier || order.plan || "free";
+      subscription = Boolean(order.subscription_ref);
+    }
+  } catch {}
+  return json({
+    signedIn: true,
+    user: { email: session.user_email ?? null, name, picture },
+    plan,
+    subscription,
   });
+}
+
+/** POST /api/auth/logout — revoke the session row, clear both session
+ *  cookies; 303 to / for a browser navigation, JSON for fetch. */
+async function handleLogout(request, env) {
+  const token = readCookie(request, "shipsite_session");
+  if (token && env.DB) {
+    const tokenHash = await sha256Hex(token);
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).run().catch(() => {});
+  }
+  const clear = [
+    "shipsite_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax",
+    "shipsite_session_hint=; Path=/; Max-Age=0; Secure; SameSite=Lax",
+  ];
+  if (isBrowser(request)) return new Response(null, { status: 303, headers: { location: "/", "Set-Cookie": clear } });
+  return json({ ok: true }, 200, { "Set-Cookie": clear });
+}
+
+/** Same shape the relay module creates, so both paths share one dedupe
+ *  table (migrations/0003 also creates it). */
+async function ensureRelayTable(db) {
+  await db
+    .prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_relay_events (event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL, processed_at_ms INTEGER NOT NULL)",
+    )
+    .run();
+}
+
+/** Idempotent order write keyed by the checkout's order_id (or the provider
+ *  object id when the metadata carries none). Returns true when the row's
+ *  status actually moved — the business-effect dedupe. */
+async function recordOrderEffect(env, order) {
+  const db = env.DB;
+  if (!db) throw new Error("db_missing");
+  const existing = await db.prepare("SELECT status FROM orders WHERE id = ?").bind(order.orderId).first();
+  const now = Date.now();
+  if (existing) {
+    if (existing.status === order.status) return false;
+    await db
+      .prepare(
+        "UPDATE orders SET stripe_ref = ?, plan = ?, status = ?, buyer_email = ?, tier = ?, currency = ?, amount = ?, livemode = ?, period = ?, subscription_ref = ?, updated_at_ms = ? WHERE id = ?",
+      )
+      .bind(
+        order.stripeRef,
+        order.tier || order.plan || "free",
+        order.status,
+        order.buyerEmail ?? null,
+        order.tier ?? null,
+        order.currency ?? null,
+        order.amount ?? null,
+        order.livemode ? 1 : 0,
+        order.period ?? null,
+        order.subscriptionRef ?? null,
+        now,
+        order.orderId,
+      )
+      .run();
+    return true;
+  }
+  await db
+    .prepare(
+      "INSERT INTO orders (id, stripe_ref, plan, status, buyer_email, tier, currency, amount, livemode, period, subscription_ref, updated_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    )
+    .bind(
+      order.orderId,
+      order.stripeRef,
+      order.tier || order.plan || "free",
+      order.status,
+      order.buyerEmail ?? null,
+      order.tier ?? null,
+      order.currency ?? null,
+      order.amount ?? null,
+      order.livemode ? 1 : 0,
+      order.period ?? null,
+      order.subscriptionRef ?? null,
+      now,
+    )
+    .run();
+  return true;
+}
+
+function eventMetadata(object) {
+  return (
+    object?.metadata ||
+    object?.subscription_details?.metadata ||
+    object?.lines?.data?.[0]?.metadata ||
+    object?.parent?.subscription_details?.metadata ||
+    null
+  );
+}
+
+/** Fulfill an ALREADY VERIFIED Stripe event: the site's own webhook and the
+ *  platform relay both call this. Writes are idempotent per order; unrelated
+ *  notifications are acknowledged with no side effects. Returns
+ *  {received:true} only after the DB writes commit; throws on failure. */
+export async function fulfillStripeEvent(event, env) {
+  const type = typeof event?.type === "string" ? event.type : "";
+  const object = event?.data?.object ?? {};
+  const livemode = Boolean(event?.livemode);
+  const projectId = env.SHIPSITE_PROJECT_ID || null;
+
+  // An event tagged for another project must never grant here.
+  const metadata = eventMetadata(object);
+  if (projectId && metadata?.shipsite_project_id && String(metadata.shipsite_project_id) !== projectId) {
+    return { received: true, ignored: "project_mismatch" };
+  }
+
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+    const tier = metadata?.shipsite_tier_id ?? null;
+    if (object.payment_status !== "paid" || !tier) return { received: true, ignored: "not_grantable" };
+    const moved = await recordOrderEffect(env, {
+      orderId: metadata?.order_id || object.id,
+      stripeRef: object.id,
+      tier,
+      status: "paid",
+      buyerEmail: object.customer_details?.email || object.customer_email || null,
+      currency: object.currency || null,
+      amount: typeof object.amount_total === "number" ? object.amount_total : null,
+      livemode,
+      period: metadata?.period ?? null,
+      subscriptionRef: object.subscription || null,
+    });
+    return { received: true, moved };
+  }
+
+  if (type === "invoice.paid") {
+    // subscription_create is granted by checkout.session.completed; only a
+    // renewal grants here.
+    if (object.billing_reason === "subscription_create") return { received: true, ignored: "renewal_only" };
+    const tier = metadata?.shipsite_tier_id ?? null;
+    if (!tier) return { received: true, ignored: "not_grantable" };
+    const subscriptionRef = typeof object.subscription === "string" ? object.subscription : null;
+    const moved = await recordOrderEffect(env, {
+      orderId: metadata?.order_id || subscriptionRef || object.id,
+      stripeRef: subscriptionRef || object.id,
+      tier,
+      status: "paid",
+      buyerEmail: object.customer_email || null,
+      currency: object.currency || null,
+      amount: typeof object.amount_paid === "number" ? object.amount_paid : null,
+      livemode,
+      period: metadata?.period ?? null,
+      subscriptionRef,
+    });
+    return { received: true, moved };
+  }
+
+  if (type === "customer.subscription.created" || type === "customer.subscription.updated") {
+    const tier = metadata?.shipsite_tier_id ?? null;
+    const status = object.status === "active" || object.status === "trialing" ? "active" : "canceled";
+    const moved = await recordOrderEffect(env, {
+      orderId: metadata?.order_id || `sub:${object.id}`,
+      stripeRef: object.id,
+      tier,
+      status,
+      buyerEmail: null,
+      currency: object.currency || null,
+      amount: null,
+      livemode,
+      period: metadata?.period ?? null,
+      subscriptionRef: object.id,
+    });
+    return { received: true, moved };
+  }
+
+  if (type === "customer.subscription.deleted") {
+    const moved = await recordOrderEffect(env, {
+      orderId: metadata?.order_id || `sub:${object.id}`,
+      stripeRef: object.id,
+      tier: metadata?.shipsite_tier_id ?? null,
+      status: "canceled",
+      buyerEmail: null,
+      currency: object.currency || null,
+      amount: null,
+      livemode,
+      period: metadata?.period ?? null,
+      subscriptionRef: object.id,
+    });
+    return { received: true, moved };
+  }
+
+  if (type === "charge.refunded" || type === "refund.updated" || type === "refund.created") {
+    const paymentIntent = typeof object.payment_intent === "string" ? object.payment_intent : null;
+    const orderId =
+      metadata?.order_id ||
+      (paymentIntent
+        ? (await env.DB.prepare("SELECT id FROM orders WHERE stripe_ref = ? OR id = ?").bind(paymentIntent, paymentIntent).first().catch(() => null))?.id
+        : null) ||
+      object.id;
+    const moved = await recordOrderEffect(env, {
+      orderId,
+      stripeRef: paymentIntent || object.id,
+      tier: null,
+      status: "refunded",
+      buyerEmail: null,
+      currency: object.currency || null,
+      amount: typeof object.amount === "number" ? object.amount : null,
+      livemode,
+      period: null,
+      subscriptionRef: null,
+    });
+    return { received: true, moved };
+  }
+
+  return { received: true };
 }
 
 /** POST /api/_site/events — best-effort event record. Accepts {events:[…]},
@@ -222,20 +421,11 @@ export async function handleApi(request, env) {
   const path = url.pathname;
   const method = request.method;
 
-  if (path === "/api/auth/config") {
-    return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
-  }
+  // Google OAuth start/callback/config live inside the platform's
+  // handleShipsiteAuth (worker.mjs), never here.
+  if (path === "/api/auth/me") return handleMe(request, env);
 
-  if (path === "/api/auth/google/start") {
-    if (isBrowser(request)) return redirect("/?sign_in=google_auth_not_configured");
-    return json({ error: "google_auth_not_configured" }, 409);
-  }
-
-  if (path === "/api/auth/google/callback") return redirect("/");
-
-  if (path === "/api/auth/me") return json({ signed_in: false, email: null, plan: "free" });
-
-  if (path === "/api/auth/logout" && method === "POST") return json({ ok: true });
+  if (path === "/api/auth/logout" && method === "POST") return handleLogout(request, env);
 
   if (path === "/api/pay/plan") {
     // Free tier is what every caller gets while the payment keys are absent.
@@ -262,21 +452,20 @@ export async function handleApi(request, env) {
 
   if (path === "/api/pay/portal") return json({ error: "portal_not_available" }, 409);
 
-  // The relay receiver: Shipsite (and only Shipsite, proven by the signature)
-  // posts probes and signed payment events through here. Verified before the
-  // static/webhook paths so a probe is never mistaken for a transaction.
-  if (path === "/api/pay/relay" && method === "POST") return handlePayRelay(request, env);
-
   if (path === "/api/pay/webhook") {
-    const secret = env.PAYMENT_WEBHOOK_SECRET;
-    // No signing secret on the Worker yet (free-first, no webhook registered):
-    // an unverifiable signature is a bad signature — 400, never a silent grant.
+    // STRIPE_WEBHOOK_SECRET is the contract's name (PAYMENT_WEBHOOK_SECRET is
+    // an older profile's fallback). No signing secret on the Worker yet
+    // (free-first, no webhook registered): an unverifiable signature is a bad
+    // signature — 400, never a silent grant.
+    const secret = env.STRIPE_WEBHOOK_SECRET || env.PAYMENT_WEBHOOK_SECRET;
     if (!secret) return json({ error: "bad_signature" }, 400);
     const body = await request.text();
     const signature = request.headers.get("stripe-signature") || "";
     const valid = await verifyStripeSignature(secret, body, signature);
     if (!valid) return json({ error: "bad_signature" }, 400);
-    return json({ received: true });
+    let event;
+    try { event = JSON.parse(body); } catch { return json({ error: "invalid_payload" }, 400); }
+    return handleStripeEventDelivery(event, env);
   }
 
   if (path === "/api/_site/contact" && method === "POST") return handleContact(request, env);
@@ -284,4 +473,30 @@ export async function handleApi(request, env) {
   if (path === "/api/_site/events" && method === "POST") return handleEvents(request, env);
 
   return json({ error: "not_found" }, 404);
+}
+
+/** Verifies the Stripe signature, claims the event id against the shared
+ * dedupe table and hands the verified event to fulfillStripeEvent. The relay
+ * module claims the same table for its events, so one Stripe event delivered
+ * through either path is granted exactly once. Returns {received:true} only
+ * after the DB writes commit. */
+export async function handleStripeEventDelivery(event, env) {
+  if (!event?.id) return json({ error: "invalid_payload" }, 400);
+  await ensureRelayTable(env.DB);
+  // Claim this event id first; another delivery through either path wins it.
+  const claimed = await env.DB
+    .prepare("INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, processed_at_ms) VALUES (?, ?, ?)")
+    .bind(String(event.id), String(event.type || "unknown"), Date.now())
+    .run()
+    .then((r) => (r.meta?.changes ?? 0) > 0)
+    .catch(() => false);
+  if (!claimed) return json({ received: true, duplicate: true });
+  try {
+    await fulfillStripeEvent(event, env);
+  } catch (error) {
+    // Release the claim so Stripe's retry can grant the order.
+    await env.DB.prepare("DELETE FROM shipsite_relay_events WHERE event_id = ?").bind(String(event.id)).run().catch(() => {});
+    throw error;
+  }
+  return json({ received: true });
 }
