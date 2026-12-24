@@ -1,0 +1,154 @@
+{
+  "title": "How to Shorten a Sentence: Cut, Split, then Verify",
+  "description": "How to shorten a sentence in three moves — cut redundant words, split it, rebuild the subject and verb — then verify the new word counts per sentence.",
+  "h1": "How to Shorten a Sentence (and Prove It Got Shorter)",
+  "heroText": "To shorten a sentence, cut words that repeat or add nothing, split an overloaded thought into separate sentences, and rebuild the subject–verb structure around the main action. Then paste the result into the counter and compare each sentence's word count, not just the paragraph's total. Learning how to shorten sentences well is partly editorial judgment and partly measurement: the edit is yours, and the count checks whether the sentence actually became shorter.",
+  "ctas": [
+    {
+      "label": "Open the Sentence Counter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-moves",
+      "title": "Start with the three moves, in order",
+      "body": "Work on one long sentence at a time. Deleting first usually exposes the real thought; splitting gives that thought room to stand on its own; rebuilding prevents the remaining pieces from merely becoming shorter versions of a tangled sentence. The aim is not to make every sentence brief. It is to remove drag while keeping the relationships between ideas intact. These same moves work when you need to shorten long sentences in an essay, a cover letter or a report, and they answer the practical question of how to make sentences shorter without flattening their meaning.",
+      "items": [
+        {
+          "title": "Cut redundant words",
+          "body": "Remove filler openings, duplicate qualifiers and phrases that repeat information already present in the sentence. Keep articles, prepositions and connective words when removing them would make the grammar stumble."
+        },
+        {
+          "title": "Split one sentence into two",
+          "body": "Look for a second independent action, a sharp turn in the logic, or a long subordinate clause doing too much work. End the first complete thought with a period and give the second its own clear subject."
+        },
+        {
+          "title": "Rebuild the subject–verb structure",
+          "body": "Put the person or thing doing the action near the beginning, followed by a direct verb. Replace roundabout constructions such as “a decision was reached by the committee” with “the committee decided” when the actor matters."
+        }
+      ]
+    },
+    {
+      "id": "before-edit",
+      "title": "Before the edit: find the sentence doing the most work",
+      "body": "Here is a short paragraph with one deliberately overloaded sentence. Paste the exact text, without this paragraph's formatting, into the [home-page counter](/). The tool reports 4 sentences. Its numbered sentence list gives the word counts below; the second sentence's length bar and long-sentence flag make it the obvious editing target.\n\nThe review team met on Monday to plan the spring newsletter. When the first draft came back from the printers, Maya realized that the opening paragraph, which she had written in a hurry before the meeting, repeated several points that the group had already agreed to cut, and she asked whether anyone could suggest a cleaner way to begin. Nobody answered at first, so she marked the paragraph in red and made a fresh pot of coffee. By noon, the team had a new opening.",
+      "items": [
+        {
+          "title": "Sentence 1 — 11 words",
+          "body": "The opening is already compact. It sets the day and the task, so leave it alone rather than shortening for its own sake."
+        },
+        {
+          "title": "Sentence 2 — 48 words",
+          "body": "This sentence carries a return from the printers, Maya's realization, a relative clause about her writing process, repeated content, a group decision and a request to the group. Those clauses compete for the reader's attention."
+        },
+        {
+          "title": "Sentence 3 — 18 words",
+          "body": "The pause, the red mark and the coffee form a readable scene with a simple sequence. It needs no edit."
+        },
+        {
+          "title": "Sentence 4 — 8 words",
+          "body": "The closing sentence resolves the paragraph cleanly. Keeping short sentences unchanged preserves the paragraph's rhythm."
+        }
+      ]
+    },
+    {
+      "id": "sentence-edit",
+      "title": "Edit by hand, then re-count the whole paragraph",
+      "body": "First cut the side detail about writing in a hurry before the meeting: it delays Maya's discovery without changing the later action. Next, rebuild around two clear subjects. “Maya” now performs the reading and discovery in the first new sentence, and “She” performs the asking in the second. Finally, split at the point where recognition turns into a request.\n\nPaste this rewritten paragraph back into the counter:\n\nThe review team met on Monday to plan the spring newsletter. Maya read the first draft after it came back from the printers. She saw that the opening paragraph repeated points the group had already agreed to cut, and she asked the team for a cleaner beginning. Nobody answered at first, so she marked the paragraph in red and made a fresh pot of coffee. By noon, the team had a new opening.",
+      "items": [
+        {
+          "title": "Sentence 1: 11 words to 11 words",
+          "body": "Unchanged text keeps its original count. This is a useful control: an unchanged sentence should not acquire a different count merely because surrounding sentences changed."
+        },
+        {
+          "title": "Original sentence 2 becomes sentence 2: 12 words",
+          "body": "“Maya read the first draft after it came back from the printers.” is down from 48 words. It retains who acted, what she read and when she received it."
+        },
+        {
+          "title": "And becomes sentence 3: 24 words",
+          "body": "“She saw that the opening paragraph repeated points the group had already agreed to cut, and she asked the team for a cleaner beginning.” carries the realization and request together but with less throat-clearing than the original."
+        },
+        {
+          "title": "Sentences 4 and 5: 18 words and 8 words",
+          "body": "The old third and fourth sentences keep their counts but gain new numbers. The rewritten paragraph contains 5 numbered sentences, and every length bar updates on every re-count."
+        }
+      ]
+    },
+    {
+      "id": "deletion-list",
+      "title": "What you can delete without losing the point",
+      "body": "Cutting is easiest when you search for recognizable categories rather than trying to spot “extra words” in general. The micro-examples below were checked in the same counter; compare both the before and after counts when you make your own cuts. Delete cautiously where a qualifier carries a deliberate degree of uncertainty or emphasis.",
+      "items": [
+        {
+          "title": "Filler openings",
+          "body": "Before: “It is important to note that the results changed.” — 9 words. After: “The results changed.” — 3 words. The throat-clearing phrase announces importance without adding a fact."
+        },
+        {
+          "title": "Doubled qualifiers",
+          "body": "Before: “The room was completely and totally silent.” — 7 words. After: “The room was completely silent.” — 5 words. Two qualifiers pointing in the same direction rarely strengthen each other."
+        },
+        {
+          "title": "Repeated phrases",
+          "body": "Before: “In my opinion, I think the plan will work.” — 9 words. After: “I think the plan will work.” — 6 words. “I think” and “in my opinion” attribute the same view twice."
+        }
+      ]
+    },
+    {
+      "id": "threshold-recheck",
+      "title": "Re-check against the long-sentence filter",
+      "body": "The long-sentence threshold on the home-page tool defaults to 25 words. Open the threshold control, confirm that value, and paste the before-edit paragraph: the 48-word second sentence is highlighted in place. Now paste the edited paragraph at the same threshold. None of its sentences exceeds 25 words, so none is highlighted.\n\nThe highlight is a locator, not a grade. It marks a long sentence where it sits inside the surrounding text, so you can see whether a dense sentence follows other dense sentences or provides useful contrast. Changing the threshold changes what gets flagged; it does not change the underlying word count of a sentence. If you are refining several versions and want them beside each other later, [Compare Documents](/compare-documents/) can place their statistics side by side."
+    },
+    {
+      "id": "boundary-notes",
+      "title": "Why counts sometimes differ from a writer's intuition",
+      "body": "Sentence counts depend on punctuation boundaries, while your sense of a “real sentence” depends on grammar and meaning. The counter uses consistent boundary rules so its results can be reproduced. A sentence's word count is a measure of the text segment the engine identifies, which matters when a passage contains nonstandard punctuation.",
+      "items": [
+        {
+          "title": "Quoted speech",
+          "body": "Quotation marks belong to the surrounding punctuation rather than creating a sentence by themselves. Dialogue that contains several terminal punctuation marks can therefore produce a count that surprises a writer thinking of the whole exchange as one utterance."
+        },
+        {
+          "title": "Abbreviations such as Dr.",
+          "body": "The period after an abbreviation looks like a sentence ending to a naive splitter. The counter's boundary rules account for common abbreviations instead of treating every period as a clean break."
+        },
+        {
+          "title": "Decimals such as $3.50",
+          "body": "The period inside a decimal is punctuation inside a number, not a sentence boundary. The product's own boundary example, “Test Dr. Kim paid $3.50. Did it work? Yes!”, is counted as 3 sentences, not one sentence for every period."
+        },
+        {
+          "title": "Fragments without terminal punctuation",
+          "body": "Text left over at the end of a passage can still be counted as a sentence even if you consider it an unfinished fragment. Before judging whether an edit made the passage “shorter,” check that you are comparing complete, similarly punctuated versions."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "The counter measures; you make every edit",
+      "body": "Sentence Counter counts sentences and words, numbers each sentence, draws length bars and flags long sentences. It does not rewrite prose or auto-shorten it. Every change in the worked example above was made by hand, using ordinary editorial choices you can apply to your own draft. Paste, read the numbered list, edit, and paste again: that loop gives you a verifiable result without pretending the tool made the writing decision for you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What counts as a sentence that is too long?",
+      "answer": "There is no single length that suits every reader and genre. The default filter is a practical screening point, not a rule of grammar. A sentence is a better shortening candidate when readers have to hold several clauses in memory, lose track of the subject, or reach the main verb late. A longer sentence can earn its length when its structure is clear and its length creates a deliberate effect."
+    },
+    {
+      "question": "Does splitting a sentence change its meaning?",
+      "answer": "It can change emphasis even when every fact survives. Splitting may turn a cause and an effect into two seemingly separate statements, or leave “this,” “it” or “they” pointing at the wrong noun. After splitting, read the two sentences together and check that contrast words, pronouns and time relationships still connect them. If the link matters, make it explicit in a few words rather than relying on punctuation alone."
+    },
+    {
+      "question": "How can I verify a count myself?",
+      "answer": "Paste only the exact sentence or paragraph into the counter on the [home page](/), then read the numbered sentence list rather than counting from memory. To check one sentence in isolation, paste it on its own; this removes any doubt about which punctuation mark ended it. Re-paste after editing so you are comparing fresh results from identical boundaries."
+    },
+    {
+      "question": "Does every abbreviation affect a sentence count?",
+      "answer": "No. Common abbreviations are handled by the boundary rules, and a period inside initials or an abbreviation is not automatically treated as the end of a sentence. Trouble is more likely with an unfamiliar abbreviation followed immediately by a capitalized word, where punctuation alone makes the boundary ambiguous. Inspect the numbered list whenever a passage contains terms the tool may not know."
+    },
+    {
+      "question": "When should I not shorten a sentence?",
+      "answer": "Leave it alone when its length is already doing useful work: building a deliberate contrast, preserving a quoted speaker's rhythm, keeping a technical condition together, or avoiding a string of choppy statements. Do not cut a qualifier merely because it adds words; “may,” “usually” and “under these conditions” can be the difference between an accurate claim and an overstatement."
+    }
+  ]
+}

@@ -277,6 +277,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-24",
       "canonical": "/about/"
+    },
+    {
+      "path": "/how-to-shorten-sentences/",
+      "contentKey": "how-to-shorten-sentences",
+      "role": "guide",
+      "title": "How to Shorten a Sentence: Cut, Split, then Verify",
+      "description": "How to shorten a sentence in three moves — cut redundant words, split it, rebuild the subject and verb — then verify the new word counts per sentence.",
+      "index": true,
+      "navLabel": "Shorten sentences",
+      "lastModified": "2026-12-24",
+      "canonical": "/how-to-shorten-sentences/"
     }
   ],
   "nav": [],
@@ -295,6 +306,10 @@
         {
           "label": "About",
           "href": "/about/"
+        },
+        {
+          "label": "Shorten sentences",
+          "href": "/how-to-shorten-sentences/"
         }
       ]
     }
@@ -1395,6 +1410,10 @@
         {
           "label": "Custom Reports",
           "href": "/custom-reports/"
+        },
+        {
+          "label": "Shorten sentences",
+          "href": "/how-to-shorten-sentences/"
         },
         {
           "label": "Pricing",
