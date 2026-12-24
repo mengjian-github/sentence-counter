@@ -71,7 +71,8 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
   const [error, setError] = useState<string | null>(null);
   const [showLong, setShowLong] = useState(true);
   const [threshold, setThreshold] = useState(25);
-  const fileRefs = [useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null)];
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const fileTargetRef = useRef<number>(0);
 
   const filled = docs.filter((d) => d.text.trim().length > 0).length;
   const ready = filled > 0;
@@ -174,6 +175,20 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
       data-state={state}
       aria-label="Document comparison tool"
     >
+      <input
+        ref={fileInputRef}
+        type="file"
+        name="file"
+        data-tool-input="file"
+        accept=".txt,.md,.text,text/plain"
+        className="sc-visually-hidden"
+        aria-label="Load a .txt file"
+        onChange={(e) => {
+          const target = fileTargetRef.current;
+          loadFile(target, e.target.files?.[0]);
+          e.target.value = "";
+        }}
+      />
       <div className="cd-inputs">
         {docs.map((d, i) => (
           <div className="cd-doc" key={i}>
@@ -201,17 +216,14 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
               spellCheck={false}
             />
             <div className="sc-tool-row">
-              <input
-                ref={fileRefs[i]}
-                type="file"
-                name={`file-${i + 1}`}
-                data-tool-input={`file-${i + 1}`}
-                accept=".txt,.md,.text,text/plain"
-                className="sc-visually-hidden"
-                onChange={(e) => loadFile(i, e.target.files?.[0])}
-                aria-label={`Load a .txt file into document ${i + 1}`}
-              />
-              <button type="button" className="ss-secondary" onClick={() => fileRefs[i].current?.click()}>
+              <button
+                type="button"
+                className="ss-secondary"
+                onClick={() => {
+                  fileTargetRef.current = i;
+                  fileInputRef.current?.click();
+                }}
+              >
                 Choose file (.txt)
               </button>
               {i < 2 ? (
