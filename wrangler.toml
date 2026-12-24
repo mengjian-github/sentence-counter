@@ -80,5 +80,5 @@ migrations_dir = "migrations"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_041e4e2f-04b"
-NEXT_PUBLIC_SITE_URL = "https://prj-041e4e2f-04b-sentence-counte.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://sentence-counter.com"
 SHIPSITE_ENVIRONMENT = "production"

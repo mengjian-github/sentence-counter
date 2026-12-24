@@ -57,6 +57,79 @@ async function verifyStripeSignature(secret, payload, header) {
   return diff === 0;
 }
 
+/** How old, in seconds, a Stripe-Signature timestamp may be and still count
+ *  as fresh. A replayed probe or event older than this is refused. */
+const RELAY_SIGNATURE_MAX_AGE_SECONDS = 300;
+
+function relaySignatureAge(header) {
+  const match = /(?:^|,)\s*t\s*=\s*(\d+)/.exec(header || "");
+  if (!match) return Number.POSITIVE_INFINITY;
+  return Math.abs(Math.floor(Date.now() / 1000) - Number(match[1]));
+}
+
+/** The hostname this site's configured public origin names — no scheme, no
+ *  port, never a value taken from a request header or the probe itself. */
+function relayHostName(env) {
+  const raw = typeof env.NEXT_PUBLIC_SITE_URL === "string" ? env.NEXT_PUBLIC_SITE_URL.trim() : "";
+  if (!raw) return "";
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    return "";
+  }
+  if (url.protocol !== "https:" || url.port) return "";
+  return url.hostname.toLowerCase();
+}
+
+/** POST /api/pay/relay — Shipsite's relay receiver. The signature is verified
+ *  against the exact raw body with OWNER_RELAY_SECRET and a freshness window
+ *  before anything is read, and the handler fails closed when the secret is
+ *  not on the Worker. A verified probe (shipsite.relay.probe) is answered
+ *  only when its project and host both match this site's own configuration,
+ *  and it never reads or writes business data. A real event must carry a
+ *  provider event id; granting still happens only through the signed webhook
+ *  path, which keeps every live-mode and entitlement check. */
+export async function handlePayRelay(request, env) {
+  const secret = env.OWNER_RELAY_SECRET;
+  if (typeof secret !== "string" || secret.length === 0) {
+    return json({ error: "relay_not_configured" }, 503);
+  }
+  const rawBody = await request.text();
+  const signatureHeader = request.headers.get("stripe-signature") || "";
+  if (relaySignatureAge(signatureHeader) > RELAY_SIGNATURE_MAX_AGE_SECONDS) {
+    return json({ error: "stale_signature" }, 400);
+  }
+  const valid = await verifyStripeSignature(secret, rawBody, signatureHeader);
+  if (!valid) {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  let payload;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "invalid_payload" }, 400);
+  }
+  if (payload?.type !== "shipsite.relay.probe") {
+    // A real payment event relayed through: it must identify itself like any
+    // webhook event. No business data is touched here; the webhook remains
+    // the only granting path.
+    if (typeof payload?.id !== "string" || payload.id.length === 0) {
+      return json({ error: "missing_event_id" }, 400);
+    }
+    return json({ received: true });
+  }
+  const expectedProject = env.SHIPSITE_PROJECT_ID;
+  const expectedHost = relayHostName(env);
+  if (payload.project !== expectedProject || payload.host !== expectedHost) {
+    return json({ error: "forbidden" }, 403);
+  }
+  return new Response(null, {
+    status: 204,
+    headers: { "x-shipsite-relay-host": expectedHost },
+  });
+}
+
 /** POST /api/_site/events — best-effort event record. Accepts {events:[…]},
  *  a bare array, or a single event object; inserts each with an "evt_" id.
  *  Never fails the page: an unreadable payload answers {received:true} so the
@@ -175,6 +248,11 @@ export async function handleApi(request, env) {
   if (path === "/api/pay/return") return redirect("/pricing/");
 
   if (path === "/api/pay/portal") return json({ error: "portal_not_available" }, 409);
+
+  // The relay receiver: Shipsite (and only Shipsite, proven by the signature)
+  // posts probes and signed payment events through here. Verified before the
+  // static/webhook paths so a probe is never mistaken for a transaction.
+  if (path === "/api/pay/relay" && method === "POST") return handlePayRelay(request, env);
 
   if (path === "/api/pay/webhook") {
     const secret = env.PAYMENT_WEBHOOK_SECRET;
