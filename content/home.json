@@ -17,44 +17,43 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "How the counting tool works",
       "body": "Type, paste, or load a local .txt file and the counts update as you work. Each result links back to your text, so a number is never detached from the sentence it came from.",
+      "id": "tool",
       "items": [
         {
-          "title": "Numbered sentences with length bars",
-          "body": "Every sentence gets a number and a sentence length bar showing its word count. Click a bar to jump to that sentence in the text, or click a sentence to see its bar."
+          "body": "Every sentence gets a number and a sentence length bar showing its word count. Click a bar to jump to that sentence in the text, or click a sentence to see its bar.",
+          "title": "Numbered sentences with length bars"
         },
         {
-          "title": "Long-sentence filter",
-          "body": "Set your own word threshold, 25 words by default. Sentences above it are highlighted where they sit in your text, so you can shorten them in context."
+          "body": "Set your own word threshold, 25 words by default. Sentences above it are highlighted where they sit in your text, so you can shorten them in context.",
+          "title": "Long-sentence filter"
         },
         {
-          "title": "A sample, undo and reset",
-          "body": "\"Try a sample\" fills a short example text so you can see the tool work before pasting your own. Undo steps back; reset clears everything."
+          "body": "\"Try a sample\" fills a short example text so you can see the tool work before pasting your own. Undo steps back; reset clears everything.",
+          "title": "A sample, undo and reset"
         }
-      ]
+      ],
+      "title": "How the counting tool works"
     },
     {
-      "id": "support",
-      "title": "How the count is decided",
       "body": "A sentence counter is only as trustworthy as its boundary rules and its honesty about estimates. Here is exactly how this one counts, with worked examples you can verify in the tool above.",
+      "id": "support",
       "items": [
         {
-          "title": "Sentence boundary rules",
-          "body": "A sentence ends at a period, question mark or exclamation point, but abbreviations like Dr., initials like J. K., decimals like $3.50, links, quoted speech, ellipses and punctuation clusters do not end one. Trailing fragments without final punctuation still count."
+          "body": "A sentence ends at a period, question mark or exclamation point, but abbreviations like Dr., initials like J. K., decimals like $3.50, links, quoted speech, ellipses and punctuation clusters do not end one. Trailing fragments without final punctuation still count.",
+          "title": "Sentence boundary rules"
         },
         {
-          "title": "A reading-level estimate, not a grade",
-          "body": "The Flesch Reading Ease estimate scores text from 0 to 100 using average sentence length and average syllables per word, and the formula inputs are shown beside the result. It is labeled as an estimate, and very short texts trigger a warning because the score is not stable on a few sentences. The formula dates back to Rudolf Flesch's 1948 test, which is [still the standard readability yardstick](https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests) bundled into word processors today."
+          "body": "The Flesch Reading Ease estimate scores text from 0 to 100 using average sentence length and average syllables per word, and the formula inputs are shown beside the result. It is labeled as an estimate, and very short texts trigger a warning because the score is not stable on a few sentences. The formula dates back to Rudolf Flesch's 1948 test, which is [still the standard readability yardstick](https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests) bundled into word processors today.",
+          "title": "A reading-level estimate, not a grade"
         },
         {
-          "title": "Copy the summary or export CSV",
-          "body": "Copy the full statistics summary, or export a sentence-by-sentence table as a CSV file. Cells that start with characters spreadsheets treat as formulas are escaped, so =SUM(...) style input opens as text."
+          "body": "Copy the full statistics summary, or export a sentence-by-sentence table as a CSV file. Cells that start with characters spreadsheets treat as formulas are escaped, so =SUM(...) style input opens as text.",
+          "title": "Copy the summary or export CSV"
         },
         {
-          "title": "Private by design",
-          "body": "The counting runs entirely in your browser. Your text never leaves your device, there is no account to create, and no analytics sees what you paste. The [privacy policy](/privacy/) spells this out."
+          "body": "The counting runs entirely in your browser. Your text never leaves your device, there is no account to create, and no analytics sees what you paste. The [privacy policy](/privacy/) spells this out.",
+          "title": "Private by design"
         }
       ],
       "table": {
@@ -63,14 +62,15 @@
           "Input",
           "Sentences"
         ],
+        "lastCheckedAt": "2026-12-28",
         "rows": [
           {
             "cells": [
               "Dr. Kim paid $3.50. Did it work? Yes!",
               "3"
             ],
-            "status": "working",
             "recordKey": "boundary-example-payment",
+            "status": "working",
             "observedAt": "2026-12-28"
           },
           {
@@ -78,8 +78,8 @@
               "(an empty input)",
               "0"
             ],
-            "status": "working",
             "recordKey": "boundary-example-empty",
+            "status": "working",
             "observedAt": "2026-12-28"
           },
           {
@@ -87,8 +87,8 @@
               "J. K. Rowling published it in 1997.",
               "1"
             ],
-            "status": "working",
             "recordKey": "boundary-example-initials",
+            "status": "working",
             "observedAt": "2026-12-28"
           },
           {
@@ -96,8 +96,8 @@
               "Wait... really?",
               "1"
             ],
-            "status": "working",
             "recordKey": "boundary-example-ellipsis",
+            "status": "working",
             "observedAt": "2026-12-28"
           },
           {
@@ -105,13 +105,38 @@
               "https://sentence-counter.com loads fast.",
               "1"
             ],
-            "status": "working",
             "recordKey": "boundary-example-link",
+            "status": "working",
             "observedAt": "2026-12-28"
           }
-        ],
-        "lastCheckedAt": "2026-12-28"
-      }
+        ]
+      },
+      "title": "How the count is decided"
+    },
+    {
+      "body": "Use the [sentence counter](/) as a sentence length checker: paste your draft above and each sentence gets a numbered length bar scaled to its word count, alongside the live sentence count and word count. Raise or lower the threshold (25 words by default) to highlight long sentences in place; for example, a 32-word sentence immediately stands out above a 20-word threshold.",
+      "id": "sentence-length-checker",
+      "title": "Sentence length checker: what the bars and threshold show"
+    },
+    {
+      "body": "Average sentence length divides total words by sentence count—for instance, 120 words across 6 sentences gives an average sentence length of 20 words. It summarizes rhythm across the whole passage, but it does not tell you which specific sentences drag, and a healthy average can still hide one 40-word sentence beside five short ones.",
+      "id": "average-sentence-length",
+      "title": "Average sentence length: what the number does and does not mean"
+    },
+    {
+      "body": "Try a five-sentence paragraph whose lengths are 18, 19, 32, 13 and 18 words: the sentence count is 5 and the total is 100 words, so the average sentence length is exactly 20 words. In the tool above, set the threshold to 25 and only the 32-word sentence is highlighted; click its bar to jump straight to that sentence in your text.",
+      "id": "worked-32-word-example",
+      "title": "Worked example: locate a 32-word sentence in a 20-word average text"
+    },
+    {
+      "body": "Split the 32-word sentence at its natural pause into two complete sentences with a period, while keeping abbreviations like Dr. and decimals like $3.50 intact so boundary rules do not miscount them. Re-checking the worked five-sentence paragraph after that split gives 6 sentences instead of 5, with no other boundary shifted. For step-by-step rewrites, see our guide on [how to shorten a sentence](/how-to-shorten-sentences/).",
+      "id": "shorten-keep-boundaries",
+      "title": "Shorten long sentences without changing the count boundary rules"
+    },
+    {
+      "body": "Paste your edited draft back into the [sentence counter tool](/) and click Count now to confirm sentence count, average sentence length and the long-sentence filter result, plus the Flesch Reading Ease estimate. When the numbers look right, use Copy summary for a quick report or Export CSV to save every sentence's word count and review the changes in a spreadsheet.",
+      "id": "recheck-and-export",
+      "title": "Check the rewritten text again and export the results"
     }
   ],
   "faq": [
