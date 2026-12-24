@@ -216,6 +216,25 @@
   margin: 0 auto;
   padding-inline: var(--sc-gutter);
 }
+.sc-sample-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 12px);
+}
+.sc-sample-facts li {
+  border: 1px solid var(--border, #d9d9d9);
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+.sc-quote {
+  margin: 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--accent, currentColor);
+}
+
 .sc-section {
   padding-block: var(--sc-section-gap);
 }

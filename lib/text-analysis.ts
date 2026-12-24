@@ -46,6 +46,12 @@ const ABBREVIATIONS = new Set(
   ].map((w) => w.toLowerCase()),
 );
 
+/** Day and month short forms ("Sat.", "Jan."): they only abbreviate when capitalized. */
+const DAY_MONTH = new Set([
+  "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec",
+  "mon", "tue", "wed", "thu", "fri", "sat", "sun",
+]);
+
 export function isBlank(text: string): boolean {
   return text.trim().length === 0;
 }
@@ -68,7 +74,13 @@ function isBoundaryDot(src: string, i: number): boolean {
   // Initials and single letters: "J. Smith", "A. Einstein".
   if (/^[A-Za-z]$/.test(word)) return false;
 
-  if (ABBREVIATIONS.has(word.toLowerCase())) return false;
+  const lower = word.toLowerCase();
+  if (ABBREVIATIONS.has(lower)) {
+    // A day or month short form only abbreviates when written capitalized
+    // ("Sat. morning"): a lowercase "sat." is the verb and ends its sentence.
+    if (DAY_MONTH.has(lower) && word[0] === lower[0]) return true;
+    return false;
+  }
 
   // Decimal or version number: "3.5", "v1.2".
   if (/\d$/.test(word)) return false;

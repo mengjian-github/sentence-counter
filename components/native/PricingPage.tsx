@@ -197,6 +197,34 @@ export function PricingPage({ content }: NativeRouteProps) {
           </div>
         </section>
 
+        <section className="sc-section" id="sample" data-section="sample">
+          <div className="sc-container">
+            <h2 className="sc-h2">See Pro&apos;s counting on a sample</h2>
+            <p>
+              Pro uses the same counting engine as the free counter. On this fixed two-sentence sample it
+              returns exactly these numbers — you can check them by hand:
+            </p>
+            <blockquote className="sc-quote">
+              <p>The cat sat. It rained all night.</p>
+            </blockquote>
+            <ul className="sc-sample-facts">
+              <li>2 sentences</li>
+              <li>7 words</li>
+              <li>longest sentence 4 words</li>
+              <li>average 3.5 words per sentence</li>
+            </ul>
+            <p>
+              The free counter produces the same numbers on the same text —{" "}
+              <a href="/">try it on the home tool</a>.
+            </p>
+            <p>
+              Pro is for the same counting across up to 5 documents at once and custom reports ($7/month,
+              $60/year). After Pro works for you, tell us how it went via{" "}
+              <a href="/contact/">/contact/</a>.
+            </p>
+          </div>
+        </section>
+
         <section className="sc-section" id="comparison" data-section="comparison">
           <div className="sc-container">
             <h2 className="sc-h2">Free and Pro, line by line</h2>

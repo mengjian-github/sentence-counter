@@ -3,6 +3,9 @@
 import { useMemo, useRef, useState } from "react";
 import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 import {
+  track,
+} from "@/lib/shipsite-events";
+import {
   splitSentences,
   countWords,
   countCharacters,
@@ -18,6 +21,15 @@ const SAMPLE = `Dr. Kim paid $3.50 at the corner shop, and she still had change 
 In the morning she counted the coins twice, because the till had shown a strange total the night before — a total that no one on the evening shift could explain, and that the manager promised to look into as soon as the delivery arrived, though everyone knew the delivery was late. She wrote it down.
 
 Wait... really?`;
+
+/** "Used the tool" fires at most once per session per source (kit dedupes against site reports too). */
+const usedToolSources = new Set<string>();
+function trackUsedTool(source: string) {
+  if (!usedToolSources.has(source)) {
+    usedToolSources.add(source);
+    track("used_tool", { path: "/" });
+  }
+}
 
 interface ToolProps {
   /** Words a sentence must reach to count as long (acceptance sample: 30). */
@@ -76,6 +88,7 @@ export function SentenceCounterTool({
 
   function run() {
     setError(null);
+    if (ready) trackUsedTool("run");
     setCounted(true);
   }
 
@@ -89,6 +102,7 @@ export function SentenceCounterTool({
     const reader = new FileReader();
     reader.onload = () => {
       setText(String(reader.result ?? ""));
+      trackUsedTool("file");
       setCounted(true);
     };
     reader.onerror = () => setError("The file could not be read. Try again.");
@@ -194,6 +208,7 @@ export function SentenceCounterTool({
             className="ss-quiet"
             onClick={() => {
               setText(SAMPLE);
+              trackUsedTool("sample");
               setCounted(true);
               setError(null);
             }}
