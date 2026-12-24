@@ -158,15 +158,15 @@ export function splitSentences(text: string): Sentence[] {
   return out;
 }
 
-/** Words: runs of letters and numbers with internal apostrophes ("don't" = 1).
- *  Hyphens split ("state-of-the-art" = 4), matching the demo's stated comparison. */
+/** Words: runs of letters with internal apostrophes ("don't" = 1), and numbers
+ *  with a decimal point kept together ("$3.50" = 1). Hyphens split ("state-of-the-art" = 4). */
 export function countWords(text: string): number {
-  const matches = text.match(/[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*/g);
+  const matches = text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*|\d+(?:\.\d+)?/g);
   return matches ? matches.length : 0;
 }
 
 export function listWords(text: string): string[] {
-  return text.match(/[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*/g) ?? [];
+  return text.match(/[A-Za-z]+(?:['’][A-Za-z]+)*|\d+(?:\.\d+)?/g) ?? [];
 }
 
 /** Characters: every visible character, whitespace included. */

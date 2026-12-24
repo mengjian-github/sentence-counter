@@ -70,9 +70,9 @@ export function SentenceCounterTool({
     };
   }, [text]);
 
-  const hasResult = counted && text.trim().length > 0;
+  const hasResult = counted;
   const ready = text.trim().length > 0;
-  const state = error ? "error" : hasResult ? "done" : "idle";
+  const state = error ? "error" : hasResult ? "success" : "idle";
 
   function run() {
     setError(null);
@@ -258,11 +258,11 @@ export function SentenceCounterTool({
           type="button"
           id="sc-run"
           data-tool-action="run"
+          data-jtbd-action="count-sentences"
           className="ss-primary sc-run"
-          aria-disabled={!ready}
           onClick={run}
         >
-          {ready ? "Count now" : "Add some text first"}
+          Count now
         </button>
         <button type="button" className="ss-secondary" onClick={copySummary}>
           {copied ? "Copied ✓" : "Copy summary"}

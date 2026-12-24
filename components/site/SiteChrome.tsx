@@ -61,6 +61,9 @@ export function SiteHeader({
           {(config.nav ?? []).map((item) => (
             <a key={item.href} href={item.href} aria-current={currentPathOf(item, path) ? "page" : undefined} onClick={close}>{item.label}</a>
           ))}
+          {(config.nav ?? []).some((item) => item.href === "/pricing/") ? null : (
+            <a href="/pricing/" onClick={close}>Pricing</a>
+          )}
         </nav>
         <div className="sc-menu-account">
           <Link className="sc-header-cta" href="/pricing/" onClick={close}>{t.offerBullets[0]}</Link>

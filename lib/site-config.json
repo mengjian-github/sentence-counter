@@ -268,16 +268,7 @@
       "lastModified": "2026-12-23"
     }
   ],
-  "nav": [
-    {
-      "label": "Sentence Counter",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  "nav": [],
   "navGroups": [
     {
       "label": "Guides",

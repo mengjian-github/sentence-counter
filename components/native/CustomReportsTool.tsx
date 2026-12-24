@@ -71,7 +71,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
 
   const ready = doc.text.trim().length > 0;
   const sectionsOut = useMemo(() => (counted && ready ? reportDoc(doc.text) : []), [doc.text, counted, ready]);
-  const state = error ? "error" : sectionsOut.length ? "done" : "idle";
+  const state = error ? "error" : sectionsOut.length ? "success" : "idle";
 
   const toggles: [keyof typeof sections, string][] = [
     ["counts", "Counts"],
@@ -248,6 +248,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
           type="button"
           id="cr-run"
           data-tool-action="run"
+          data-jtbd-action="build-report"
           className="ss-primary sc-run"
           aria-disabled={!ready}
           onClick={run}

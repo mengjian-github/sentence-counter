@@ -73,12 +73,13 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
   const [threshold, setThreshold] = useState(25);
   const fileRefs = [useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null)];
 
-  const ready = docs.length >= 2 && docs.every((d) => d.text.trim().length > 0);
+  const filled = docs.filter((d) => d.text.trim().length > 0).length;
+  const ready = filled > 0;
   const result = useMemo(() => {
     if (!counted || !ready) return null;
-    return docs.map((d) => analyse(d.name, d.text));
+    return docs.filter((d) => d.text.trim().length > 0).map((d) => analyse(d.name, d.text));
   }, [docs, counted, ready]);
-  const state = error ? "error" : result ? "done" : "idle";
+  const state = error ? "error" : result ? "success" : "idle";
 
   function setText(i: number, text: string) {
     setError(null);
@@ -116,7 +117,7 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
 
   function run() {
     if (!ready) {
-      setError("Add text to both documents before comparing.");
+      setError("Add text to at least one document before comparing.");
       return;
     }
     setError(null);
@@ -193,7 +194,7 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
             <textarea
               id={`cd-text-${i}`}
               name={`document-${i + 1}`}
-              data-tool-input={`document-${i + 1}`}
+              data-tool-input={i === 0 ? "text" : `document-${i + 1}`}
               value={d.text}
               onChange={(e) => setText(i, e.target.value)}
               placeholder={`Paste or type the text of document ${i + 1}…`}
@@ -266,11 +267,12 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
           type="button"
           id="cd-run"
           data-tool-action="run"
+          data-jtbd-action="compare-documents"
           className="ss-primary sc-run"
           aria-disabled={!ready}
           onClick={run}
         >
-          {ready ? `Compare ${docs.length} documents` : "Add text to both documents"}
+          {ready ? `Compare ${filled} document${filled === 1 ? "" : "s"}` : "Add text to both documents"}
         </button>
         <button type="button" className="ss-secondary" onClick={exportCsv} disabled={!result}>
           Export CSV
@@ -282,7 +284,7 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
           (result
             ? "Differences are highlighted; the wider number in each row leads."
             : ready
-              ? "Both documents are ready. Nothing is uploaded."
+              ? "Ready. Nothing is uploaded."
               : "Your comparison will appear here. Nothing is uploaded.")}
       </p>
 
