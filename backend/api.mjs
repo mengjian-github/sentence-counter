@@ -245,6 +245,19 @@ export async function handleApi(request, env) {
   // Sales are not open on this launch (free-first): nothing to buy today.
   if (path === "/api/pay/checkout") return json({ error: "checkout_not_available" }, 409);
 
+  // Sales status. Without payment keys the site is free-first and closed:
+  // keysBound=false and no mode (mode is read from the key the checkout
+  // would charge with, never guessed from the environment).
+  if (path === "/api/pay/status") {
+    const mode = paymentMode(env);
+    const products = [];
+    const priceEnv = env.PAYMENT_PRICE_PRO_MONTHLY || env.PAYMENT_PRICE_PRO_ANNUAL || "";
+    if (typeof priceEnv === "string" && priceEnv.length > 0) products.push(priceEnv);
+    return json(
+      { keysBound: mode !== null, mode, project: env.SHIPSITE_PROJECT_ID || null, products, ready: mode !== null }
+    );
+  }
+
   if (path === "/api/pay/return") return redirect("/pricing/");
 
   if (path === "/api/pay/portal") return json({ error: "portal_not_available" }, 409);
