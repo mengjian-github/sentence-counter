@@ -260,7 +260,7 @@
   margin-bottom: 0.5em;
   line-height: 1.6;
 }
-.sc-prose a {
+.sc-prose a:not(.ss-primary) {
   color: var(--accent);
 }
 

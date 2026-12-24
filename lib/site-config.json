@@ -266,6 +266,17 @@
       "copyContractRef": "copy:b740bb794791e2b87fab4541d2d2394e3af93c337aca38fa1fa442bcb676ca12",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Sentence Counter: What It Counts & How It Works",
+      "description": "What Sentence Counter does, how its counting rules work, what stays private in your browser, and how it fits with the site's other tools.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-24",
+      "canonical": "/about/"
     }
   ],
   "nav": [],
@@ -280,6 +291,10 @@
         {
           "label": "Custom Reports",
           "href": "/custom-reports/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         }
       ]
     }
@@ -1390,6 +1405,10 @@
     {
       "title": "Support",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"

@@ -33,6 +33,16 @@ export function CompareDocumentsPage({ content }: NativeRouteProps) {
         </section>
       ) : null}
 
+      <section className="sc-section" id="related" data-section="related">
+        <div className="sc-container">
+          <div className="sc-prose">
+            <p>
+              New to Sentence Counter? <a href="/about/">Read about what it counts and how it works</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <SiteFooter />
     </>
   );

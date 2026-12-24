@@ -1,0 +1,70 @@
+{
+  "title": "About Sentence Counter: What It Counts & How It Works",
+  "description": "What Sentence Counter does, how its counting rules work, what stays private in your browser, and how it fits with the site's other tools.",
+  "h1": "About Sentence Counter",
+  "heroText": "Sentence Counter is a browser-based tool for English writers who want more than a total. Paste or type your text on the home page and it instantly counts sentences, words, characters and paragraphs, calculates average words per sentence, and lists numbered sentences with length bars so you can see the shape of your writing.",
+  "ctas": [
+    {
+      "label": "Open the sentence counter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What the tool shows",
+      "body": "The counter is built for checking a piece of writing before you submit or send it: meeting a sentence limit, checking pacing, and finding sentences that have grown too long. You can set a length threshold and have long sentences highlighted in context rather than hunting through the text yourself.",
+      "items": [
+        {
+          "title": "Totals with a per-sentence view",
+          "body": "The summary gives you the overall counts, while the numbered sentence list and length bars show where individual sentences run short or long."
+        },
+        {
+          "title": "Readability, labeled as an estimate",
+          "body": "The readability result is a Flesch Reading Ease estimate, not a grade or a judgment of whether your writing is good. Short texts can produce unstable estimates because a small change in word or sentence length shifts the score sharply."
+        }
+      ]
+    },
+    {
+      "id": "counting-rules",
+      "title": "How sentence counts are decided",
+      "body": "A sentence is not always ended by the next period you see. The counting engine applies explicit boundary rules for abbreviations such as Dr., initials, decimals such as $3.50, links, quoted speech and ellipses so those periods are not treated as automatic sentence breaks.",
+      "items": [
+        {
+          "title": "A test you can reproduce",
+          "body": "Paste “Dr. Kim paid $3.50. Did it work? Yes!” into the counter: the abbreviation and decimal do not split the first sentence, and the question and exclamation each end one. The result is 3 sentences. Blank input reports 0."
+        },
+        {
+          "title": "The honest limit",
+          "body": "It gives consistent, rule-based counts, not an interpretation of meaning. Unusual punctuation, unconventional formatting or prose without standard sentence boundaries can still be ambiguous, and the tool does not rewrite grammar or turn English prose into another language's segmentation rules."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your text stays in your browser",
+      "body": "All counting runs locally in your browser. Text you paste or type is never uploaded for counting, and the free core requires no forced sign-in. The full privacy policy explains what, if anything, is stored or processed beyond that local counting."
+    },
+    {
+      "id": "where-it-fits",
+      "title": "Single drafts, comparisons and support",
+      "body": "The home page tool is for counting one document at a time, and its core features are there for you whenever you open it. When the job changes from counting a draft to comparing drafts, Compare Documents handles multi-document comparisons; when you need a reusable report, Custom Reports is the place for that.",
+      "items": [
+        {
+          "title": "For single documents",
+          "body": "Use the free counter for a paper, personal statement or other English draft when you want the totals and the sentence-by-sentence view together."
+        },
+        {
+          "title": "For Pro workflows",
+          "body": "Compare Documents and Custom Reports are Pro pages, intended for multi-document and reporting needs beyond the free counter's single-document focus."
+        }
+      ]
+    },
+    {
+      "id": "purpose-and-contact",
+      "title": "What it is for",
+      "body": "Sentence Counter exists to make sentence-level checking clear before you hand a piece of writing in: a count you can reproduce, long sentences you can actually find, and results whose limits are stated rather than dressed up. If a count looks wrong on your text or you need help, reach support through the contact page."
+    }
+  ]
+}
