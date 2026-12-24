@@ -1420,6 +1420,7 @@
   ],
   "footerNote": "Sentence Counter is an independent tool, not affiliated with Grammarly or any writing suite. Counts and the reading-level figure are computed in your browser and labelled as counts or estimates — they are not judgements of your writing.",
   "contactEmail": "hello@sentence-counter.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1427,7 +1428,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-61XXT80ZLS",
     "clarity": "zxkhn320vr",

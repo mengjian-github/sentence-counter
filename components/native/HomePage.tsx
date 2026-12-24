@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { SentenceCounterTool } from "@/components/native/SentenceCounterTool";
 import { PageSections, Faq } from "@/components/native/Sections";
+import { Closing } from "@/components/Layout";
 
 /**
  * / — the tool itself on the first screen, then the questions
@@ -32,6 +33,11 @@ export function HomePage({ content }: NativeRouteProps) {
         </section>
       ) : null}
 
+      <Closing
+        title="Count your text now"
+        line="Paste your text into the tool above and count sentences, words and reading ease in one pass."
+        action={<a className="ss-primary" href="#sc-tool">Count now</a>}
+      />
       <SiteFooter />
     </>
   );

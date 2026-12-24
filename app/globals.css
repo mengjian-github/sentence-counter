@@ -344,6 +344,9 @@
 .sc-tier-price small { font-family: var(--font-body); font-size: .9rem; font-weight: 400; color: var(--text-muted); }
 .sc-tier ul { margin: 0; padding-left: 20px; color: var(--text-muted); font-size: .95rem; display: grid; gap: 6px; }
 .sc-tier .sc-btn { margin-top: auto; width: 100%; text-align: left; }
+/* One alignment per card: everything in a pricing tier reads left */
+.sc-tier, .sc-tier .sc-tier-flag, .sc-tier .sc-tier-note { text-align: left; }
+.sc-tier .sc-btn, .sc-tier button, .sc-tier a[class], .sc-tier span[class] { text-align: left; justify-content: flex-start; }
 .sc-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius-chip); overflow: hidden; margin-top: 8px; }
 .sc-toggle button { font: inherit; font-weight: 600; border: none; background: var(--surface); color: var(--text-muted); padding: 9px 18px; min-height: 42px; cursor: pointer; }
 .sc-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }

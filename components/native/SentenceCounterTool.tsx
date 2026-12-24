@@ -200,31 +200,12 @@ export function SentenceCounterTool({
           >
             Try a sample
           </button>
-          <button
-            type="button"
-            className="ss-quiet"
-            onClick={() => {
-              setText("");
-              setCounted(false);
-              setError(null);
-            }}
-          >
-            Clear
-          </button>
         </div>
         <p className="status-line" role="status">
           {error ?? (ready ? "Counts update as you type." : "Your counts will appear here. Nothing is uploaded.")}
         </p>
         {error ? null : (
           <div className="sc-tool-row sc-tool-options">
-            <label className="sc-check">
-              <input
-                type="checkbox"
-                checked={showReadability}
-                onChange={(e) => setShowReadability(e.target.checked)}
-              />
-              Reading ease
-            </label>
             <label className="sc-check">
               <input
                 type="checkbox"
@@ -249,6 +230,28 @@ export function SentenceCounterTool({
                 words
               </label>
             ) : null}
+            <details className="sc-tool-more">
+              <summary>More options</summary>
+              <label className="sc-check">
+                <input
+                  type="checkbox"
+                  checked={showReadability}
+                  onChange={(e) => setShowReadability(e.target.checked)}
+                />
+                Reading ease (estimate)
+              </label>
+              <button
+                type="button"
+                className="ss-quiet"
+                onClick={() => {
+                  setText("");
+                  setCounted(false);
+                  setError(null);
+                }}
+              >
+                Clear
+              </button>
+            </details>
           </div>
         )}
       </div>
