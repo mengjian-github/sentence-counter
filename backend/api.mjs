@@ -57,6 +57,52 @@ async function verifyStripeSignature(secret, payload, header) {
   return diff === 0;
 }
 
+/** POST /api/_site/events — best-effort event record. Accepts {events:[…]},
+ *  a bare array, or a single event object; inserts each with an "evt_" id.
+ *  Never fails the page: an unreadable payload answers {received:true} so the
+ *  batch is dropped, not retried. */
+async function handleEvents(request, env) {
+  const db = env.DB;
+  if (!db) return json({ error: "db_missing" }, 500);
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ received: true });
+  }
+  const events = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload?.events)
+      ? payload.events
+      : [payload];
+  const rows = [];
+  for (const event of events.slice(0, 50)) {
+    if (!event || typeof event.name !== "string" || !event.name.trim()) continue;
+    const hex = Array.from(crypto.getRandomValues(new Uint8Array(8)))
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+    const occurred = Number(event.occurred_at ?? event.ts ?? Date.now());
+    rows.push([
+      `evt_${hex}`,
+      event.name.slice(0, 100),
+      typeof event.path === "string" ? event.path.slice(0, 300) : "/",
+      JSON.stringify(event.props ?? {}),
+      Number.isFinite(occurred) ? Math.round(occurred) : Date.now(),
+      typeof event.sid === "string" ? event.sid.slice(0, 100) : "",
+    ]);
+  }
+  if (!rows.length) return json({ received: true });
+  const statements = rows.map((row) =>
+    db
+      .prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+      )
+      .bind(...row),
+  );
+  await db.batch(statements);
+  return json({ received: true, stored: rows.length });
+}
+
 /** POST /api/_site/contact — rate-limited (10/hour/IP) insert, 200 {ok:true}. */
 async function handleContact(request, env) {
   let payload;
@@ -143,6 +189,8 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/_site/contact" && method === "POST") return handleContact(request, env);
+
+  if (path === "/api/_site/events" && method === "POST") return handleEvents(request, env);
 
   return json({ error: "not_found" }, 404);
 }
