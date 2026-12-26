@@ -1,0 +1,105 @@
+{
+  "title": "Sentence Counter vs Word Counter: What Each Counts",
+  "description": "Sentence counter vs word counter: what each tool counts, where the two disagree, and when a writer needs both numbers before submitting.",
+  "h1": "Sentence counter vs word counter: what each counts and when you need both",
+  "heroText": "A word counter counts tokens — the individual words in your text. A sentence counter counts units split by sentence boundary rules — where a period, question mark or exclamation mark ends one sentence and starts the next. The two can disagree on the same text, and they disagree most exactly where writing is hardest to check: abbreviations like Dr., decimals like $3.50, and short fragments like Yes! Both numbers matter before submission, because most length limits are set in words while most readability problems live inside individual sentences.",
+  "ctas": [
+    {
+      "label": "Open the Sentence Counter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "worked-example",
+      "title": "One short passage, two different answers",
+      "body": "The clearest way to see the difference is to count the same short passage both ways. Paste this text into the [home-page counter](/), or use the site's sample-load control to insert it exactly:\n\nTest Dr. Kim paid $3.50. Did it work? Yes!\n\nThis is the site's documented sample, and its checked output is **3 sentences, 9 words.** The word counter treats every space-separated token as a word, so Dr. counts as one word and $3.50. counts as another, giving nine tokens in total. The sentence counter applies boundary rules instead: the period after Dr. belongs to an abbreviation, not a sentence end, and the point inside $3.50 is a decimal, so both survive intact and the passage splits into exactly three sentences. Verify the result yourself by checking the numbered sentence list: three rows, each with its own word count and length bar.\n\nIf your own paste gives a different sentence count from the one shown here, the troubleshooting list further down this page covers the usual causes — stray punctuation, formatting pasted from a word processor, and truncated links.",
+      "items": [
+        {
+          "title": "Sentence 1 — Test Dr. Kim paid $3.50. — 5 words",
+          "body": "A naive splitter that cuts at every period would wrongly produce two sentences here: one ending after Dr. and one after $3.50. The boundary rules keep the abbreviation and the decimal together, which is why this one sentence exists at all. This is also the single most common disagreement between tools."
+        },
+        {
+          "title": "Sentence 2 — Did it work? — 3 words",
+          "body": "A question mark is an unambiguous boundary, so every splitter handles it the same way. The interesting work happened in the previous sentence, not here."
+        },
+        {
+          "title": "Sentence 3 — Yes! — 1 word",
+          "body": "An exclamation mark closes a one-word sentence. This is where the two counts genuinely disagree in spirit: a word counter sees a single token indistinguishable from any other word, while a sentence counter records a complete, very short sentence — which is exactly the kind of fragment you may want to know about before submitting."
+        }
+      ]
+    },
+    {
+      "id": "word-counter-answers",
+      "title": "What a word counter answers — and what it cannot",
+      "body": "A word counter answers one question well: how long is this text in total? That total is what nearly every external requirement is written against — an essay capped at a number of words, an application field that rejects overlong text, a submission guideline with a word range. When the gatekeeper asks for 500 words, the word counter is the tool that tells you whether you clear the gate.\n\nWhat a word counter cannot tell you is anything about the shape of the text inside the total. It cannot tell you which sentence is too long, because it never identifies sentences at all. It cannot show you where a boundary fell, so it cannot reveal a 60-word sentence buried inside 30 comfortable ones. Two passages with identical word counts can be trivially readable or genuinely punishing, and a total cannot distinguish them. If a reader tells you your writing feels dense, the word count will look fine — because it is measuring the wrong thing for that question."
+    },
+    {
+      "id": "sentence-counter-answers",
+      "title": "What a sentence counter answers",
+      "body": "A sentence counter answers the structural questions: how many sentences the text holds, how long each one is, and what the average sentence length comes to. With per-sentence lengths you can find the outliers — the sentence that runs three times longer than its neighbours — and edit that sentence in place rather than trimming blindly across the whole draft. The [sentence-length material](/) on the home page explains how to read that distribution, and the long-sentence filter highlights offenders inside the text so you can fix them in context.\n\nAccuracy is the catch. A sentence counter's number is only as good as its boundary rules. Real English text is full of periods that do not end sentences: abbreviations (Dr., e.g., U.S.), decimals ($3.50), ellipses (Wait… or maybe not…), links (example.com/pricing) and quotations with internal punctuation. A tool that simply splits at every period will over-count these; a tool that skips every period will under-count genuine sentences. This site's engine and its published splitting rules exist precisely to handle those cases, and the [counting rules](/) are written out so you can check them rather than trust a black box. The empty-text case is defined too: no text means 0 sentences, not an error or a blank screen."
+    },
+    {
+      "id": "when-you-need-both",
+      "title": "When you need both numbers",
+      "body": "Before submission, the two numbers do different jobs, and you usually need both in the same pass:\n\n- **The word count settles compliance.** Length limits are set in words, and the total is the number the reviewer or the form checks first.\n- **The sentence count settles quality.** Admissions readers and journal editors care about whether a draft rambles, and sentence-level statistics catch what a total hides.\n\nThe practical sequence is to check the word cap first, then run the sentence-level checks for long sentences before you submit. If the sentence-level check finds problems, splitting a long sentence changes the word count too — the two numbers interact. That is why a tool that gives both in one screen saves a round of editing: the [home-page counter](/) reports words, characters with and without spaces, sentences, paragraphs and average sentence length together, so a single paste answers both questions at once. If you find yourself needing to cut sentences to fit a cap, the guide on [how to shorten sentences](/how-to-shorten-sentences/) walks through cut-split-verify edits, and [Compare Documents](/compare-documents/) places two versions side by side when you want to confirm the rewrite kept the total where it needs to be."
+    },
+    {
+      "id": "comparison-table",
+      "title": "The comparison at a glance",
+      "body": "The table below condenses the whole comparison. Read the third column before you choose a tool: it names the task each one actually serves.",
+      "items": [
+        {
+          "title": "What it counts",
+          "body": "Word counter: space-separated tokens — words, abbreviations and numerals all count as one token each. Sentence counter: units delimited by sentence boundary rules, with per-sentence word counts and average sentence length."
+        },
+        {
+          "title": "What it cannot show",
+          "body": "Word counter: which sentence is too long, where a boundary fell, whether the text is structurally sound. Sentence counter: total length against a word cap — though this site reports the word total too, so you lose nothing by starting here."
+        },
+        {
+          "title": "Typical task it serves",
+          "body": "Word counter: meeting a 500-word essay cap or an application form's field limit. Sentence counter: finding and fixing the 50-word sentence before an editor does, and confirming the draft's rhythm."
+        }
+      ]
+    },
+    {
+      "id": "decision-criteria",
+      "title": "How to decide in three checks",
+      "body": "If you are unsure which number to reach for, run this quick decision sequence on any draft:\n\n1. **Is there a stated limit?** Find the requirement. If it says words, the word counter is mandatory and primary — no sentence count substitutes for it.\n2. **Is there a reader who judges quality?** Essays, applications and journal submissions are read by people who notice rambling. If yes, run the sentence check as well: scan the per-sentence list for any sentence far longer than its neighbours.\n3. **Are you editing after the first count?** Every split or cut changes both numbers. Re-run one tool that reports both, rather than pasting the revised text into two different sites and hoping their totals agree.\n\nA simple rule covers most cases: use the word counter to pass the gate, the sentence counter to survive the reading. When both numbers come from the same paste — as they do on the home page — the sequence collapses into one step."
+    },
+    {
+      "id": "limits-and-troubleshooting",
+      "title": "Limits, verification and troubleshooting",
+      "body": "Both counts have edges worth knowing before you trust a number. A word counter cannot verify that a \"word\" is a real word — it counts tokens, so a paste full of formatting artefacts inflates the total silently. A sentence counter cannot judge whether a one-word fragment is a deliberate stylistic choice or an accident; it reports Yes! as a full sentence because, by boundary rules, it is one.\n\nTo verify any count you get from any tool, work with short controlled inputs:\n\n- **Start from the documented sample.** The passage above gives 3 sentences and 9 words. If a tool disagrees with that, its boundary rules are the problem, not your text.\n- **Test one boundary at a time.** Paste a single abbreviation sentence, then a single decimal sentence, and watch which tool splits them wrongly. Cheap, fast, and it tells you exactly where a tool's rules end.\n- **Check the empty case.** An empty input should read 0, never an error.\n- **Watch pasted formatting.** Smart quotes, non-breaking spaces and hidden characters from word processors can shift both counts. If a result looks wrong, retype the passage in plain text and count again.\n\nIf the sentence count on this site differs from what you expected for your own text, walk through this list:\n\n1. **An abbreviation is being treated as an end.** Confirm the abbreviation is written normally; a missing period after Dr changes how the boundary rule applies.\n2. **A quotation contains its own period.** Punctuation inside quotes follows a specific rule; check the counting rules page to see how your case is handled.\n3. **A link or ellipsis sits near a sentence end.** These are the hardest boundaries in English; compare your text against the rules page examples.\n4. **You pasted from a PDF.** Line breaks and hyphenation artefacts are common. Paste as plain text into a scratch pad first, then into the counter.\n5. **Nothing above explains it.** Load the built-in sample again. If the sample still returns 3 sentences, your text has a boundary case worth checking against the published rules rather than a tool failure."
+    },
+    {
+      "id": "not-a-quality-score",
+      "title": "Neither number is a quality score",
+      "body": "Be honest with yourself about what both tools refuse to do: neither count measures readability, grammar or writing quality. A low word count can accompany terrible prose, and a tidy average sentence length can hide a garbled argument. The sentence statistics tell you where to look — a 55-word sentence is a fact — but the judgment about whether it works, and the edit itself, stay yours. This site deliberately does not rewrite sentences or grade text, and it labels estimates as estimates rather than pretending to certainty.\n\nWhat the numbers do give you is control: verify the cap, find the outlier, make the edit, and re-count. Everything on this page reduces to that loop."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which counter should I use when an application has a word cap?",
+      "answer": "The word counter. Word caps are defined in tokens, so the total word count is the number the requirement is written against — and the home-page counter reports the word total in the same paste, so you do not need a separate word-counter site."
+    },
+    {
+      "question": "Why do different tools give different sentence counts for the same text?",
+      "answer": "Because their boundary rules differ. A tool that splits at every period will count Dr. as a sentence end; one that skips every period will miss genuine ends. Abbreviations, decimals, ellipses, links and quoted punctuation are where tools diverge most. This site publishes its rules so you can verify a count instead of guessing."
+    },
+    {
+      "question": "Can I run both counters on the same text at once?",
+      "answer": "Yes. The home-page counter reports words, characters, sentences, paragraphs and average sentence length from a single paste, so both numbers come from the same text and the same rules — no cross-checking between sites required."
+    },
+    {
+      "question": "What does average sentence length actually mean?",
+      "answer": "It is the total word count of your text divided by the number of sentences. It summarizes the draft's rhythm, but averages hide outliers: one 60-word sentence among many short ones can leave the average looking healthy, which is why the per-sentence list matters more than the average alone."
+    },
+    {
+      "question": "Where can I verify exactly how the sentences are being counted?",
+      "answer": "On the counting rules published on the site, reachable from the home page, alongside the documented sample sentences — including Test Dr. Kim paid $3.50. Did it work? Yes! = 3 sentences — that let you reproduce every rule with your own pastes."
+    }
+  ]
+}

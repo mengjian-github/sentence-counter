@@ -103,7 +103,7 @@
     {
       "id": "boundary-notes",
       "title": "Why counts sometimes differ from a writer's intuition",
-      "body": "Sentence counts depend on punctuation boundaries, while your sense of a “real sentence” depends on grammar and meaning. The counter uses consistent boundary rules so its results can be reproduced. A sentence's word count is a measure of the text segment the engine identifies, which matters when a passage contains nonstandard punctuation.",
+      "body": "Sentence counts depend on punctuation boundaries, while your sense of a “real sentence” depends on grammar and meaning. The counter uses consistent boundary rules so its results can be reproduced. A sentence's word count is a measure of the text segment the engine identifies, which matters when a passage contains nonstandard punctuation. To see how a sentence count and a word count differ within one text — what each one counts, and when a writer needs both, read [Sentence counter vs word counter](/sentence-counter-vs-word-counter/).",
       "items": [
         {
           "title": "Quoted speech",

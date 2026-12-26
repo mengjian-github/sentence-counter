@@ -389,6 +389,23 @@
 .sc-hero-tool h1 { margin-bottom: 18px; }
 .sc-hero-tool .sc-lede { margin-top: 22px; }
 
+/* Shared heading classes: the type scale used by the page's h1 and section h2s */
+.sc-h1 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.sc-h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--accent-deep, var(--text));
+}
+
 /* Shared tool surface stat classes (figures are the result) */
 .stat-primary { display: grid; gap: 4px; }
 .stat-value { font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -397,6 +414,112 @@
 .sc-figure-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 22px; margin: 0; }
 .sc-figure-grid dt { color: var(--text-muted); font-size: 0.9rem; }
 .sc-figure-grid dd { margin: 2px 0 0; font-size: 1.35rem; }
+
+/* Note aside beside a figure (the counted passage and its bars) */
+.sc-note {
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+.sc-note > ol {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.sc-note > ol > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 44px;
+}
+.sc-note > ol > li > span:first-child { font-size: 0.95rem; }
+
+/* Figures drawn in code: the same passage counted both ways */
+.sc-vsc-figure {
+  margin: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  display: grid;
+  gap: 16px;
+}
+.sc-vsc-figure-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--accent-deep);
+}
+.sc-vsc-figure > div { display: grid; gap: 14px; align-content: start; }
+.sc-vsc-tag {
+  justify-self: start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--surface-alt);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.sc-vsc-rows { display: grid; gap: 10px; }
+.sc-vsc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(80px, 40%) auto;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 44px;
+}
+.sc-vsc-text { font-size: 0.95rem; }
+.sc-vsc-bar {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.sc-vsc-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.sc-vsc-words {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.sc-vsc-tokens { display: flex; flex-wrap: wrap; gap: 8px; }
+.sc-vsc-tokens > span {
+  font-size: 0.92rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 8px 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.sc-vsc-caption { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+.sc-vsc-hero-prose { margin-top: 18px; }
+.sc-vsc-passage .sc-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.sc-vsc-figure--single .sc-vsc-row { grid-template-columns: minmax(0, 1fr) minmax(80px, 40%) auto; }
+@media (max-width: 820px) {
+  .sc-vsc-passage .sc-container { grid-template-columns: minmax(0, 1fr); }
+  .sc-vsc-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .sc-vsc-row .sc-vsc-bar { grid-column: 1 / -1; }
+}
 
 /* Compare documents: one column per document, the difference ruled apart */
 .sc-compare-cols { display: grid; grid-template-columns: repeat(var(--sc-docs, 2), minmax(0, 1fr)); gap: 18px; align-items: stretch; }

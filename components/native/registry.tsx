@@ -12,6 +12,7 @@ import { TermsPage } from "./LegalPage";
 import { CookiesPage } from "./LegalPage";
 import { RefundPage } from "./LegalPage";
 import { CustomReportsPage } from "./CustomReportsPage";
+import { SentenceCounterVsWordCounterPage } from "./SentenceCounterVsWordCounterPage";
 import { PricingPage } from "./PricingPage";
 import { AboutPage } from "./AboutPage";
 import { ShortenSentencesPage } from "./ShortenSentencesPage";
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/about/": AboutPage,
   "/how-to-shorten-sentences/": ShortenSentencesPage,
+  "/sentence-counter-vs-word-counter/": SentenceCounterVsWordCounterPage,
 };
 

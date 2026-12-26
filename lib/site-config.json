@@ -288,6 +288,17 @@
       "navLabel": "Shorten sentences",
       "lastModified": "2026-12-24",
       "canonical": "/how-to-shorten-sentences/"
+    },
+    {
+      "path": "/sentence-counter-vs-word-counter/",
+      "contentKey": "sentence-counter-vs-word-counter",
+      "role": "compare",
+      "title": "Sentence Counter vs Word Counter: What Each Counts",
+      "description": "Sentence counter vs word counter: what each tool counts, where the two disagree, and when a writer needs both numbers before submitting.",
+      "index": true,
+      "navLabel": "Sentence vs word counter",
+      "lastModified": "2026-12-26",
+      "canonical": "/sentence-counter-vs-word-counter/"
     }
   ],
   "nav": [],
@@ -310,6 +321,10 @@
         {
           "label": "Shorten sentences",
           "href": "/how-to-shorten-sentences/"
+        },
+        {
+          "label": "Sentence vs word counter",
+          "href": "/sentence-counter-vs-word-counter/"
         }
       ]
     }
