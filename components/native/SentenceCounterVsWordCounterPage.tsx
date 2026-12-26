@@ -1,51 +1,60 @@
-import content from "@/content/sentence-counter-vs-word-counter.json";
-import { SiteHeader } from "@/components/site/SiteChrome";
-import { PageSections, Section, Faq, type SectionItem } from "@/components/native/Sections";
-import { SiteFooter } from "@/components/site/SiteChrome";
+import type { NativeRouteProps } from "@/components/native/registry";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { PageSections, Faq, RichText } from "@/components/native/Sections";
 
-type RelatedLink = { label: string; href: string };
+/**
+ * /sentence-counter-vs-word-counter/ — the comparison: what each counter
+ * counts, the jobs each one answers, and the loop that uses both on one draft.
+ * Content only: shared header, footer, hero and section furniture; the words
+ * come from content/sentence-counter-vs-word-counter.json untouched.
+ */
+export function SentenceCounterVsWordCounterPage({ content }: NativeRouteProps) {
+  const primary = content.ctas?.[0];
 
-const relatedLinks: RelatedLink[] = [
-  { label: "Home page counter", href: "/" },
-  { label: "Compare Documents", href: "/compare-documents/" },
-  { label: "How to Shorten Sentences", href: "/how-to-shorten-sentences/" },
-];
-
-export function SentenceCounterVsWordCounterPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="sc-main">
-        <section className="sc-hero">
-          <div className="sc-container sc-hero-inner">
-            <p className="sc-eyebrow">{content.eyebrow}</p>
-            <h1 className="sc-h1">{content.h1}</h1>
-            <p className="sc-lead">{content.heroText}</p>
-            <div className="sc-ctas">
-              {content.ctas.map((cta) => (
-                <a className="sc-btn-primary" href={cta.href} key={cta.label}>
-                  {cta.label}
-                </a>
-              ))}
-            </div>
+
+      <section className="sc-hero sc-hero-plain">
+        <div className="sc-container">
+          <h1 className="sc-h1">{content.h1}</h1>
+          <p className="sc-lede sc-hero-lede">
+            <RichText text={content.heroText ?? ""} />
+          </p>
+          {primary ? (
+            <p className="sc-hero-ctas">
+              <a className="ss-primary" href={primary.href}>
+                {primary.label}
+              </a>
+            </p>
+          ) : null}
+        </div>
+      </section>
+
+      <PageSections sections={content.sections} />
+
+      {content.faq?.length ? (
+        <section className="sc-section" id="faq">
+          <div className="sc-container">
+            <h2 className="sc-h2">Questions</h2>
+            <Faq items={content.faq} />
           </div>
         </section>
-        <PageSections sections={content.sections as { id: string; title: string; body?: string; items?: SectionItem[] }[]} />
-        <Section id="related-guides" title="Related guides">
-          <p>
-            Read the related guides for the two sides of this comparison, or start from the counter itself and run your own
-            draft through it.
-          </p>
-          <ul className="sc-list">
-            {relatedLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </Section>
-        <Faq items={content.faq} />
-      </main>
+      ) : null}
+
+      <section className="sc-section" id="related" data-section="related">
+        <div className="sc-container">
+          <div className="sc-prose">
+            <p>
+              Want both numbers on one screen? The counter on the <a href="/">home page</a> reports a total word count and a
+              numbered sentence list for the same draft. Compare two versions side by side in{" "}
+              <a href="/compare-documents/">Compare Documents</a>, or follow{" "}
+              <a href="/how-to-shorten-sentences/">how to shorten a sentence</a> once you know which sentences to cut.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <SiteFooter />
     </>
   );
