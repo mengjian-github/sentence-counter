@@ -53,6 +53,8 @@ migrations_dir = "migrations"
 
 [env.preview.vars]
 SHIPSITE_PROJECT_ID = "prj_041e4e2f-04b"
+PAYMENT_PRICE_PRO_MONTHLY = "price_1Uqw0xGILeKe9Uoavh7dEOqQ"
+PAYMENT_PRICE_PRO_ANNUAL = "price_1Uqw0yGILeKe9UoaF4bCbfl3"
 NEXT_PUBLIC_SITE_URL = "https://prj-041e4e2f-04b-sentence-counte.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -80,5 +82,7 @@ migrations_dir = "migrations"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_041e4e2f-04b"
+PAYMENT_PRICE_PRO_MONTHLY = "price_1Uqw0zGILeKe9Uoa6losEEjE"
+PAYMENT_PRICE_PRO_ANNUAL = "price_1Uqw10GILeKe9Uoarvnx5m6A"
 NEXT_PUBLIC_SITE_URL = "https://sentence-counter.com"
 SHIPSITE_ENVIRONMENT = "production"

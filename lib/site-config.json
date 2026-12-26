@@ -1165,9 +1165,9 @@
       "Estimate the Flesch Reading Ease score and grade level for English text from sentence, word and syllable counts, show the formula inputs, warn when the text is too short for a stable estimate, and label the result as an estimate."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1477,13 +1477,6 @@
   "footerNote": "Sentence Counter is an independent tool, not affiliated with Grammarly or any writing suite. Counts and the reading-level figure are computed in your browser and labelled as counts or estimates — they are not judgements of your writing.",
   "contactEmail": "hello@sentence-counter.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-61XXT80ZLS",
     "clarity": "zxkhn320vr",

@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { SiteEvents } from "@/components/SiteEvents";
+import { AccountArea } from "@/components/AccountArea";
 
 function currentPathOf(item: { label: string; href: string }, path: string): boolean {
   return path === item.href || (item.href !== "/" && path.startsWith(item.href));
@@ -44,6 +45,7 @@ export function SiteHeader({
         </nav>
         <div className="sc-actions">
           <Link className="sc-header-cta" href="/pricing/">{t.navPricing}</Link>
+          <AccountArea layout="menu" />
         </div>
         <button
           type="button"
@@ -65,8 +67,8 @@ export function SiteHeader({
             <a href="/pricing/" onClick={close}>Pricing</a>
           )}
         </nav>
-        <div className="sc-menu-account">
-          <Link className="sc-header-cta" href="/pricing/" onClick={close}>{t.offerBullets[0]}</Link>
+        <div className="sc-menu-account" onClick={close}>
+          <AccountArea layout="list" />
         </div>
       </div>
     </header>
