@@ -183,10 +183,6 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
     setCurrent(-1);
     setSelected(-1);
     setMore(false);
-    if (!ready) {
-      setReportState(null);
-      return;
-    }
     setRunning(true);
     window.setTimeout(() => {
       const r = report(text);
@@ -416,7 +412,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
               type="button"
               className="ss-primary"
               onClick={run}
-              disabled={!ready}
+              disabled={running}
               data-tool="sentence-counter"
               data-action="run"
             >
