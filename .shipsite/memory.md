@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-26 · Clicking a long-sentence bar in the Sentence Counter scrolls to and selects that sentence at its current character offset, and must work for repeated sentences, CRLF line endings, emoji and after clearing the input; the  — owner's words: "CSV四列中第四列表头应为 Text，输入既有逻辑和转义不能丢。点击长句条形按当前字符偏移定位并选中可见（重复句、CRLF、emoji及清空）。" — examples, not rules: CSV四列中第四列表头应为 Text — why: These are the specific behaviors of this tool the operator wants preserved and made correct during the current fix. (from owner)
 
 ## Never do
 _(none yet)_

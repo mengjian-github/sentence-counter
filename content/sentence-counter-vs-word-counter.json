@@ -1,0 +1,161 @@
+{
+  "seo": {
+    "title": "Sentence Counter vs Word Counter: What Each Tool Counts",
+    "description": "Sentence counter vs word counter: what each tool counts, when a word count is enough, and when you need both. Run the comparison on your own draft in the browser.",
+    "brandName": "Sentence Counter",
+    "primaryKeyword": "sentence counter vs word counter",
+    "secondaryKeywords": [
+      "sentence counter vs word counter",
+      "word counter vs sentence counter",
+      "count sentences or words",
+      "sentence count tool",
+      "word count tool"
+    ],
+    "lastVerified": "2026-01-09",
+    "searchIntent": "comparison",
+    "intentNote": "Compare the two counters, understand what each reports, and use both tools on a draft.",
+    "reviewNote": "Reviewed 2026-01-09 against the live home-page counter, its word counts and its boundary rules."
+  },
+  "title": "Sentence Counter vs Word Counter: What Each Tool Counts",
+  "description": "Sentence counter vs word counter: what each tool counts, when a word count is enough, and when you need both. Run the comparison on your own draft in the browser.",
+  "h1": "Sentence Counter vs Word Counter: What Each Tool Counts",
+  "heroText": "A word counter tells you how much you wrote. A sentence counter tells you how the text is built — how many sentences, how long each one is, and where the dense ones sit. Both tools read the same draft, so the honest answer is to use the one that answers the question you are actually asking, and often both.",
+  "ctas": [
+    {
+      "label": "Compare a draft",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-each-counts",
+      "title": "What a side-by-side comparison shows",
+      "body": "Both tools take one block of text and report numbers. The difference is the unit of the answer. The word counter reports a single total, so it answers “how long is this?” in one figure. The sentence counter reports a number of sentences plus a word count for each one, so it answers “how is this built?” and shows which sentence carries the most weight.\n\nThat is why a page asking “sentence counter vs word counter” is really asking which question you have. Length is a budget question; sentence structure is a clarity question. A draft can satisfy one and fail the other: a text can sit well under its word limit and still be hard to read because three long sentences in a row do the work of six short ones.",
+      "items": [
+        {
+          "title": "One number vs a list of numbers",
+          "body": "The word counter returns a total for the whole draft. The sentence counter returns the total too, but also a numbered list with a word count per sentence, so you can see the distribution instead of only the sum."
+        },
+        {
+          "title": "A total vs a location",
+          "body": "A total tells you the draft fits or does not fit. It cannot tell you where the weight is. The sentence counter marks the sentence that is carrying it, which is where the editing decision is made."
+        },
+        {
+          "title": "A budget question vs a clarity question",
+          "body": "“Do I have room for another paragraph?” and “Why does this paragraph feel dense?” are different questions with different answers. One is answered by a total, the other by structure."
+        }
+      ]
+    },
+    {
+      "id": "word-count-question",
+      "title": "When a word count is the right tool",
+      "body": "A word counter is the right tool whenever the constraint is length. It gives one number you can compare against a limit, a quota or a previous version, and it does so instantly for any draft. These are the jobs where a word count is the whole answer:",
+      "items": [
+        {
+          "title": "Staying inside a limit",
+          "body": "Application answers, abstracts, job postings and ad copy are written to a stated maximum. The remaining room is a subtraction, and a total is exactly the number that subtraction needs."
+        },
+        {
+          "title": "Tracking a draft across versions",
+          "body": "Comparing a first pass with a rewrite tells you whether you cut or added. A single comparable figure makes that comparison honest, and it takes no interpretation."
+        },
+        {
+          "title": "Reading time and effort",
+          "body": "A total word count converts to an estimate of how long the text takes to read. For a newsletter, a landing page or a documentation page, that estimate is usually the decision you are making."
+        },
+        {
+          "title": "Balancing two pieces of text",
+          "body": "When two sections should carry similar weight — two product descriptions, two answers in a form — equal totals are the simplest way to check the balance."
+        }
+      ]
+    },
+    {
+      "id": "sentence-count-question",
+      "title": "When a sentence count is the right tool",
+      "body": "A sentence counter is the right tool whenever the constraint is how the text reads. It reports how many sentences there are, how long each one is, and which ones stand out, so the answer points at a specific place in the draft. These are the jobs where structure is the question:",
+      "items": [
+        {
+          "title": "Finding the sentence doing too much",
+          "body": "A draft usually has one sentence carrying several ideas. A total word count hides it inside the sum; a per-sentence count puts it at the top of the list, ready to split."
+        },
+        {
+          "title": "Checking rhythm, not just length",
+          "body": "Two drafts of equal length can read completely differently. Counting sentences shows whether the text alternates short and long or runs several dense sentences back to back."
+        },
+        {
+          "title": "Preparing text for a hard limit per sentence",
+          "body": "Some briefs set a maximum sentence length for accessibility or plain-language reasons. That limit can only be checked sentence by sentence, which a word total cannot do."
+        },
+        {
+          "title": "Verifying an edit actually helped",
+          "body": "After splitting or trimming, re-counting shows the sentence count change and the new length of the sentence you touched, so you can confirm the edit landed where you meant it."
+        }
+      ]
+    },
+    {
+      "id": "when-you-need-both",
+      "title": "When you need both at once",
+      "body": "Most real editing jobs use both, in this order: count the words to know whether the draft fits, then count the sentences to know where to work. The word count sets the budget; the sentence count spends it. The same draft run through both tools gives two views of one document, and neither view is redundant — one says how much there is, the other says how it is arranged.\n\nA practical loop looks like this: paste the draft, read the total against your limit, then read the numbered sentence list for the sentences over your comfort threshold. Edit one sentence, paste again, and watch both numbers move. [Compare Documents](/compare-documents/) puts two versions of a draft side by side when you want the before and after statistics together rather than in two tabs.",
+      "items": [
+        {
+          "title": "Word count first: does it fit?",
+          "body": "Establish the total before editing so you know how much room the draft has. Without that number, every sentence edit is a guess about whether the piece is still too long."
+        },
+        {
+          "title": "Sentence count second: where is the weight?",
+          "body": "Read the numbered list and find the sentences that stand out. This is the step that turns a length problem into an editing decision you can act on."
+        },
+        {
+          "title": "Re-count after each edit",
+          "body": "Both tools recompute on every paste, so the loop stays verifiable: you see the total move and the sentence you changed get its new count, with no step taken on trust."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: same draft, two answers",
+      "body": "Paste this paragraph into the tool on the [home page](/) and read both answers:\n\nThe review team met on Monday to plan the spring newsletter. When the first draft came back from the printers, Maya realized that the opening paragraph, which she had written in a hurry before the meeting, repeated several points that the group had already agreed to cut, and she asked whether anyone could suggest a cleaner way to begin.\n\nThe word counter reports a single total for the paragraph. The sentence counter reports 2 sentences and shows that the second one is carrying almost the whole draft. The two answers are not in conflict: one says how much text there is, the other says that a single sentence is where the reading effort sits. Knowing that, the edit is obvious even before you decide what to cut.",
+      "items": [
+        {
+          "title": "The word counter's answer",
+          "body": "A total. Useful for the limit, for a version comparison and for reading time — and silent about which sentence is responsible for the total."
+        },
+        {
+          "title": "The sentence counter's answer",
+          "body": "2 sentences, with the second one far longer than the first. The length bar makes the imbalance visible without anyone counting words by eye."
+        },
+        {
+          "title": "What the pair tells you",
+          "body": "The draft is short enough overall and unevenly built. The fix is structural rather than a trim: split the long sentence so each one carries one idea."
+        }
+      ]
+    },
+    {
+      "id": "choosing-tool",
+      "title": "How to choose in one line",
+      "body": "If your question contains a limit, a quota, a version or a reading time, use the word counter. If your question contains “which sentence”, “why does it read badly” or “is it easy to follow”, use the sentence counter. If the question is about a draft you intend to publish, use both — first for the budget, then for the structure — and let the two numbers agree before you call the edit finished."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the difference between a sentence counter and a word counter?",
+      "answer": "A word counter reports how many words a block of text contains, as one total. A sentence counter reports how many sentences it contains and how many words each sentence has, usually as a numbered list. The first answers a length question; the second answers a structure question, showing where the text is dense."
+    },
+    {
+      "question": "Which one should I use for a word limit?",
+      "answer": "The word counter. A limit is stated in words, so the total is the number you compare against it, and it is the same figure across every version of the draft. The sentence counter also reports the total, but its value is the per-sentence breakdown that the limit itself does not need."
+    },
+    {
+      "question": "Can one tool do both jobs?",
+      "answer": "The sentence counter on this site's home page reports both: a total word count and a numbered sentence list with a word count per sentence. So the practical distinction is not two separate products but two views of the same text, and you read the view that matches your question."
+    },
+    {
+      "question": "Do the two tools count the same words?",
+      "answer": "Yes. Both count the same words in the same text, so a word total from either is comparable. What differs is only what is reported alongside it: a single figure, or that figure broken down sentence by sentence."
+    },
+    {
+      "question": "When would a sentence count matter more than a word count?",
+      "answer": "When the problem is how the text reads rather than how long it is. A paragraph can sit comfortably inside its word limit and still be hard to follow because a few very long sentences carry the whole passage. Sentence counts locate those sentences; word counts cannot."
+    }
+  ]
+}
