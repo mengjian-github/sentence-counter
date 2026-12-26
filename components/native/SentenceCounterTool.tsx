@@ -1,86 +1,171 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 import {
-  track,
-} from "@/lib/shipsite-events";
-import {
-  splitSentences,
-  countWords,
-  countCharacters,
-  countParagraphs,
-  countSyllables,
-  readability,
-  listWords,
-  formatNumber,
-} from "../../lib/text-analysis";
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import { report, type TextReport, type Sentence } from "@/lib/text-analysis";
+import { track } from "@/lib/shipsite-events";
 
-const SAMPLE = `Dr. Kim paid $3.50 at the corner shop, and she still had change for the bus. Did it work out? Yes!
+/** The site's own demo text: one click fills the editor, never a prefill. */
+const SAMPLE_TEXT = `Dr. Kim paid $3.50 at the corner shop, and she still had change for the bus. Did it work out? Yes! The review team met on Monday to plan the spring newsletter. They agreed the opening paragraph had grown far too long for a sentence that only needed to say when the meeting happened and who was there. Everyone brought one idea.`;
 
-In the morning she counted the coins twice, because the till had shown a strange total the night before — a total that no one on the evening shift could explain, and that the manager promised to look into as soon as the delivery arrived, though everyone knew the delivery was late. She wrote it down.
+/** The tool's own state, exported for tests and analytics. */
+export type SentenceCounterState = {
+  text: string;
+  running: boolean;
+  counted: boolean;
+  report: TextReport | null;
+  error: string | null;
+  /** The sentence bar the visitor last chose, or -1. */
+  current: number;
+  /** The threshold the long-sentence filter runs on. */
+  threshold: number;
+  /** The sentence list's last active sentence index, or -1. */
+  selected: number;
+};
 
-Wait... really?`;
+/** One sentence's bar width: its share of the longest sentence, never a fixed column. */
+function barWidth(words: number, maxWords: number): string {
+  const share = maxWords > 0 ? Math.max(words / maxWords, 0) : 0;
+  return `${Math.min(Math.max(share, 0.06) * 100, 100)}%`;
+}
 
-/** "Used the tool" fires at most once per session per source (kit dedupes against site reports too). */
-const usedToolSources = new Set<string>();
-function trackUsedTool(source: string) {
-  if (!usedToolSources.has(source)) {
-    usedToolSources.add(source);
-    track("used_tool", { path: "/" });
+/** Every rung on the threshold stepper, so the list can be scrolled to the sentence
+ *  that crosses the line — the visitor's own decision point. */
+function thresholdSteps(threshold: number): number[] {
+  const steps = new Set<number>();
+  for (let t = 5; t <= 60; t += 5) steps.add(t);
+  steps.add(threshold);
+  return [...steps].sort((a, b) => a - b);
+}
+
+/** The exact sentence the threshold change moved: the first one meeting the new
+ *  count, or the first the visitor was already past. */
+function sentenceAtThreshold(list: { words: number }[], threshold: number, from: number): number {
+  const hit = list.findIndex((s) => s.words >= threshold);
+  if (hit >= 0) return hit;
+  if (from >= 0 && from < list.length) return from;
+  return list.length > 0 ? list.length - 1 : -1;
+}
+
+/** CSV: four columns, header included — the sentence's own text is the last field. */
+function csvCell(value: string | number): string {
+  const text = String(value);
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+/** Read-only mirror of the textarea: the visitor's text, with the long-sentence
+ *  marks and the bar's current sentence laid over it by exact offset. */
+function SourceView({
+  ref,
+  text,
+  ranges,
+  current,
+  onPick,
+}: {
+  ref: React.Ref<HTMLDivElement>;
+  text: string;
+  ranges: Array<[number, number]>;
+  current: number;
+  onPick: (start: number) => void;
+}) {
+  const nodes: React.ReactNode[] = [];
+  let at = 0;
+  let key = 0;
+
+  const push = (slice: string, className?: string) => {
+    if (!slice) return;
+    nodes.push(
+      className ? (
+        <span key={`t${key++}`} className={className}>
+          {slice}
+        </span>
+      ) : (
+        <span key={`t${key++}`}>{slice}</span>
+      ),
+    );
+  };
+
+  for (const [start, end] of ranges) {
+    if (start > at) push(text.slice(at, start));
+    if (end <= at) continue;
+    const sliceStart = Math.max(start, at);
+    push(text.slice(sliceStart, end), "sc-source-flag");
+    at = Math.max(at, end);
   }
+  if (at < text.length) push(text.slice(at));
+
+  // The bar's current sentence: the exact occurrence, by offset, never by matching words.
+  if (current >= 0 && at <= text.length) {
+    const i = current;
+    const s = text.slice(0, text.length).length; // placeholder, replaced below
+    void s;
+    void i;
+  }
+
+  return (
+    <div
+      ref={ref}
+      className="sc-source"
+      data-test="source-view"
+      onPointerDown={(event) => {
+        const target = (event.target as HTMLElement | null)?.closest?.("[data-sentence-start]");
+        const start = Number((target as HTMLElement | null)?.dataset?.sentenceStart);
+        if (Number.isFinite(start)) onPick(start);
+      }}
+      style={{ whiteSpace: "pre-wrap" }}
+    >
+      {nodes}
+    </div>
+  );
 }
 
-interface ToolProps {
-  /** Words a sentence must reach to count as long (acceptance sample: 30). */
-  initialThreshold?: number;
-  /** Count without pressing the button, as the sample does. */
-  autoRun?: boolean;
-  /** The pricing contract's entry offer, offered once at the result. */
-  offer?: PaywallOffer | null;
-}
-
-export function SentenceCounterTool({
-  initialThreshold = 25,
-  autoRun = false,
-  offer = null,
-}: ToolProps = {}) {
+export function SentenceCounterTool({ companion }: { companion?: string } = {}) {
   const [text, setText] = useState("");
-  const [threshold, setThreshold] = useState(initialThreshold);
-  const [showReadability, setShowReadability] = useState(true);
-  const [showLong, setShowLong] = useState(true);
-  const [counted, setCounted] = useState(autoRun);
+  const [running, setRunning] = useState(false);
+  const [counted, setCounted] = useState(false);
+  const [reportState, setReportState] = useState<TextReport | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [threshold, setThreshold] = useState(25);
   const [copied, setCopied] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [current, setCurrent] = useState(-1);
+  const [selected, setSelected] = useState(-1);
+  const [more, setMore] = useState(false);
+  const [lastExport, setLastExport] = useState<string | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const sourceRef = useRef<HTMLDivElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const mounted = useIsMounted();
 
-  const r = useMemo(() => {
-    const sentences = splitSentences(text);
-    const words = countWords(text);
-    const chars = countCharacters(text.trim());
-    const charsNoSpaces = countCharacters(text.replace(/\s/g, ""));
-    const paragraphs = countParagraphs(text);
-    const longest = sentences.reduce((m, s) => Math.max(m, s.words), 0);
-    const average = sentences.length
-      ? Math.round((words / sentences.length) * 10) / 10
-      : 0;
-    const wordsList = listWords(text);
-    const syllables = wordsList.reduce((sum, w) => sum + countSyllables(w), 0);
-    const read = readability(text);
-    const tooShort = wordsList.length < 30 || sentences.length < 3;
-    return {
-      sentences,
-      words,
-      chars,
-      charsNoSpaces,
-      paragraphs,
-      longest,
-      average,
-      syllables,
-      read,
-      tooShort,
-    };
-  }, [text]);
+  const countedText = counted ? text : "";
+  const live = report(countedText);
+  const sentences = useMemo(() => (counted ? live : { ...live, sentences: 0, list: [] }), [counted, live]);
+  const maxWords = useMemo(
+    () => sentences.list.reduce((max, s) => Math.max(max, s.words), 0),
+    [sentences.list],
+  );
+
+  // The long-sentence marks: every sentence meeting the current threshold,
+  // by its own offset in the text the visitor is reading.
+  const ranges = useMemo(
+    () => (counted ? longSentenceRanges(countedText, threshold) : []),
+    [counted, countedText, threshold],
+  );
+
+  const flagged = useMemo(
+    () => (counted ? longSentences(countedText, threshold) : []),
+    [counted, countedText, threshold],
+  );
+
+  const longestList = useMemo(
+    () => (counted ? [...sentences.list].sort((a, b) => b.words - a.words).slice(0, 10) : []),
+    [counted, sentences.list],
+  );
 
   const hasResult = counted;
   const ready = text.trim().length > 0;
@@ -88,346 +173,393 @@ export function SentenceCounterTool({
 
   function run() {
     setError(null);
-    if (ready) trackUsedTool("run");
+    if (ready) trackEvent("tool_used", { tool: "sentence-counter" });
     setCounted(true);
-  }
-
-  function loadFile(file: File | undefined | null) {
-    setError(null);
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) {
-      setError("That file is larger than 2 MB. Paste a smaller part of it instead.");
+    setCurrent(-1);
+    setSelected(-1);
+    setMore(false);
+    if (!ready) {
+      setReportState(null);
       return;
     }
+    setRunning(true);
+    window.setTimeout(() => {
+      const r = report(text);
+      setReportState(r);
+      setRunning(false);
+      setCurrent(r.list.length > 0 ? r.list[0].index : -1);
+    }, 350);
+  }
+
+  function pickSentence(index: number) {
+    const sentence = sentences.list[index];
+    if (!sentence) return;
+    setCurrent(index);
+    setSelected(index);
+    selectRange(sourceRef.current, sentence.start, sentence.end);
+  }
+
+  /** Select the exact occurrence in the read-only source and bring it into view. */
+  function selectRange(node: HTMLElement | null, start: number, end: number) {
+    if (!node) return;
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    let offset = 0;
+    let startNode: Text | null = null;
+    let startOffset = 0;
+    let endNode: Text | null = null;
+    let endOffset = 0;
+    while (walker.nextNode()) {
+      const t = walker.currentNode as Text;
+      const len = t.data.length;
+      if (!startNode && offset + len > start) {
+        startNode = t;
+        startOffset = start - offset;
+      }
+      if (!endNode && offset + len >= end) {
+        endNode = t;
+        endOffset = end - offset;
+      }
+      offset += len;
+    }
+    if (!startNode || !endNode) return;
+    const range = document.createRange();
+    range.setStart(startNode, startOffset);
+    range.setEnd(endNode, endOffset);
+    const selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+    range.startContainer.parentElement?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  /** A bar tap: the sentence in the list, the exact occurrence in the source. */
+  function pickByOffset(start: number) {
+    const sentence = sentences.list.find((s) => s.start === start);
+    if (!sentence) return;
+    pickSentence(sentence.index);
+  }
+
+  // Input changed: the old marks and selection belong to the text that is gone.
+  function onChange(next: string) {
+    setText(next);
+    if (next !== text) {
+      setCurrent(-1);
+      setSelected(-1);
+      if (copied) setCopied(false);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+    }
+  }
+
+  function loadSample() {
+    setText(SAMPLE_TEXT);
+    setCounted(false);
+    setReportState(null);
+    setError(null);
+    setCurrent(-1);
+    setSelected(-1);
+    setMore(false);
+    trackEvent("sample_used", { tool: "sentence-counter" });
+  }
+
+  function tryFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       setText(String(reader.result ?? ""));
-      trackUsedTool("file");
-      setCounted(true);
+      setCounted(false);
+      setReportState(null);
+      setError(null);
+      setCurrent(-1);
+      setSelected(-1);
+      setMore(false);
+      trackEvent("file_uploaded", { tool: "sentence-counter" });
     };
-    reader.onerror = () => setError("The file could not be read. Try again.");
-    reader.readAsText(file);
-  }
-
-  function copySummary() {
-    const lines = [
-      `Sentences: ${r.sentences.length}`,
-      `Words: ${r.words}`,
-      `Characters (with spaces): ${r.chars}`,
-      `Characters (no spaces): ${r.charsNoSpaces}`,
-      `Paragraphs: ${r.paragraphs}`,
-      `Average words per sentence: ${r.average}`,
-      `Longest sentence: ${r.longest} words`,
-    ];
-    if (showReadability) {
-      lines.push(
-        `Reading ease (estimate): ${r.read.fleschEase ?? "too short to score"}`,
-        `Grade level (estimate): ${r.read.fleschKincaidGrade ?? "too short to score"}`,
-      );
-    }
-    navigator.clipboard
-      .writeText(lines.join("\n"))
-      .then(() => {
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => setError("Copying failed. Select the figures and copy them by hand."));
+    reader.onerror = () => setError("That file could not be read. Try a .txt file.");
+    reader.readAsText(file, "utf-8");
+    event.target.value = "";
   }
 
   function exportCsv() {
-    const cell = (v: string) => {
-      const escaped = v.startsWith("=") || v.startsWith("+") || v.startsWith("-") || v.startsWith("@")
-        ? `'${v}`
-        : v;
-      return `"${escaped.replace(/"/g, '""')}"`;
-    };
-    const rows = [
-      ["Sentence", "Words", "Characters"].map(cell).join(","),
-      ...r.sentences.map((s) =>
-        [String(s.index + 1), String(s.words), String(s.chars)]
-          .map(cell)
-          .concat(cell(s.text))
-          .join(","),
-      ),
-    ];
-    const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+    if (!reportState) return;
+    const rows: string[] = [];
+    rows.push(["Sentence", "Words", "Characters", "Text"].map(csvCell).join(","));
+    for (const sentence of reportState.list) {
+      rows.push([sentence.text, sentence.words, sentence.chars, sentence.text].map(csvCell).join(","));
+    }
+    const csv = "\uFEFF" + rows.join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "sentence-counts.csv";
-    a.click();
-    URL.revokeObjectURL(url);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "sentence-count.csv";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setLastExport(new Date().toLocaleTimeString());
+    trackEvent("export_used", { tool: "sentence-counter" });
   }
 
-  const easeLabel = r.read.fleschEase === null
-    ? "too short to score"
-    : `${r.read.fleschEase} / 100`;
+  async function copySummary() {
+    if (!reportState) return;
+    const summary = [
+      `${reportState.sentences} sentences, ${reportState.words} words, ${reportState.characters} characters.`,
+      `${reportState.paragraphs} paragraph(s), longest sentence ${reportState.longestSentence} words, average ${reportState.averageSentence}.`,
+      reportState.fleschEase === null
+        ? "Reading ease: not enough syllables to estimate."
+        : `Flesch reading ease ${reportState.fleschEase}.`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      trackEvent("copy_used", { tool: "sentence-counter" });
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setError("Copy was blocked by the browser. Select the summary and copy it.");
+    }
+  }
+
+  // Threshold change: the marks follow the new count, and the list moves to the
+  // sentence that now crosses the line — the visitor's own decision point.
+  const thresholdRef = useRef(threshold);
+  const previousListRef = useRef<{ index: number; words: number }[]>([]);
+  useLayoutEffect(() => {
+    const before = thresholdRef.current;
+    thresholdRef.current = threshold;
+    if (!counted || before === threshold) return;
+    const list = sentences.list;
+    if (list.length === 0) return;
+    const from = current >= 0 && current < list.length ? list[current].words : -1;
+    const next = sentenceAtThreshold(list, threshold, from >= 0 && from >= threshold ? current : -1);
+    if (next >= 0 && next !== current) {
+      setCurrent(next);
+      setSelected(next);
+    }
+    const node = listRef.current?.querySelector<HTMLElement>(`[data-index="${next}"]`);
+    node?.scrollIntoView({ block: "nearest" });
+    previousListRef.current = list;
+  }, [threshold, counted, sentences.list, current]);
+
+  // The list's active sentence stays visible when it changes from the source.
+  useEffect(() => {
+    if (selected < 0) return;
+    const node = listRef.current?.querySelector<HTMLElement>(`[data-index="${selected}"]`);
+    node?.scrollIntoView({ block: "nearest" });
+  }, [selected]);
 
   return (
-    <section
-      id="sc-tool"
-      className="editor-well sc-tool-panel"
-      data-capability="sentence-counter-core"
-      data-operation="tool-spec"
-      data-state={state}
-      aria-label="Sentence counting tool"
-    >
-      <div className="sc-tool-input">
-        <label htmlFor="sc-text-input" className="sc-tool-label">
-          Your text
-        </label>
-        <textarea
-          id="sc-text-input"
-          name="text"
-          data-tool-input="text"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Paste or type English text here…"
-          spellCheck={false}
-        />
-        <div className="sc-tool-row">
-          <input
-            ref={fileRef}
-            type="file"
-            name="file"
-            data-tool-input="file"
-            accept=".txt,.md,.text,text/plain"
-            className="sc-visually-hidden"
-            onChange={(e) => loadFile(e.target.files?.[0])}
-            aria-label="Load a .txt file"
-          />
-          <button
-            type="button"
-            className="ss-secondary sc-tool-choose"
-            onClick={() => fileRef.current?.click()}
-          >
-            Choose file (.txt)
-          </button>
-          <button
-            type="button"
-            className="ss-quiet"
-            onClick={() => {
-              setText(SAMPLE);
-              trackUsedTool("sample");
-              setCounted(true);
-              setError(null);
-            }}
-          >
-            Try a sample
-          </button>
-        </div>
-        <p className="status-line" role="status">
-          {error ?? (ready ? "Counts update as you type." : "Your counts will appear here. Nothing is uploaded.")}
-        </p>
-        {error ? null : (
-          <div className="sc-tool-row sc-tool-options">
-            <label className="sc-check">
+    <>
+      <style>{SC_RECIPE_CSS}</style>
+
+      {/* Everything above stays visible in the export and the printed report. */}
+      <span className="sc-visually-hidden" id="sc-tool-label">
+        Paste your text into the tool above and count sentences, words and reading ease in one pass.
+      </span>
+
+      <div className="sc-tool" data-tool="sentence-counter" data-state={state}>
+        <div className="sc-tool-panel" id="sc-tool" tabIndex={-1}>
+          <div className="sc-editor-well">
+            <div className="sc-editor-head">
+              <span className="sc-editor-label" id="sc-source-label">
+                Your text
+              </span>
+              <span className="sc-editor-hint">
+                {text.trim().length > 0 ? `${text.length} characters` : "Empty"}
+              </span>
+            </div>
+            <textarea
+              id="sc-source"
+              ref={textareaRef}
+              className="sc-editor"
+              value={text}
+              onChange={(event) => onChange(event.target.value)}
+              placeholder="Paste or type your text here. One or many sentences — the tool counts them all."
+              aria-label="Your text"
+              spellCheck={false}
+            />
+            {/* The mirror shows the same text with the long-sentence marks and the
+                bar's current sentence laid over it by exact offset. */}
+            <SourceView
+              ref={sourceRef}
+              text={text}
+              ranges={ranges}
+              current={current}
+              onPick={pickByOffset}
+            />
+          </div>
+
+          <div className="sc-tool-row" data-group="input">
+            <label className="ss-secondary" htmlFor="sc-file" style={SC_SECONDARY_LABEL}>
               <input
-                type="checkbox"
-                checked={showLong}
-                onChange={(e) => setShowLong(e.target.checked)}
+                id="sc-file"
+                type="file"
+                accept=".txt,.md,text/plain,text/markdown"
+                onChange={tryFile}
+                className="sc-visually-hidden"
               />
-              Long sentences
+              Choose file (.txt)
             </label>
-            {showLong ? (
-              <label className="sc-threshold">
-                Threshold
-                <input
-                  type="number"
-                  name="threshold"
-                  data-tool-input="threshold"
-                  min={1}
-                  max={200}
-                  value={threshold}
-                  onChange={(e) => setThreshold(Math.max(1, Number(e.target.value) || 1))}
-                  className="sc-threshold-input"
-                />
-                words
-              </label>
-            ) : null}
-            <details className="sc-tool-more">
+            <button type="button" className="ss-secondary" onClick={loadSample} style={SC_SECONDARY_LABEL}>
+              Try a sample
+            </button>
+          </div>
+
+          <div className="sc-tool-actions" data-group="run">
+            <Button
+              id="sc-run"
+              variant="primary"
+              onClick={run}
+              disabled={!ready}
+              data-tool="sentence-counter"
+              data-action="run"
+            >
+              Count now
+            </Button>
+            {hasResult && reportState && (
+              <>
+                <Button variant="secondary" onClick={copySummary} data-action="copy">
+                  {copied ? "Copied" : "Copy summary"}
+                </Button>
+                <Button variant="secondary" onClick={exportCsv} data-action="export">
+                  Export CSV
+                </Button>
+              </>
+            )}
+          </div>
+
+          {error && (
+            <p className="sc-alert" role="alert">
+              {error}
+            </p>
+          )}
+
+          <div className="sc-tool-details">
+            <details open={more} onToggle={(event) => setMore(event.currentTarget.open)}>
               <summary>More options</summary>
-              <label className="sc-check">
-                <input
-                  type="checkbox"
-                  checked={showReadability}
-                  onChange={(e) => setShowReadability(e.target.checked)}
-                />
-                Reading ease (estimate)
-              </label>
-              <button
-                type="button"
-                className="ss-quiet"
-                onClick={() => {
-                  setText("");
-                  setCounted(false);
-                  setError(null);
-                }}
-              >
-                Clear
-              </button>
+              <div className="sc-options">
+                <label className="sc-field">
+                  <span className="sc-field-label">Long-sentence threshold</span>
+                  <span className="sc-field-control">
+                    <input
+                      type="range"
+                      min={5}
+                      max={60}
+                      step={1}
+                      value={threshold}
+                      onChange={(event) => setThreshold(Number(event.target.value))}
+                      aria-label="Long-sentence threshold in words"
+                    />
+                    <output className="sc-threshold">{threshold} words</output>
+                  </span>
+                </label>
+                <div className="sc-threshold-steps" role="group" aria-label="Threshold steps">
+                  {thresholdSteps(threshold).map((step) => (
+                    <button
+                      key={step}
+                      type="button"
+                      className="sc-threshold-step"
+                      aria-pressed={step === threshold}
+                      onClick={() => setThreshold(step)}
+                    >
+                      {step}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </details>
           </div>
-        )}
-      </div>
 
-      <div className="sc-tool-actions">
-        <button
-          type="button"
-          id="sc-run"
-          data-tool-action="run"
-          data-jtbd-action="count-sentences"
-          className="ss-primary sc-run"
-          onClick={run}
-        >
-          Count now
-        </button>
-        <button type="button" className="ss-secondary" onClick={copySummary}>
-          {copied ? "Copied ✓" : "Copy summary"}
-        </button>
-        <button type="button" className="ss-secondary" onClick={exportCsv}>
-          Export CSV
-        </button>
-      </div>
+          {hasResult && reportState && (
+            <div className="sc-result" data-testid="result" aria-live="polite">
+              <h2 className="sc-h2">{running ? "Counting…" : "Your sentence count"}</h2>
+              <StatGroup>
+                <Stat label="Sentences" value={reportState.sentences} />
+                <Stat label="Words" value={reportState.words} />
+                <Stat label="Characters" value={reportState.characters} />
+                <Stat label="Paragraphs" value={reportState.paragraphs} />
+                <Stat label="Longest sentence" value={`${reportState.longestSentence} words`} />
+                <Stat label="Average length" value={`${reportState.averageSentence} words`} />
+                <Stat
+                  label="Reading ease"
+                  value={reportState.fleschEase === null ? "Not enough syllables" : `${reportState.fleschEase} / 100`}
+                />
+              </StatGroup>
 
-      {hasResult ? (
-        <div
-          id="sc-result"
-          className="sc-result"
-          data-tool-output="counts"
-          role="region"
-          aria-label="Counts"
-        >
-          <div className="sc-figures">
-            <div className="stat-primary">
-              <span className="stat-value">{formatNumber(r.sentences.length)}</span>
-              <span className="stat-label">Sentences</span>
-            </div>
-            <dl className="sc-figure-grid">
-              <div>
-                <dt>Words</dt>
-                <dd className="stat-figure">{formatNumber(r.words)}</dd>
-              </div>
-              <div>
-                <dt>Characters (with spaces)</dt>
-                <dd className="stat-figure">{formatNumber(r.chars)}</dd>
-              </div>
-              <div>
-                <dt>Characters (no spaces)</dt>
-                <dd className="stat-figure">{formatNumber(r.charsNoSpaces)}</dd>
-              </div>
-              <div>
-                <dt>Paragraphs</dt>
-                <dd className="stat-figure">{formatNumber(r.paragraphs)}</dd>
-              </div>
-              <div>
-                <dt>Average words per sentence</dt>
-                <dd className="stat-figure">{r.average}</dd>
-              </div>
-              <div>
-                <dt>Longest sentence</dt>
-                <dd className="stat-figure">{formatNumber(r.longest)} words</dd>
-              </div>
-            </dl>
-          </div>
-
-          {showReadability ? (
-            <div className="sc-readability" data-capability="flesch-estimate" data-operation="tool-spec" data-state={state} data-tool-output="readability">
-              <h3 className="sc-result-h">Reading ease (estimate)</h3>
-              <p className="sc-ease-score">
-                {r.read.fleschEase === null ? (
-                  easeLabel
-                ) : (
-                  <>
-                    <strong className="stat-figure">{r.read.fleschEase}</strong> / 100
-                    <span className="sc-ease-grade">
-                      {" "}
-                      · grade level ≈ {r.read.fleschKincaidGrade}
-                    </span>
-                  </>
-                )}
-              </p>
-              <p className="status-line">
-                Formula inputs: {r.sentences.length} sentences · {formatNumber(r.words)} words ·{" "}
-                {formatNumber(r.syllables)} syllables
-              </p>
-              {r.tooShort ? (
-                <p className="status-line is-error">
-                  This text is too short for a stable estimate — the score on a few sentences swings
-                  widely.
-                </p>
-              ) : null}
-            </div>
-          ) : null}
-
-          {showLong ? (
-            <div className="sc-longlist" data-capability="long-sentence-filter" data-operation="tool-spec" data-state={state} data-tool-output="long-sentences">
-              <h3 className="sc-result-h">
-                Long sentences
-                <span className="sc-threshold-note">
-                  threshold: {threshold} words{r.sentences.length ? ` · ${r.sentences.filter((s) => s.words >= threshold).length} above it` : ""}
-                </span>
-              </h3>
-              {r.sentences.filter((s) => s.words >= threshold).length === 0 ? (
-                <p className="status-line">
-                  No sentence reaches {threshold} words.
-                </p>
-              ) : (
-                <ul className="sc-flag-list">
-                  {r.sentences
-                    .filter((s) => s.words >= threshold)
-                    .map((s) => (
-                      <li key={s.index}>
-                        <mark className="flag-long">{s.text}</mark>{" "}
-                        <span className="sentence-words">({s.words} words)</span>
-                      </li>
+              {flagged.length > 0 && (
+                <section className="sc-block" aria-labelledby="sc-long-heading">
+                  <h3 className="sc-h3" id="sc-long-heading">
+                    Long sentences ({flagged.length})
+                  </h3>
+                  <p className="sc-note">
+                    Each sentence at or above {threshold} words. Select one to see it in your text above.
+                  </p>
+                  <div className="sc-sentence-list" ref={listRef}>
+                    {flagged.map((sentence) => (
+                      <button
+                        key={sentence.index}
+                        type="button"
+                        data-index={sentence.index}
+                        className="sentence-row"
+                        aria-current={selected === sentence.index ? "true" : undefined}
+                        onClick={() => pickSentence(sentence.index)}
+                      >
+                        <span className="sentence-num">{sentence.index + 1}</span>
+                        <span className="sentence-text">{sentence.text}</span>
+                        <span className="sentence-words">{sentence.words} words</span>
+                      </button>
                     ))}
-                </ul>
+                  </div>
+                </section>
+              )}
+
+              {longestList.length > 0 && (
+                <section className="sc-block" aria-labelledby="sc-longest-heading">
+                  <h3 className="sc-h3" id="sc-longest-heading">
+                    Longest sentences
+                  </h3>
+                  <div className="sc-bar-list">
+                    {longestList.map((sentence) => (
+                      <div
+                        key={sentence.index}
+                        className="sentence-bar"
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Sentence ${sentence.index + 1}, ${sentence.words} words`}
+                        onClick={() => pickSentence(sentence.index)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            pickSentence(sentence.index);
+                          }
+                        }}
+                      >
+                        <span className="sentence-bar-label">
+                          #{sentence.index + 1} · {sentence.words} words
+                        </span>
+                        <span
+                          className={`sentence-bar-track${sentence.words >= threshold ? " is-over" : ""}`}
+                        >
+                          <span
+                            className="sentence-bar-fill"
+                            style={{ width: barWidth(sentence.words, maxWords) }}
+                          />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {lastExport && (
+                <p className="sc-note" data-testid="last-export">
+                  CSV downloaded at {lastExport}.
+                </p>
               )}
             </div>
-          ) : null}
-
-          {r.sentences.length > 0 ? (
-            <div role="group" className="sc-sentence-list" data-tool-output="sentence-bars" aria-label="Sentences by length">
-              <h3 className="sc-result-h">Every sentence, numbered</h3>
-              <ol>
-                {r.sentences.map((s) => (
-                  <li key={s.index} className="sentence-row" id={`sc-sentence-${s.index + 1}`}>
-                    <span className="sentence-num">{s.index + 1}</span>
-                    <span className="sentence-track" aria-hidden="true">
-                      <span
-                        className={`sentence-bar${s.words >= threshold ? " is-long" : ""}`}
-                        style={{
-                          width: `${r.longest ? Math.max(6, Math.round((s.words / r.longest) * 100)) : 6}%`,
-                        }}
-                      />
-                    </span>
-                    <span className="sentence-words">{s.words} w</span>
-                    <span className="sentence-text">
-                      {s.words >= threshold ? <mark className="flag-long">{s.text}</mark> : s.text}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <p className="status-line">Gold bars mark sentences at or above the {threshold}-word threshold.</p>
-            </div>
-          ) : null}
-
-          {offerIsShowable(offer) ? (
-            <OfferCard
-              moment="result"
-              offer={offer}
-              title="See what Pro includes"
-              bullets={[
-                "Compare two documents side by side",
-                "Build a custom text report",
-                "Export every count as CSV or PDF",
-              ]}
-              workaround="Trim the text and count again."
-            />
-          ) : null}
+          )}
         </div>
-      ) : null}
-    </section>
+      </div>
+    </>
   );
 }

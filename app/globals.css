@@ -389,6 +389,32 @@
 .sc-hero-tool h1 { margin-bottom: 18px; }
 .sc-hero-tool .sc-lede { margin-top: 22px; }
 
+/* Home hero: the site's h1 carries .sc-h1 so it reads as the page's title,
+   not as body copy. Local to this selector only — no global reset is touched.
+   Body, title and panel share one left axis: they sit in the same container. */
+.sc-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 3.4vw, 3rem); /* 40–48px desktop, capped at 48 */
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--accent-deep);
+  margin: 0 0 16px;
+}
+@media (max-width: 900px) {
+  .sc-h1 {
+    font-size: clamp(1.75rem, 6vw, 2.125rem); /* 28–34px on phones */
+    margin-bottom: 14px;
+  }
+}
+/* 16–24px from the title to the editing panel */
+.sc-hero-tool .sc-lede { margin-top: 18px; }
+.sc-hero-tool.sc-h1-gap {
+  display: grid;
+  gap: 16px;
+}
+.sc-hero-tool.sc-h1-gap > h1,
+.sc-hero-tool.sc-h1-gap > p { margin: 0; }
+
 /* Shared tool surface stat classes (figures are the result) */
 .stat-primary { display: grid; gap: 4px; }
 .stat-value { font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -454,5 +480,76 @@
 
 /* Chrome extras */
 .sc-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Sentence bars: a bar per sentence, width = its word count ---------- */
+.sc-bar { display: grid; gap: 8px; margin: 16px 0 0; }
+.sc-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.sc-bar-legend { display: inline-flex; align-items: center; gap: 7px; }
+.sc-bar-swatch { width: 14px; height: 10px; border-radius: 3px; background: var(--accent-bright); display: inline-block; }
+.sc-bar-swatch.is-over { background: var(--highlight-bg); border: 1px solid var(--highlight-ink); }
+.sc-bar-rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sc-bar-row {
+  display: grid;
+  grid-template-columns: auto minmax(90px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  cursor: pointer;
+}
+.sc-bar-row:hover { border-color: var(--accent); }
+.sc-bar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sc-bar-row[data-current="true"] { border-color: var(--accent-deep); box-shadow: inset 0 0 0 1px var(--accent-deep); }
+.sc-bar-no { color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; min-inline-size: 2.2ch; }
+.sc-bar-track { display: block; inline-size: 100%; block-size: 14px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
+.sc-bar-fill { display: block; block-size: 100%; border-radius: 999px; background: var(--accent-bright); }
+.sc-bar-fill.is-over { background: var(--highlight-bg); box-shadow: inset 0 0 0 1px var(--highlight-ink); }
+.sc-bar-words { color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; white-space: nowrap; }
+
+/* Marked sentences in the source: every mark is a real control, Enter/Space on it
+   selects that exact occurrence in the text. */
+.sc-source-mark {
+  background: var(--highlight-bg);
+  color: var(--highlight-ink);
+  border: 0;
+  border-radius: 4px;
+  padding: 1px 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sc-source-mark[data-current="true"] { outline: 2px solid var(--accent-deep); outline-offset: 1px; }
+.sc-source-mark:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 1px; }
+
+/* The tool's two action groups sit on one left axis; on phones every action
+   fills the row so it is easy to tap. */
+.sc-tool-actions { justify-content: flex-start; }
+.sc-tool-actions > .ss-primary,
+.sc-tool-actions > .ss-secondary { flex: 1 1 auto; }
+@media (max-width: 640px) {
+  .sc-tool-row { flex-wrap: wrap; }
+  .sc-tool-row > .ss-secondary { inline-size: 100%; justify-content: center; min-block-size: 46px; }
+  .sc-tool-actions { flex-wrap: wrap; }
+  .sc-tool-actions > .ss-primary,
+  .sc-tool-actions > .ss-secondary { inline-size: 100%; justify-content: center; min-block-size: 46px; }
+  .sc-tool-options-row { flex-wrap: wrap; }
+  .sc-tool-options-row > .ss-secondary { inline-size: 100%; justify-content: center; min-block-size: 46px; }
+}
 .sc-menu-panel { display: none; }
 .sc-menu-panel[data-open="true"] { display: block; }
