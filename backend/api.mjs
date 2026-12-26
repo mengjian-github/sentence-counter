@@ -555,8 +555,14 @@ export async function handleApi(request, env) {
   const path = url.pathname;
   const method = request.method;
 
-  // Google OAuth start/callback/config live inside the platform's
-  // handleShipsiteAuth (worker.mjs), never here.
+  // Google OAuth start/callback live inside the platform's handleShipsiteAuth
+  // (worker.mjs). When the bridge pair is not bound yet it declines every
+  // /api/auth path, so /api/auth/config would 404: answer it here with
+  // sign_in_ready false so the header control renders its not-connected state.
+  if (path === "/api/auth/config" && method === "GET") {
+    return json({ sign_in_ready: Boolean(env.SHIPSITE_SIGN_IN_BROKER) && Boolean(env.SHIPSITE_SIGN_IN_BROKER_KEY), unified_broker: true }, 200);
+  }
+
   if (path === "/api/auth/me") return handleMe(request, env);
 
   if (path === "/api/auth/logout" && method === "POST") return handleLogout(request, env);
