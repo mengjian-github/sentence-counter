@@ -64,17 +64,16 @@ async function handleCheckout(request, env) {
   if (!tier) return json({ error: "unknown_plan" }, 404);
   const priceId = env[tier.priceVar];
   if (typeof priceId !== "string" || priceId.length === 0) return json({ error: "price_missing" }, 409);
+  // Guest checkout is the approved path: a signed-out visitor may buy directly
+  // and recover the purchase later by signing in with the same email.
   const session = await sessionForRow(request, env);
-  if (!session) {
-    return isBrowser(request) ? redirect("/?sign_in=required", 303) : json({ error: "sign_in_required" }, 401);
-  }
   const orderId = `ord_${Array.from(crypto.getRandomValues(new Uint8Array(12))).map((b) => b.toString(16).padStart(2, "0")).join("")}`;
   await recordOrderEffect(env, {
     orderId,
     stripeRef: "",
     tier: tierId,
     status: "pending",
-    buyerEmail: session.user_email ?? null,
+    buyerEmail: session?.user_email ?? null,
     currency: tier.currency,
     amount: tier.amount,
     livemode: pay.mode === "live",
@@ -87,7 +86,7 @@ async function handleCheckout(request, env) {
   body.set("line_items[0][price]", priceId);
   body.set("line_items[0][quantity]", "1");
   body.set("client_reference_id", orderId);
-  if (session.user_email) body.set("customer_email", session.user_email);
+  if (session?.user_email) body.set("customer_email", session.user_email);
   body.set("success_url", `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}&order=${orderId}`);
   body.set("cancel_url", `${url.origin}/pricing/?checkout=cancelled`);
   for (const [k, v] of Object.entries({ shipsite_project_id: projectId, shipsite_tier_id: tierId, order_id: orderId, period: tier.period })) {
@@ -122,7 +121,12 @@ async function handlePayReturn(request, env) {
     : null;
   if (!order) return back("mismatch");
   const session = await sessionForRow(request, env);
-  if (!session || (session.user_email ?? "") !== (order.buyer_email ?? "")) return back("sign_in");
+  // A signed-in buyer must match the persisted order; a guest (no session) is
+  // granted from Stripe's own customer_details.email on the verified session.
+  if (session && session.user_email && session.user_email !== (order.buyer_email ?? "")) return back("sign_in");
+  if (!session && !(typeof data.customer_details?.email === "string" && data.customer_details.email)) {
+    return back("mismatch");
+  }
   if (data.payment_status !== "paid") return back("pending");
   await recordOrderEffect(env, {
     orderId,

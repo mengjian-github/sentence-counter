@@ -199,6 +199,14 @@ export function PricingPage({ content }: NativeRouteProps) {
                   ) : null}                </article>
               ))}
             </div>
+            <p className="sc-tier-note">
+              Already on Pro?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+                Manage or cancel your Pro subscription
+              </a>{" "}
+              — the billing portal opens in your account menu and on this page, and the plan stays active until
+              the end of the period you paid for.
+            </p>
           </div>
         </section>
 
