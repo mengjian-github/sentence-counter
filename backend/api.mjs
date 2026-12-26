@@ -143,21 +143,43 @@ async function handlePayReturn(request, env) {
   return redirect("/?checkout=success", 303);
 }
 
-/** GET /api/pay/portal — the billing portal for an active subscriber. */
+/** GET /api/pay/portal — the billing portal for an active subscriber.
+ *  A browser opening this address as a link (navigate, Accept: text/html) is
+ *  sent to the pricing page, where the visitor signs in at the header and finds
+ *  the portal again; a fetch call keeps its JSON answer. */
+function isBrowserNavigation(request) {
+  const accept = request.headers.get("accept") || "";
+  const mode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  return mode === "navigate" || accept.includes("text/html");
+}
+
 async function handlePayPortal(request, env) {
+  const navigate = isBrowserNavigation(request);
   const pay = activePayment(env);
-  if (!pay) return json({ error: "portal_not_available" }, 409);
+  if (!pay) {
+    if (navigate) return redirect("/pricing/", 302);
+    return json({ error: "portal_not_available" }, 409);
+  }
   const session = await sessionForRow(request, env);
-  if (!session) return json({ error: "sign_in_required" }, 401);
+  if (!session) {
+    if (navigate) return redirect("/api/auth/google/start?returnTo=" + encodeURIComponent("/api/pay/portal"), 302);
+    return json({ error: "sign_in_required" }, 401);
+  }
   const order = await env.DB
     .prepare("SELECT subscription_ref FROM orders WHERE buyer_email = ? AND status IN ('paid', 'active') AND subscription_ref IS NOT NULL ORDER BY COALESCE(updated_at_ms, 0) DESC LIMIT 1")
     .bind(session.user_email ?? "")
     .first()
     .catch(() => null);
-  if (!order?.subscription_ref) return json({ error: "no_subscription" }, 409);
+  if (!order?.subscription_ref) {
+    if (navigate) return redirect("/pricing/", 302);
+    return json({ error: "no_subscription" }, 409);
+  }
   const sub = await stripeApi(pay.key, `subscriptions/${encodeURIComponent(order.subscription_ref)}`);
   const customerId = sub.ok ? sub.data?.customer : null;
-  if (typeof customerId !== "string" || !customerId) return json({ error: "no_subscription" }, 409);
+  if (typeof customerId !== "string" || !customerId) {
+    if (navigate) return redirect("/pricing/", 302);
+    return json({ error: "no_subscription" }, 409);
+  }
   const body = new URLSearchParams();
   body.set("customer", customerId);
   body.set("return_url", `${new URL(request.url).origin}/`);

@@ -179,17 +179,12 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
   function run() {
     setError(null);
     if (ready) track("tool_used", { tool: "sentence-counter" });
+    const r = report(text);
+    setReportState(r);
     setCounted(true);
     setCurrent(-1);
     setSelected(-1);
     setMore(false);
-    setRunning(true);
-    window.setTimeout(() => {
-      const r = report(text);
-      setReportState(r);
-      setRunning(false);
-      setCurrent(r.list.length > 0 ? r.list[0].index : -1);
-    }, 350);
   }
 
   function pickSentence(index: number) {
@@ -373,6 +368,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
               id="sc-source"
               ref={textareaRef}
               className="sc-editor"
+              data-tool-input="text"
               value={text}
               onChange={(event) => onChange(event.target.value)}
               placeholder="Paste or type your text here. One or many sentences — the tool counts them all."
@@ -395,6 +391,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
               <input
                 id="sc-file"
                 type="file"
+                data-tool-input="file"
                 accept=".txt,.md,text/plain,text/markdown"
                 onChange={tryFile}
                 className="sc-visually-hidden"
@@ -411,6 +408,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
               id="sc-run"
               type="button"
               className="ss-primary"
+              data-jtbd-action="count"
               onClick={run}
               disabled={running}
               data-tool="sentence-counter"
