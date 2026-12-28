@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-23 · Maker chose build_backend: Replace the starter worker.mjs with the site's own Worker implementing the approved backend contract in backend-contract.md in full: serve the built pages AND e — why: The build check's only finding is the sandbox backend floor: the engineer's session ended on the runner after command 187 with worker.mjs never replaced, so the tree still ships the starter Worker while the plan declares WORKER_REQUIRED. Th (from run_2ea4ae78-161)
 
 ## Open issues
-_(none yet)_
+- 2026-12-26 · QA keeps finding: real-use-run:sentence-counter-core: no tool surface [data-capability="sentence-counter-core"] on /, in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_9cac36ef-072-infra-qa)
 
 ## Lessons
 - 2026-12-23 · Never write a file by re-sending a "[read earlier in this turn and set aside…]" placeholder as write_file content: turn 9 clobbered SiteChrome.tsx, SentenceCounterCore.tsx, HomePage.tsx, CompareDocumentsPage.tsx, CustomR — why: Compaction redacts previously written content; writing it back verbatim stores the redaction note as the file. (from run_2ea4ae78-161)
