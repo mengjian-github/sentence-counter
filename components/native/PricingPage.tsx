@@ -161,18 +161,23 @@ export function PricingPage({ content }: NativeRouteProps) {
                   key={t.id}
                   className={"sc-tier" + (t.popular ? " is-popular" : "")}
                   data-tier={t.id}
-                  data-shipsite-plan-option={t.checkout ? t.id : undefined}
-                  data-product={t.checkout ? t.id : undefined}
                 >
                   {t.popular ? <p className="sc-tier-flag">Most popular</p> : null}
                   <h2 className="sc-tier-name">{t.name}</h2>
                   <p className="sc-tier-price">
-                    <span className="sc-tier-amount" data-price-monthly={t.monthly?.price} data-price-annual={t.annual?.price ?? t.monthly?.price}>
-                      {t.monthly?.price ?? "$0"}
-                    </span>
-                    <span className="sc-tier-terms" data-terms-monthly={t.monthly?.terms} data-terms-annual={t.annual?.terms ?? t.monthly?.terms}>
-                      {t.monthly?.terms ?? "forever"}
-                    </span>
+                    {t.monthly && t.annual ? (
+                      <>
+                        <span className="sc-tier-amount" data-period="month">{t.monthly.price}</span>
+                        <span className="sc-tier-terms" data-period="month">{t.monthly.terms}</span>
+                        <span className="sc-tier-amount" data-period="year" hidden>{t.annual.price}</span>
+                        <span className="sc-tier-terms" data-period="year" hidden>{t.annual.terms}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="sc-tier-amount">{t.monthly?.price ?? t.annual?.price ?? "$0"}</span>
+                        <span className="sc-tier-terms">{t.monthly?.terms ?? t.annual?.terms ?? "forever"}</span>
+                      </>
+                    )}
                   </p>
                   <p className="sc-tier-tagline">{t.tagline}</p>
                   <ul className="sc-tier-list">
@@ -180,8 +185,37 @@ export function PricingPage({ content }: NativeRouteProps) {
                       <li key={b}>{b}</li>
                     ))}
                   </ul>
-                  {t.checkout ? (
-                    <span className="sc-tier-cta sc-tier-soon">Coming soon</span>
+                  {t.checkout && t.monthly && t.annual ? (
+                    <>
+                      <a
+                        className="sc-btn sc-tier-cta"
+                        data-period="month"
+                        href={`/api/pay/checkout?plan=${t.id}`}
+                        data-shipsite-checkout
+                        data-product={t.id}
+                      >
+                        {t.cta}
+                      </a>
+                      <a
+                        className="sc-btn sc-tier-cta"
+                        data-period="year"
+                        href="/api/pay/checkout?plan=pro-annual"
+                        data-shipsite-checkout
+                        data-product="pro-annual"
+                        hidden
+                      >
+                        {t.cta}
+                      </a>
+                    </>
+                  ) : t.checkout ? (
+                    <a
+                      className="sc-btn sc-tier-cta"
+                      href={`/api/pay/checkout?plan=${t.id}`}
+                      data-shipsite-checkout
+                      data-product={t.id}
+                    >
+                      {t.cta}
+                    </a>
                   ) : (
                     <a className="sc-btn sc-btn-quiet sc-tier-cta" href="/">
                       {t.cta}
@@ -281,16 +315,7 @@ function setBilling(button: HTMLButtonElement) {
   }
   const root = group.parentElement?.querySelector("[data-pricing-tiers]");
   if (!root) return;
-  for (const card of root.querySelectorAll<HTMLElement>("[data-tier]")) {
-    const amount = card.querySelector<HTMLElement>(".sc-tier-amount");
-    const terms = card.querySelector<HTMLElement>(".sc-tier-terms");
-    if (amount) {
-      const value = period === "year" ? amount.dataset.priceAnnual : amount.dataset.priceMonthly;
-      if (value) amount.textContent = value;
-    }
-    if (terms) {
-      const value = period === "year" ? terms.dataset.termsAnnual : terms.dataset.termsMonthly;
-      if (value) terms.textContent = value;
-    }
+  for (const el of root.querySelectorAll<HTMLElement>("[data-period]")) {
+    el.hidden = el.dataset.period !== period;
   }
 }

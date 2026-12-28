@@ -412,9 +412,9 @@ async function handleContact(request, env) {
 }
 
 /** One Stripe v1 GET with query params; returns the parsed JSON. */
-async function stripeGet(secret, path, params) {
+async function stripeGet(secret, path, params = {}) {
   const query = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
+  for (const [key, value] of Object.entries(params || {})) {
     if (value !== undefined && value !== null) query.append(key, String(value));
   }
   const response = await fetch(`https://api.stripe.com/v1${path}?${query.toString()}`, {
@@ -471,6 +471,123 @@ async function handlePayPortal(request, env) {
   }
 }
 
+/** The plans this site sells, each to its environment's price-id var: the
+ *  preview charges the test prices, production the live ones (wrangler.toml).
+ *  Checkout charges exactly what /pricing/ states: the price's interval and
+ *  amount are verified server-side before the redirect. */
+const CHECKOUT_PLANS = {
+  pro: { priceVar: "PAYMENT_PRICE_PRO_MONTHLY", period: "monthly" },
+  "pro-annual": { priceVar: "PAYMENT_PRICE_PRO_ANNUAL", period: "annual" },
+};
+
+function isLiveSecret(secret) {
+  return secret.startsWith("sk_live_") || secret.startsWith("rk_live_");
+}
+
+/** GET /api/pay/checkout?plan=<tier id> — persist the order, then 303 to the
+ *  provider's hosted checkout. Rejections: no keys (409), unknown plan (400),
+ *  unbound price (409), a price that is not the plan's interval/currency. */
+async function handlePayCheckout(request, env) {
+  const secret = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
+  if (typeof secret !== "string" || secret.length === 0) {
+    return json({ error: "checkout_not_available" }, 409);
+  }
+  const url = new URL(request.url);
+  const plan = (url.searchParams.get("plan") || "").trim();
+  const spec = Object.prototype.hasOwnProperty.call(CHECKOUT_PLANS, plan)
+    ? CHECKOUT_PLANS[plan]
+    : null;
+  if (!spec) return json({ error: "unknown_plan", plan }, 400);
+  const price = env[spec.priceVar];
+  if (typeof price !== "string" || price.length === 0) {
+    return json({ error: "missing_price", plan }, 409);
+  }
+  let priceRow;
+  try {
+    priceRow = await stripeGet(secret, `/prices/${encodeURIComponent(price)}`);
+  } catch (e) {
+    return json({ error: "price_lookup_failed", detail: String(e?.message || e) }, 502);
+  }
+  const expectedInterval = spec.period === "monthly" ? "month" : "year";
+  if (priceRow?.type !== "recurring" || priceRow?.recurring?.interval !== expectedInterval) {
+    return json({ error: "wrong_interval", plan, period: spec.period }, 409);
+  }
+  if (priceRow?.currency !== "usd" || typeof priceRow?.unit_amount !== "number") {
+    return json({ error: "wrong_currency" }, 409);
+  }
+  const order = `ord_${crypto.randomUUID().replace(/-/g, "")}`;
+  const session = await sessionForRow(request, env);
+  const buyerEmail = session?.user_email ?? null;
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO orders (id, stripe_ref, plan, status, buyer_email, tier, currency, amount, livemode, period, subscription_ref, updated_at_ms) VALUES (?, NULL, ?, 'pending', ?, ?, 'usd', ?, ?, ?, NULL, ?)",
+  )
+    .bind(order, plan, buyerEmail, plan, priceRow.unit_amount, isLiveSecret(secret) ? 1 : 0, spec.period, Date.now())
+    .run();
+  const origin = url.origin;
+  const params = {
+    mode: "subscription",
+    "line_items[0][price]": price,
+    "line_items[0][quantity]": 1,
+    client_reference_id: order,
+    "metadata[order_id]": order,
+    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "metadata[shipsite_tier_id]": plan,
+    "metadata[period]": spec.period,
+    success_url: `${origin}/api/pay/return?order=${order}&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/pricing/`,
+  };
+  if (buyerEmail) params.customer_email = buyerEmail;
+  try {
+    const checkout = await stripePost(secret, "/checkout/sessions", params);
+    return redirect(checkout.url, 303);
+  } catch {
+    return json({ error: "checkout_session_failed" }, 502);
+  }
+}
+
+/** GET /api/pay/return?order=…&session_id=… — bounded server-side retrieval of
+ *  the exact original checkout: paid and metadata-matched orders grant through
+ *  the same atomic idempotent write the webhook uses; anything else stays
+ *  pending and the visitor lands on /pricing/. */
+async function handlePayReturn(request, env) {
+  const url = new URL(request.url);
+  const secret = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
+  const order = (url.searchParams.get("order") || "").trim();
+  const sessionId = (url.searchParams.get("session_id") || "").trim();
+  if (secret && order.startsWith("ord_") && sessionId.startsWith("cs_")) {
+    try {
+      const checkout = await stripeGet(secret, `/checkout/sessions/${encodeURIComponent(sessionId)}`);
+      const meta = checkout?.metadata ?? {};
+      const amount = checkout?.amount_total ?? null;
+      if (
+        checkout?.payment_status === "paid" &&
+        meta.order_id === order &&
+        Object.prototype.hasOwnProperty.call(CHECKOUT_PLANS, meta.shipsite_tier_id) &&
+        (env.SHIPSITE_PROJECT_ID || "") === (meta.shipsite_project_id || "") &&
+        checkout?.client_reference_id === order &&
+        (amount === null || amount === 0 || amount > 0)
+      ) {
+        await recordOrderEffect(env, {
+          orderId: order,
+          status: "paid",
+          tier: meta.shipsite_tier_id,
+          period: meta.period ?? CHECKOUT_PLANS[meta.shipsite_tier_id].period,
+          currency: checkout.currency ?? "usd",
+          amount: amount ?? null,
+          livemode: isLiveSecret(secret),
+          stripeRef: checkout.id,
+          buyerEmail: checkout.customer_details?.email ?? null,
+          subscriptionRef: typeof checkout.subscription === "string" ? checkout.subscription : null,
+        });
+      }
+    } catch {
+      // Unverifiable return: the order stays pending; the signed webhook (or a
+      // later bounded refresh) is the path that grants.
+    }
+  }
+  return redirect("/pricing/", 303);
+}
+
 /**
  * Route one /api request. Every path the contract names is here; an unknown
  * path answers 404 rather than falling through to the static asset layer, so a
@@ -492,8 +609,10 @@ export async function handleApi(request, env) {
     return json({ plan: "free", limits: { documents_compared: 1 } });
   }
 
-  // Sales are not open on this launch (free-first): nothing to buy today.
-  if (path === "/api/pay/checkout") return json({ error: "checkout_not_available" }, 409);
+  // Selling: the owner's Stripe keys and this project's price ids are bound
+  // (wrangler vars per environment). Each paid tier starts its own hosted
+  // checkout; unknown plans and unbound prices are rejected.
+  if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
 
   // Sales status. Without payment keys the site is free-first and closed:
   // keysBound=false and no mode (mode is read from the key the checkout
@@ -501,14 +620,16 @@ export async function handleApi(request, env) {
   if (path === "/api/pay/status") {
     const mode = paymentMode(env);
     const products = [];
-    const priceEnv = env.PAYMENT_PRICE_PRO_MONTHLY || env.PAYMENT_PRICE_PRO_ANNUAL || "";
-    if (typeof priceEnv === "string" && priceEnv.length > 0) products.push(priceEnv);
+    for (const name of ["PAYMENT_PRICE_PRO_MONTHLY", "PAYMENT_PRICE_PRO_ANNUAL"]) {
+      const priceEnv = env[name];
+      if (typeof priceEnv === "string" && priceEnv.length > 0) products.push(priceEnv);
+    }
     return json(
       { keysBound: mode !== null, mode, project: env.SHIPSITE_PROJECT_ID || null, products, ready: mode !== null }
     );
   }
 
-  if (path === "/api/pay/return") return redirect("/pricing/");
+  if (path === "/api/pay/return") return handlePayReturn(request, env);
 
   if (path === "/api/pay/portal" || path === "/api/pay/portal/") return handlePayPortal(request, env);
 

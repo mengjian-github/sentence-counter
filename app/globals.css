@@ -607,7 +607,7 @@
 .sc-table caption {
   text-align: left;
   font-size: 0.85rem;
-  opacity: 0.75;
+  color: var(--text-muted);
   padding-bottom: 8px;
 }
 .sc-table th,
