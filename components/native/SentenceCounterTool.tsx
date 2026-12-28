@@ -358,7 +358,13 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
         Paste your text into the tool above and count sentences, words and reading ease in one pass.
       </span>
 
-      <div className="sc-tool" data-tool="sentence-counter" data-state={state}>
+      <div
+        className="sc-tool"
+        data-tool="sentence-counter"
+        data-capability="sentence-counter-core"
+        data-operation="count"
+        data-state={state}
+      >
         <div className="sc-tool-panel" id="sc-tool" tabIndex={-1}>
           <div className="sc-editor-well">
             <div className="sc-editor-head">
@@ -371,6 +377,8 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
             </div>
             <textarea
               id="sc-source"
+              name="text"
+              data-tool-input="text"
               ref={textareaRef}
               className="sc-editor"
               value={text}
@@ -415,6 +423,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
               disabled={running}
               data-tool="sentence-counter"
               data-action="run"
+              data-tool-action="run"
             >
               Count now
             </button>
