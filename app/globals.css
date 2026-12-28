@@ -235,6 +235,14 @@
   border-left: 3px solid var(--accent, currentColor);
 }
 
+.sc-section > .sc-container > h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 1.1rem + 1.5vw, 1.9rem);
+  line-height: 1.25;
+  font-weight: 650;
+  color: var(--text, inherit);
+  margin: 0 0 16px;
+}
 .sc-section {
   padding-block: var(--sc-section-gap);
 }
