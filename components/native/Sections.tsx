@@ -71,9 +71,29 @@ export function Faq({ items }: { items?: { question: string; answer: string }[] 
   );
 }
 
-type Item =
-  | string
-  | { id?: string; title?: string; body?: string };
+type Block = {
+  id?: string;
+  title?: string;
+  body?: string;
+  items?: Item[];
+  table?: SectionTable;
+};
+
+type Item = string | Block;
+
+type SectionTable = {
+  caption?: string;
+  head?: string[];
+  columns?: string[];
+  rows: string[][] | { cells: string[] }[];
+};
+
+function tableCells(table: SectionTable): { head: string[]; rows: string[][] } {
+  return {
+    head: table.head ?? table.columns ?? [],
+    rows: table.rows.map((r) => (Array.isArray(r) ? r : r.cells)),
+  };
+}
 
 function renderItem(it: Item, key: string): ReactNode {
   if (typeof it === "string") return <li key={key}>{it}</li>;
@@ -99,8 +119,8 @@ export function PageSections({ sections }: { sections?: Item[] }) {
   return (
     <>
       {list.map((s, i) => {
-        const o =
-          typeof s === "string" ? { body: s } : (s as { id?: string; title?: string; body?: string; items?: Item[] });
+        const o: Block = typeof s === "string" ? { body: s } : s;
+        const table = o.table ? tableCells(o.table) : null;
         return (
           <Section key={o.id ?? `s${i}`} id={o.id} title={o.title} band={i % 2 === 1}>
             {o.body ? (
@@ -109,6 +129,31 @@ export function PageSections({ sections }: { sections?: Item[] }) {
               </p>
             ) : null}
             {o.items?.length ? <ul>{o.items.map((it, j) => renderItem(it, String(j)))}</ul> : null}
+            {table ? (
+              <div className="ss-scroll sc-table-wrap">
+                <table className="sc-table">
+                  {o.table?.caption ? <caption>{o.table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {table.head.map((h, k) => (
+                        <th key={k} scope="col">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((r, k) => (
+                      <tr key={k}>
+                        {r.map((c, m) => (
+                          <td key={m}>{c}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
           </Section>
         );
       })}

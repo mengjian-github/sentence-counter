@@ -21,7 +21,7 @@
       "id": "tool",
       "items": [
         {
-          "body": "Every sentence gets a number and a sentence length bar showing its word count. Click a bar to jump to that sentence in the text, or click a sentence to see its bar.",
+          "body": "Each sentence gets a number with a bar scaled to its word count; click a bar or a sentence to find the other.",
           "title": "Numbered sentences with length bars"
         },
         {
@@ -114,7 +114,7 @@
       "title": "How the count is decided"
     },
     {
-      "body": "Use the [sentence counter](/) as a sentence length checker: paste your draft above and each sentence gets a numbered length bar scaled to its word count, alongside the live sentence count and word count. Raise or lower the threshold (25 words by default) to highlight long sentences in place; for example, a 32-word sentence immediately stands out above a 20-word threshold.",
+      "body": "Use the [sentence counter](/) as a sentence length checker: paste your draft above and each sentence gets a numbered length bar scaled to its word count, alongside the live sentence count and word count. Raise or lower the threshold (25 words by default) to highlight long sentences in place.",
       "id": "sentence-length-checker",
       "title": "Sentence length checker: what the bars and threshold show"
     },
@@ -129,7 +129,7 @@
       "title": "Worked example: locate a 32-word sentence in a 20-word average text"
     },
     {
-      "body": "Split the 32-word sentence at its natural pause into two complete sentences with a period, while keeping abbreviations like Dr. and decimals like $3.50 intact so boundary rules do not miscount them. Re-checking the worked five-sentence paragraph after that split gives 6 sentences instead of 5, with no other boundary shifted. For step-by-step rewrites, see our guide on [how to shorten a sentence](/how-to-shorten-sentences/).",
+      "body": "Split that long sentence at its natural pause into two complete sentences with a period, while keeping abbreviations and decimals intact so boundary rules do not miscount them. Re-checking the worked five-sentence paragraph after that split gives 6 sentences instead of 5, with no other boundary shifted. For step-by-step rewrites, see our guide on [how to shorten a sentence](/how-to-shorten-sentences/).",
       "id": "shorten-keep-boundaries",
       "title": "Shorten long sentences without changing the count boundary rules"
     },

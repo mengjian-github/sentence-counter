@@ -181,9 +181,7 @@ export function PricingPage({ content }: NativeRouteProps) {
                     ))}
                   </ul>
                   {t.checkout ? (
-                    <span className="sc-btn sc-btn-quiet sc-tier-cta" aria-disabled="true">
-                      {t.id === "pro" ? `${ENTRY.button} · Coming soon` : t.cta}
-                    </span>
+                    <span className="sc-tier-cta sc-tier-soon">Coming soon</span>
                   ) : (
                     <a className="sc-btn sc-btn-quiet sc-tier-cta" href="/">
                       {t.cta}
@@ -195,12 +193,6 @@ export function PricingPage({ content }: NativeRouteProps) {
                 </article>
               ))}
             </div>
-            <p className="sc-tier-note" style={{ marginTop: "16px" }}>
-              <a href="/api/pay/portal" data-shipsite-billing-portal="true">
-                Manage or cancel your Pro subscription
-              </a>{" "}
-              — opens the Stripe customer portal; sign in first if you are not already.
-            </p>
           </div>
         </section>
 
@@ -225,8 +217,7 @@ export function PricingPage({ content }: NativeRouteProps) {
               <a href="/">try it on the home tool</a>.
             </p>
             <p>
-              Pro is for the same counting across up to 5 documents at once and custom reports ($7/month,
-              $60/year). After Pro works for you, tell us how it went via{" "}
+              Pro is for the same counting across up to 5 documents at once and custom reports. After Pro works for you, tell us how it went via{" "}
               <a href="/contact/">/contact/</a>.
             </p>
           </div>
