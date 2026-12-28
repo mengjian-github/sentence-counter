@@ -181,9 +181,27 @@ export function PricingPage({ content }: NativeRouteProps) {
                     ))}
                   </ul>
                   {t.checkout ? (
-                    <span className="sc-btn sc-btn-quiet sc-tier-cta" aria-disabled="true">
-                      {t.id === "pro" ? `${ENTRY.button} · Coming soon` : t.cta}
-                    </span>
+                    <>
+                      <a
+                        className="sc-btn sc-btn-quiet sc-tier-cta"
+                        data-period="month"
+                        href="/api/pay/checkout?plan=pro"
+                        data-shipsite-checkout
+                        data-product="pro"
+                      >
+                        {t.id === "pro" ? ENTRY.button : "Start Pro — $7/month"}
+                      </a>
+                      <a
+                        className="sc-btn sc-btn-quiet sc-tier-cta"
+                        data-period="year"
+                        href="/api/pay/checkout?plan=pro-annual"
+                        data-shipsite-checkout
+                        data-product="pro-annual"
+                        hidden
+                      >
+                        {t.id === "pro-annual" ? t.cta : "Start Pro annual — $60/year"}
+                      </a>
+                    </>
                   ) : (
                     <a className="sc-btn sc-btn-quiet sc-tier-cta" href="/">
                       {t.cta}
@@ -284,6 +302,9 @@ function setBilling(button: HTMLButtonElement) {
   const root = group.parentElement?.querySelector("[data-pricing-tiers]");
   if (!root) return;
   for (const card of root.querySelectorAll<HTMLElement>("[data-tier]")) {
+    for (const cta of card.querySelectorAll<HTMLElement>("[data-period]")) {
+      cta.hidden = cta.dataset.period !== period;
+    }
     const amount = card.querySelector<HTMLElement>(".sc-tier-amount");
     const terms = card.querySelector<HTMLElement>(".sc-tier-terms");
     if (amount) {
