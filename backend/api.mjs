@@ -411,6 +411,66 @@ async function handleContact(request, env) {
   return json({ ok: true });
 }
 
+/** One Stripe v1 GET with query params; returns the parsed JSON. */
+async function stripeGet(secret, path, params) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== null) query.append(key, String(value));
+  }
+  const response = await fetch(`https://api.stripe.com/v1${path}?${query.toString()}`, {
+    headers: { authorization: `Bearer ${secret}` },
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data?.error?.message || `stripe_${response.status}`);
+  return data;
+}
+
+/** One Stripe v1 POST with form-encoded params; returns the parsed JSON. */
+async function stripePost(secret, path, params) {
+  const body = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== null) body.append(key, String(value));
+  }
+  const response = await fetch(`https://api.stripe.com/v1${path}`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${secret}`,
+      "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
+    },
+    body: body.toString(),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data?.error?.message || `stripe_${response.status}`);
+  return data;
+}
+
+/** GET /api/pay/portal — a Stripe customer portal session for the signed-in
+ *  buyer. Free-first (no payment key bound) keeps it closed; a visitor without
+ *  a session is asked to sign in; otherwise the customer is looked up by email
+ *  (created on first use) and the browser is redirected to the portal. */
+async function handlePayPortal(request, env) {
+  const secret = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
+  if (typeof secret !== "string" || secret.length === 0) return json({ error: "portal_not_available" }, 409);
+  const session = await sessionForRow(request, env);
+  if (!session) return json({ error: "signed_out" }, 401);
+  const email = session.user_email ?? "";
+  if (!email) return json({ error: "signed_out" }, 401);
+  try {
+    let customer = null;
+    const found = await stripeGet(secret, "/customers", { email, limit: 1 });
+    if (Array.isArray(found.data) && found.data.length > 0) customer = found.data[0];
+    else customer = await stripePost(secret, "/customers", { email });
+    const origin = new URL(request.url).origin;
+    const portal = await stripePost(secret, "/billing_portal/sessions", {
+      customer: customer.id,
+      return_url: `${origin}/pricing/`,
+    });
+    return redirect(portal.url, 303);
+  } catch {
+    return json({ error: "portal_session_failed" }, 502);
+  }
+}
+
 /**
  * Route one /api request. Every path the contract names is here; an unknown
  * path answers 404 rather than falling through to the static asset layer, so a
@@ -450,7 +510,7 @@ export async function handleApi(request, env) {
 
   if (path === "/api/pay/return") return redirect("/pricing/");
 
-  if (path === "/api/pay/portal") return json({ error: "portal_not_available" }, 409);
+  if (path === "/api/pay/portal" || path === "/api/pay/portal/") return handlePayPortal(request, env);
 
   if (path === "/api/pay/webhook") {
     // STRIPE_WEBHOOK_SECRET is the contract's name (PAYMENT_WEBHOOK_SECRET is

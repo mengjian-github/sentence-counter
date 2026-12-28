@@ -191,9 +191,16 @@ export function PricingPage({ content }: NativeRouteProps) {
                   )}
                   {t.checkout && t.id === "pro" ? (
                     <p className="sc-tier-note">{ENTRY.terms}</p>
-                  ) : null}                </article>
+                  ) : null}
+                </article>
               ))}
             </div>
+            <p className="sc-tier-note" style={{ marginTop: "16px" }}>
+              <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+                Manage or cancel your Pro subscription
+              </a>{" "}
+              — opens the Stripe customer portal; sign in first if you are not already.
+            </p>
           </div>
         </section>
 
