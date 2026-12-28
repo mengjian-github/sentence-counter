@@ -35,7 +35,7 @@ export function HomePage({ content }: NativeRouteProps) {
 
       <Closing
         title="Count your text now"
-        line="Paste your text into the tool above and count sentences, words and reading ease in one pass."
+        line="Scroll back to the editor, paste your draft, and the counts update as you type."
         action={<a className="ss-primary" href="#sc-tool">Count now</a>}
       />
       <SiteFooter />

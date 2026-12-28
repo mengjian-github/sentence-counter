@@ -124,7 +124,7 @@
       "title": "Average sentence length: what the number does and does not mean"
     },
     {
-      "body": "Try a five-sentence paragraph whose lengths are 18, 19, 32, 13 and 18 words: the sentence count is 5 and the total is 100 words, so the average sentence length is exactly 20 words. In the tool above, set the threshold to 25 and only the 32-word sentence is highlighted; click its bar to jump straight to that sentence in your text.",
+      "body": "Try a five-sentence paragraph whose lengths are 18, 19, 32, 13 and 18 words: the sentence count is 5 and the total is 100 words, so the average sentence length is exactly 20 words. In the tool above, set the threshold to 25 and only the 32-word sentence is highlighted.",
       "id": "worked-32-word-example",
       "title": "Worked example: locate a 32-word sentence in a 20-word average text"
     },

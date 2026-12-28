@@ -540,8 +540,28 @@
 /* The tool's two action groups sit on one left axis; on phones every action
    fills the row so it is easy to tap. */
 .sc-tool-actions { justify-content: flex-start; }
-.sc-tool-actions > .ss-primary,
 .sc-tool-actions > .ss-secondary { flex: 1 1 auto; }
+/* The run action stays button-shaped at every state (finding: 1440px banner). */
+.sc-tool-actions > .ss-primary { flex: 0 1 auto; inline-size: auto; min-inline-size: 220px; max-inline-size: 460px; }
+
+/* Desktop 1440x900: the whole tool loop — input, start, result, adjust,
+   download/share — shares one screen (platform P4). */
+@media (min-width: 1024px) {
+  .sc-tool-panel { gap: 10px; padding: 18px 20px; }
+  /* Two columns: input and start on the left, the result with its adjust,
+     download and share controls on the right — one screen (platform P4). */
+  .sc-tool-panel { display: grid; grid-template-columns: minmax(340px, 5fr) minmax(430px, 6fr); column-gap: 28px; align-items: start; }
+  .sc-tool-panel > :not(.sc-result) { grid-column: 1; }
+  .sc-tool-panel > .sc-result { grid-column: 2; grid-row: 1 / span 5; max-block-size: none; padding-top: 0; border-top: none; margin-top: 0; }
+  .sc-editor-well { display: grid; gap: 6px; }
+  .sc-editor { display: block; inline-size: 100%; min-block-size: 120px; max-block-size: 140px; resize: vertical; }
+  .sc-result { gap: 12px; }
+  /* Compact stats so the bar list fits beside the input on one screen. */
+  .stat-primary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat-primary .stat-value { font-size: 1.6rem; }
+  .stat-primary .stat-label { font-size: .75rem; }
+  .sc-bar-list { display: grid; gap: 2px; }
+}
 @media (max-width: 640px) {
   .sc-tool-row { flex-wrap: wrap; }
   .sc-tool-row > .ss-secondary { inline-size: 100%; justify-content: center; min-block-size: 46px; }
