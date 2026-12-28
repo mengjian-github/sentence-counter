@@ -451,6 +451,12 @@ export async function handleApi(request, env) {
 
   if (path === "/api/auth/logout" && method === "POST") return handleLogout(request, env);
 
+  // Fallback for /api/auth/config: when the platform OAuth bridge secrets are
+  // unbound, handleShipsiteAuth returns null for all auth paths so site
+  // handlers serve them. The kit's own handler answers sign_in_ready:false in
+  // this state; when the broker binds, it answers first and this never runs.
+  if (path === "/api/auth/config") return json({ sign_in_ready: false, unified_broker: true }, 200);
+
   if (path === "/api/pay/plan") return handlePayPlan(request, env);
 
   if (path === "/api/pay/checkout" && method === "GET") return handlePayCheckout(request, env);
