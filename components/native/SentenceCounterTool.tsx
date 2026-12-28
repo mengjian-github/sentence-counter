@@ -179,16 +179,15 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
   function run() {
     setError(null);
     if (ready) track("tool_used", { tool: "sentence-counter" });
+    const r = report(text);
+    setReportState(r);
     setCounted(true);
-    setCurrent(-1);
+    setCurrent(r.list.length > 0 ? r.list[0].index : -1);
     setSelected(-1);
     setMore(false);
     setRunning(true);
     window.setTimeout(() => {
-      const r = report(text);
-      setReportState(r);
       setRunning(false);
-      setCurrent(r.list.length > 0 ? r.list[0].index : -1);
     }, 350);
   }
 
@@ -403,6 +402,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
               <input
                 id="sc-file"
                 type="file"
+                data-tool-input="file"
                 accept=".txt,.md,text/plain,text/markdown"
                 onChange={tryFile}
                 className="sc-visually-hidden"
@@ -424,6 +424,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
               data-tool="sentence-counter"
               data-action="run"
               data-tool-action="run"
+              data-jtbd-action="run"
             >
               Count now
             </button>
@@ -496,6 +497,10 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
                 <div>
                   <div className="stat-value">{reportState.characters}</div>
                   <div className="stat-label">Characters</div>
+                </div>
+                <div>
+                  <div className="stat-value">{countedText.replace(/\s/g, "").length}</div>
+                  <div className="stat-label">Characters without spaces</div>
                 </div>
                 <div>
                   <div className="stat-value">{reportState.paragraphs}</div>
