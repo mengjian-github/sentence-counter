@@ -20,9 +20,22 @@ function isBrowser(request) {
   return accept.includes("text/html");
 }
 
+/** The Stripe secret checkout would charge with. In the preview environment
+ *  the bound prices are Stripe TEST price ids, so the test key is preferred
+ *  there (mode/scope must match); production stays live-first. */
+function paySecret(env) {
+  const candidates = env.SHIPSITE_ENVIRONMENT === "preview"
+    ? [env.PAYMENT_TEST_SECRET_KEY, env.PAYMENT_SECRET_KEY]
+    : [env.PAYMENT_SECRET_KEY, env.PAYMENT_TEST_SECRET_KEY];
+  for (const secret of candidates) {
+    if (typeof secret === "string" && secret.length > 0) return secret;
+  }
+  return "";
+}
+
 /** The mode the checkout would charge with, read from the key itself. */
 function paymentMode(env) {
-  const secret = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
+  const secret = paySecret(env);
   if (typeof secret !== "string" || secret.length === 0) return null;
   if (secret.startsWith("sk_live_") || secret.startsWith("rk_live_")) return "live";
   return "test";
@@ -449,7 +462,7 @@ async function stripePost(secret, path, params) {
  *  a session is asked to sign in; otherwise the customer is looked up by email
  *  (created on first use) and the browser is redirected to the portal. */
 async function handlePayPortal(request, env) {
-  const secret = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
+  const secret = paySecret(env);
   if (typeof secret !== "string" || secret.length === 0) return json({ error: "portal_not_available" }, 409);
   const session = await sessionForRow(request, env);
   if (!session) return json({ error: "signed_out" }, 401);
