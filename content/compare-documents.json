@@ -36,7 +36,15 @@
           "title": "Five documents, one table",
           "body": "A single comparison takes up to five documents, pasted or loaded from local .txt files, and the Pro plan includes 100 comparisons a month, counted from your account."
         }
-      ]
+      ],
+      "table": {
+        "caption": "One row per document, side by side",
+        "head": ["Document", "Sentences", "Words", "Avg words / sentence", "Reading ease"],
+        "rows": [
+          ["draft 2", "24", "612", "25.5", "58.2"],
+          ["cover letter, short version", "11", "248", "22.5", "64.7"]
+        ]
+      }
     },
     {
       "id": "how",

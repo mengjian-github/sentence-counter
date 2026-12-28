@@ -41,7 +41,16 @@
           "title": "Your choice of sections",
           "body": "Only the sections you select are included, which keeps a report short when you need two figures and long when you need a full review."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each report section carries",
+        "head": ["Section", "What you get"],
+        "rows": [
+          ["Counts", "Sentence, word, paragraph and character totals with their inputs"],
+          ["Sentence length", "Average words per sentence and long sentences over your threshold"],
+          ["Readability", "The Flesch Reading Ease estimate with the inputs behind it"]
+        ]
+      }
     },
     {
       "id": "how",

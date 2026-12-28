@@ -24,6 +24,18 @@ export function CompareDocumentsPage({ content }: NativeRouteProps) {
 
       <PageSections sections={content.sections} />
 
+      <section className="sc-section" id="related" data-section="related">
+        <div className="sc-container">
+          <div className="sc-prose">
+            <p>
+              New to Sentence Counter? <a href="/about/">Read about what it counts and how it works</a>, or learn{" "}
+              <a href="/how-to-shorten-sentences/">how to shorten a sentence</a> and check the new counts — or{" "}
+              <a href="/#tool">count a single document now</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {content.faq?.length ? (
         <section className="sc-section" id="faq">
           <div className="sc-container">
@@ -32,17 +44,6 @@ export function CompareDocumentsPage({ content }: NativeRouteProps) {
           </div>
         </section>
       ) : null}
-
-      <section className="sc-section" id="related" data-section="related">
-        <div className="sc-container">
-          <div className="sc-prose">
-            <p>
-              New to Sentence Counter? <a href="/about/">Read about what it counts and how it works</a>, or learn{" "}
-              <a href="/how-to-shorten-sentences/">how to shorten a sentence</a> and check the new counts.
-            </p>
-          </div>
-        </div>
-      </section>
 
       <SiteFooter />
     </>

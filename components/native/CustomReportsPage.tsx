@@ -24,6 +24,17 @@ export function CustomReportsPage({ content }: NativeRouteProps) {
 
       <PageSections sections={content.sections} />
 
+      <section className="sc-section" id="related" data-section="related">
+        <div className="sc-container">
+          <div className="sc-prose">
+            <p>
+              New to Sentence Counter? <a href="/about/">Read about what it counts and how it works</a>, or{" "}
+              <a href="/#tool">count your text now</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {content.faq?.length ? (
         <section className="sc-section" id="faq">
           <div className="sc-container">
@@ -32,16 +43,6 @@ export function CustomReportsPage({ content }: NativeRouteProps) {
           </div>
         </section>
       ) : null}
-
-      <section className="sc-section" id="related" data-section="related">
-        <div className="sc-container">
-          <div className="sc-prose">
-            <p>
-              New to Sentence Counter? <a href="/about/">Read about what it counts and how it works</a>.
-            </p>
-          </div>
-        </div>
-      </section>
 
       <SiteFooter />
     </>

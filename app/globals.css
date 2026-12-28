@@ -553,3 +553,68 @@
 }
 .sc-menu-panel { display: none; }
 .sc-menu-panel[data-open="true"] { display: block; }
+
+/* Reading rhythm (QA repair): one spacing and measure set for prose. */
+.sc-h1,
+.sc-h2,
+.sc-h3,
+.sc-lede {
+  text-wrap: balance;
+}
+.sc-prose p,
+.sc-prose li,
+.sc-section .sc-container > p {
+  text-wrap: pretty;
+}
+.sc-section .sc-container > p + p {
+  margin-top: 0.9em;
+}
+.sc-prose li > strong:first-child {
+  display: block;
+  margin-bottom: 2px;
+}
+.sc-footer {
+  margin-top: 0;
+}
+.sc-table-wrap {
+  margin-top: 16px;
+}
+.sc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+.sc-table caption {
+  text-align: left;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  padding-bottom: 8px;
+}
+.sc-table th,
+.sc-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border: 1px solid var(--sc-line, #ddd);
+  vertical-align: top;
+}
+.sc-table thead th {
+  font-weight: 600;
+}
+
+/* Layout additions moved here from the read-only frame kit (QA repair). */
+.ss-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  justify-items: start;
+  align-content: start;
+  text-align: start;
+  row-gap: var(--ss-related);
+  margin-inline: 0;
+}
+.ss-detail > * { max-inline-size: 100%; min-inline-size: 0; margin-block: 0; }
+.ss-detail > :where(p, ol, ul, figcaption) { max-inline-size: min(100%, 68ch); overflow-wrap: anywhere; }
+.ss-detail > :where(img, video, canvas) { block-size: auto; }
+.ss-detail > :where(ul, ol) > li + li { margin-block-start: var(--space-xs); }
+:where(main) :where(.card, [class$="-card"], [class*="-card "]):not(:where([aria-hidden="true"] :is(i, span))) { box-sizing: border-box; padding: var(--space-m-l); }
