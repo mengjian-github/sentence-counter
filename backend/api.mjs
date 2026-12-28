@@ -598,8 +598,16 @@ export async function handleApi(request, env) {
   const path = url.pathname;
   const method = request.method;
 
-  // Google OAuth start/callback/config live inside the platform's
-  // handleShipsiteAuth (worker.mjs), never here.
+  // Google OAuth start/callback live inside the platform's handleShipsiteAuth
+  // (worker.mjs) when the broker is bound; unbound (e.g. preview without
+  // sign-in secrets) the module returns null, so the site answers the same
+  // config shape with sign_in_ready=false: the header renders its Sign in
+  // control and never sends a visitor to a missing route.
+  if (path === "/api/auth/config" && method === "GET") {
+    const ready = Boolean(env.SHIPSITE_SIGN_IN_BROKER && env.SHIPSITE_SIGN_IN_BROKER_KEY);
+    return json({ sign_in_ready: ready, unified_broker: true });
+  }
+
   if (path === "/api/auth/me") return handleMe(request, env);
 
   if (path === "/api/auth/logout" && method === "POST") return handleLogout(request, env);
