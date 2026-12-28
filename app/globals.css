@@ -638,3 +638,5 @@
 .ss-detail > :where(img, video, canvas) { block-size: auto; }
 .ss-detail > :where(ul, ol) > li + li { margin-block-start: var(--space-xs); }
 :where(main) :where(.card, [class$="-card"], [class*="-card "]):not(:where([aria-hidden="true"] :is(i, span))) { box-sizing: border-box; padding: var(--space-m-l); }
+
+.sc-pay-notice { max-inline-size: min(100%, 68ch); margin-block: var(--space-m); padding: var(--space-s-m); border: 1px solid var(--line); border-radius: var(--radius-m, 8px); background: var(--surface-alt, var(--surface)); }

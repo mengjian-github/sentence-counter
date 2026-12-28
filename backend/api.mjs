@@ -449,25 +449,38 @@ async function stripePost(secret, path, params) {
  *  a session is asked to sign in; otherwise the customer is looked up by email
  *  (created on first use) and the browser is redirected to the portal. */
 async function handlePayPortal(request, env) {
-  const secret = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
-  if (typeof secret !== "string" || secret.length === 0) return json({ error: "portal_not_available" }, 409);
+  const keys = pricePairs(env, "").map((p) => p.secret);
+  if (keys.length === 0) return browserFallback(request, "portal_not_available") ?? json({ error: "portal_not_available" }, 409);
   const session = await sessionForRow(request, env);
-  if (!session) return json({ error: "signed_out" }, 401);
+  if (!session) return browserFallback(request, "signed_out") ?? json({ error: "signed_out" }, 401);
   const email = session.user_email ?? "";
-  if (!email) return json({ error: "signed_out" }, 401);
+  if (!email) return browserFallback(request, "signed_out") ?? json({ error: "signed_out" }, 401);
   try {
+    // Use the key whose mode matches the customer's: live first, then test —
+    // a mode mismatch ("… live mode key was used") tries the next key.
     let customer = null;
-    const found = await stripeGet(secret, "/customers", { email, limit: 1 });
-    if (Array.isArray(found.data) && found.data.length > 0) customer = found.data[0];
-    else customer = await stripePost(secret, "/customers", { email });
+    let used = keys[0];
+    for (const secret of keys) {
+      try {
+        const found = await stripeGet(secret, "/customers", { email, limit: 1 });
+        if (Array.isArray(found.data) && found.data.length > 0) customer = found.data[0];
+        else customer = await stripePost(secret, "/customers", { email });
+        used = secret;
+        break;
+      } catch (e) {
+        if (isModeMismatch(e?.message)) continue;
+        throw e;
+      }
+    }
+    if (!customer) throw new Error("no_matching_key");
     const origin = new URL(request.url).origin;
-    const portal = await stripePost(secret, "/billing_portal/sessions", {
+    const portal = await stripePost(used, "/billing_portal/sessions", {
       customer: customer.id,
       return_url: `${origin}/pricing/`,
     });
     return redirect(portal.url, 303);
   } catch {
-    return json({ error: "portal_session_failed" }, 502);
+    return browserFallback(request, "portal_session_failed") ?? json({ error: "portal_session_failed" }, 502);
   }
 }
 
@@ -480,6 +493,43 @@ const CHECKOUT_PLANS = {
   "pro-annual": { priceVar: "PAYMENT_PRICE_PRO_ANNUAL", period: "annual" },
 };
 
+/** A visitor opened this address by navigating: Accept includes text/html
+ *  (Sec-Fetch-Mode navigate or a plain link click). A page's own fetch calls
+ *  do not send an HTML Accept, so they keep the JSON answers. */
+function wantsPage(request) {
+  const accept = request.headers.get("accept") || "";
+  const mode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  return accept.includes("text/html") && (mode === "navigate" || accept.includes("text/html;q=") || mode !== "fetch");
+}
+
+/** Where a browser navigation goes instead of a JSON pay error: /pricing/
+ *  with a `pay` notice in plain words and a link back. */
+function browserFallback(request, error) {
+  if (!wantsPage(request)) return null;
+  const reason = error === "signed_out" ? "sign_in" : "unavailable";
+  return redirect(`/pricing/?pay=${reason}`, 303);
+}
+
+/** Stripe answered a mode mismatch ("… in test mode, but a live mode key was
+ *  used", or the reverse): the next (secret, price) candidate may match. */
+function isModeMismatch(message) {
+  const m = String(message || "").toLowerCase();
+  const test = m.includes("test mode");
+  const live = m.includes("live mode");
+  return (test && live) || (m.includes("no such") && (test || live));
+}
+
+/** Candidate (secret, price) pairs for one price var, live key first, one pair
+ *  per unique secret. */
+function pricePairs(env, priceVar) {
+  const price = typeof env[priceVar] === "string" && env[priceVar].length > 0 ? env[priceVar] : null;
+  const secrets = [];
+  for (const s of [env.PAYMENT_SECRET_KEY, env.PAYMENT_TEST_SECRET_KEY]) {
+    if (typeof s === "string" && s.length > 0 && !secrets.includes(s)) secrets.push(s);
+  }
+  return secrets.map((secret) => ({ secret, price }));
+}
+
 function isLiveSecret(secret) {
   return secret.startsWith("sk_live_") || secret.startsWith("rk_live_");
 }
@@ -488,9 +538,9 @@ function isLiveSecret(secret) {
  *  provider's hosted checkout. Rejections: no keys (409), unknown plan (400),
  *  unbound price (409), a price that is not the plan's interval/currency. */
 async function handlePayCheckout(request, env) {
-  const secret = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
-  if (typeof secret !== "string" || secret.length === 0) {
-    return json({ error: "checkout_not_available" }, 409);
+  const candidates = pricePairs(env, "PAYMENT_PRICE_PRO_MONTHLY").concat(pricePairs(env, "PAYMENT_PRICE_PRO_ANNUAL"));
+  if (candidates.length === 0) {
+    return browserFallback(request, "checkout_not_available") ?? json({ error: "checkout_not_available" }, 409);
   }
   const url = new URL(request.url);
   const plan = (url.searchParams.get("plan") || "").trim();
@@ -498,23 +548,35 @@ async function handlePayCheckout(request, env) {
     ? CHECKOUT_PLANS[plan]
     : null;
   if (!spec) return json({ error: "unknown_plan", plan }, 400);
-  const price = env[spec.priceVar];
-  if (typeof price !== "string" || price.length === 0) {
-    return json({ error: "missing_price", plan }, 409);
+  if (typeof env[spec.priceVar] !== "string" || env[spec.priceVar].length === 0) {
+    return browserFallback(request, "missing_price") ?? json({ error: "missing_price", plan }, 409);
   }
-  let priceRow;
-  try {
-    priceRow = await stripeGet(secret, `/prices/${encodeURIComponent(price)}`);
-  } catch (e) {
-    return json({ error: "price_lookup_failed", detail: String(e?.message || e) }, 502);
-  }
+  // Resolve the (secret, price) pair by mode: a test-mode price id with a
+  // live key (or the reverse) is a mode mismatch — try the next candidate.
   const expectedInterval = spec.period === "monthly" ? "month" : "year";
-  if (priceRow?.type !== "recurring" || priceRow?.recurring?.interval !== expectedInterval) {
-    return json({ error: "wrong_interval", plan, period: spec.period }, 409);
+  let chosen = null;
+  let priceRow = null;
+  let lookupError = "";
+  for (const candidate of pricePairs(env, spec.priceVar)) {
+    let row = null;
+    try {
+      row = await stripeGet(candidate.secret, `/prices/${encodeURIComponent(candidate.price)}`);
+    } catch (e) {
+      lookupError = String(e?.message || e);
+      continue;
+    }
+    if (row?.type === "recurring" && row?.recurring?.interval === expectedInterval && row?.currency === "usd" && typeof row?.unit_amount === "number") {
+      chosen = candidate;
+      priceRow = row;
+      break;
+    }
+    lookupError = `price did not match plan ${plan} (period ${spec.period}, currency usd)`;
   }
-  if (priceRow?.currency !== "usd" || typeof priceRow?.unit_amount !== "number") {
-    return json({ error: "wrong_currency" }, 409);
+  if (!chosen || !priceRow) {
+    return browserFallback(request, "price_lookup_failed") ?? json({ error: "price_lookup_failed", detail: lookupError }, 502);
   }
+  const secret = chosen.secret;
+  const price = chosen.price;
   const order = `ord_${crypto.randomUUID().replace(/-/g, "")}`;
   const session = await sessionForRow(request, env);
   const buyerEmail = session?.user_email ?? null;
@@ -541,7 +603,7 @@ async function handlePayCheckout(request, env) {
     const checkout = await stripePost(secret, "/checkout/sessions", params);
     return redirect(checkout.url, 303);
   } catch {
-    return json({ error: "checkout_session_failed" }, 502);
+    return browserFallback(request, "checkout_session_failed") ?? json({ error: "checkout_session_failed" }, 502);
   }
 }
 
@@ -551,14 +613,29 @@ async function handlePayCheckout(request, env) {
  *  pending and the visitor lands on /pricing/. */
 async function handlePayReturn(request, env) {
   const url = new URL(request.url);
-  const secret = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
   const order = (url.searchParams.get("order") || "").trim();
   const sessionId = (url.searchParams.get("session_id") || "").trim();
-  if (secret && order.startsWith("ord_") && sessionId.startsWith("cs_")) {
-    try {
-      const checkout = await stripeGet(secret, `/checkout/sessions/${encodeURIComponent(sessionId)}`);
-      const meta = checkout?.metadata ?? {};
-      const amount = checkout?.amount_total ?? null;
+  if (order.startsWith("ord_") && sessionId.startsWith("cs_")) {
+    // Retrieve the session with the key whose mode matches it: live first,
+    // then test — a session id from the other mode errors, so continue.
+    const secrets = pricePairs(env, "").map((p) => p.secret);
+    let checkout = null;
+    let usedSecret = null;
+    let lastError = null;
+    for (const candidate of secrets) {
+      try {
+        checkout = await stripeGet(candidate, `/checkout/sessions/${encodeURIComponent(sessionId)}`);
+        usedSecret = candidate;
+        break;
+      } catch (err) {
+        lastError = err?.message || String(err);
+        if (!isModeMismatch(lastError)) break;
+      }
+    }
+    if (checkout && usedSecret) {
+      try {
+        const meta = checkout?.metadata ?? {};
+        const amount = checkout?.amount_total ?? null;
       if (
         checkout?.payment_status === "paid" &&
         meta.order_id === order &&
@@ -574,15 +651,16 @@ async function handlePayReturn(request, env) {
           period: meta.period ?? CHECKOUT_PLANS[meta.shipsite_tier_id].period,
           currency: checkout.currency ?? "usd",
           amount: amount ?? null,
-          livemode: isLiveSecret(secret),
+          livemode: typeof checkout?.livemode === "boolean" ? checkout.livemode : isLiveSecret(usedSecret),
           stripeRef: checkout.id,
           buyerEmail: checkout.customer_details?.email ?? null,
           subscriptionRef: typeof checkout.subscription === "string" ? checkout.subscription : null,
         });
       }
-    } catch {
-      // Unverifiable return: the order stays pending; the signed webhook (or a
-      // later bounded refresh) is the path that grants.
+      } catch {
+        // Unverifiable return: the order stays pending; the signed webhook (or
+        // a later bounded refresh) is the path that grants.
+      }
     }
   }
   return redirect("/pricing/", 303);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Faq, RichText } from "@/components/native/Sections";
@@ -118,6 +119,13 @@ export function PricingPage({ content }: NativeRouteProps) {
       })
     : TIERS;
 
+  const [payNotice, setPayNotice] = useState<string | null>(null);
+  useEffect(() => {
+    const pay = new URLSearchParams(window.location.search).get("pay");
+    if (pay === "sign_in") setPayNotice("Please sign in first to manage your subscription.");
+    else if (pay) setPayNotice("Checkout is temporarily unavailable, please try again later.");
+  }, []);
+
   return (
     <>
       <SiteHeader />
@@ -131,6 +139,14 @@ export function PricingPage({ content }: NativeRouteProps) {
           </p>
           </div>
         </section>
+
+        {payNotice && (
+          <div className="sc-container">
+            <p className="sc-pay-notice" role="status">
+              {payNotice} <a href="/pricing/">Back to pricing</a>
+            </p>
+          </div>
+        )}
 
         <section className="sc-section sc-band" id="plans" data-section="plans">
           <div className="sc-container">
@@ -287,6 +303,22 @@ export function PricingPage({ content }: NativeRouteProps) {
                 Prices last checked <time dateTime={plan.lastCheckedAt}>{plan.lastCheckedAt}</time>.
               </p>
             ) : null}
+          </div>
+        </section>
+
+        <section className="sc-section sc-band" id="manage" data-section="manage">
+          <div className="sc-container">
+            <h2 className="sc-h2">Manage or cancel your subscription</h2>
+            <p className="sc-body">
+              Already on Pro? Open the billing portal to update your payment method, switch billing period or cancel
+              your subscription at any time — cancellation stops the next renewal, and you keep Pro until the end of the
+              period you paid for.
+            </p>
+            <p>
+              <a href="/api/pay/portal" data-shipsite-billing-portal className="sc-btn sc-btn-secondary">
+                Manage or cancel your Pro subscription
+              </a>
+            </p>
           </div>
         </section>
 
