@@ -205,6 +205,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
               setCounted(false);
               setError(null);
             }}
+            data-shipsite-sample
           >
             Try a sample
           </button>

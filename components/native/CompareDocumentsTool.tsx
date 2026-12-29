@@ -230,6 +230,7 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
                 <button
                   type="button"
                   className="ss-quiet"
+                  data-shipsite-sample
                   onClick={() => setText(i, i === 0 ? SAMPLE_A : SAMPLE_B)}
                 >
                   Try a sample

@@ -178,7 +178,10 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
 
   function run() {
     setError(null);
-    if (ready) track("tool_used", { tool: "sentence-counter" });
+    if (ready) {
+      if (text === SAMPLE_TEXT) track("sample_used", { tool: "sentence-counter", action: "run" });
+      else track("tool_used", { tool: "sentence-counter" });
+    }
     const r = report(text);
     setReportState(r);
     setCounted(true);
@@ -298,7 +301,8 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
     anchor.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
     setLastExport(new Date().toLocaleTimeString());
-    track("export_used", { tool: "sentence-counter" });
+    if (text === SAMPLE_TEXT) track("sample_used", { tool: "sentence-counter", action: "export" });
+    else track("export_used", { tool: "sentence-counter" });
   }
 
   async function copySummary() {
@@ -313,7 +317,8 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);
-      track("copy_used", { tool: "sentence-counter" });
+      if (text === SAMPLE_TEXT) track("sample_used", { tool: "sentence-counter", action: "copy" });
+      else track("copy_used", { tool: "sentence-counter" });
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setError("Copy was blocked by the browser. Select the summary and copy it.");
@@ -409,7 +414,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
               />
               Choose file (.txt)
             </label>
-            <button type="button" className="ss-secondary" onClick={loadSample}>
+            <button type="button" className="ss-secondary" data-shipsite-sample onClick={loadSample}>
               Try a sample
             </button>
           </div>
