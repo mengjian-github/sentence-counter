@@ -143,6 +143,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
   const [selected, setSelected] = useState(-1);
   const [more, setMore] = useState(false);
   const [lastExport, setLastExport] = useState<string | null>(null);
+  const inputRevision = useRef(0);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const sourceRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -177,6 +178,8 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
   const state = error ? "error" : hasResult ? "success" : "idle";
 
   function run() {
+    // A delayed file read must not replace a newer count.
+    inputRevision.current += 1;
     setError(null);
     if (ready) {
       if (text === SAMPLE_TEXT) track("sample_used", { tool: "sentence-counter", action: "run" });
@@ -242,43 +245,46 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
   }
 
   // Input changed: the old marks and selection belong to the text that is gone.
-  function onChange(next: string) {
-    setText(next);
-    if (next !== text) {
-      setCurrent(-1);
-      setSelected(-1);
-      if (copied) setCopied(false);
-      const selection = window.getSelection();
-      selection?.removeAllRanges();
-    }
-  }
-
-  function loadSample() {
-    setText(SAMPLE_TEXT);
+  // The report, export and copy state belong to one revision of the input.
+  function invalidateReport() {
+    inputRevision.current += 1;
     setCounted(false);
     setReportState(null);
+    setLastExport(null);
+    setCopied(false);
     setError(null);
     setCurrent(-1);
     setSelected(-1);
     setMore(false);
+  }
+
+  function onChange(next: string) {
+    if (next === text) return;
+    invalidateReport();
+    setText(next);
+    window.getSelection()?.removeAllRanges();
+  }
+
+  function loadSample() {
+    invalidateReport();
+    setText(SAMPLE_TEXT);
     track("sample_used", { tool: "sentence-counter" });
   }
 
   function tryFile(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
+    invalidateReport();
+    const revision = inputRevision.current;
     const reader = new FileReader();
     reader.onload = () => {
+      if (inputRevision.current !== revision) return;
       setText(String(reader.result ?? ""));
-      setCounted(false);
-      setReportState(null);
-      setError(null);
-      setCurrent(-1);
-      setSelected(-1);
-      setMore(false);
       track("file_uploaded", { tool: "sentence-counter" });
     };
-    reader.onerror = () => setError("That file could not be read. Try a .txt file.");
+    reader.onerror = () => {
+      if (inputRevision.current === revision) setError("That file could not be read. Try a .txt file.");
+    };
     reader.readAsText(file, "utf-8");
     event.target.value = "";
   }
@@ -307,6 +313,7 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
 
   async function copySummary() {
     if (!reportState) return;
+    const revision = inputRevision.current;
     const summary = [
       `${reportState.sentences} sentences, ${reportState.words} words, ${reportState.characters} characters.`,
       `${reportState.paragraphs} paragraph(s), longest sentence ${reportState.longestSentence} words, average ${reportState.averageSentence}.`,
@@ -316,11 +323,15 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
     ].join("\n");
     try {
       await navigator.clipboard.writeText(summary);
+      if (inputRevision.current !== revision) return;
       setCopied(true);
       if (text === SAMPLE_TEXT) track("sample_used", { tool: "sentence-counter", action: "copy" });
       else track("copy_used", { tool: "sentence-counter" });
-      window.setTimeout(() => setCopied(false), 2500);
+      window.setTimeout(() => {
+        if (inputRevision.current === revision) setCopied(false);
+      }, 2500);
     } catch {
+      if (inputRevision.current !== revision) return;
       setError("Copy was blocked by the browser. Select the summary and copy it.");
     }
   }

@@ -638,3 +638,40 @@
 .ss-detail > :where(img, video, canvas) { block-size: auto; }
 .ss-detail > :where(ul, ol) > li + li { margin-block-start: var(--space-xs); }
 :where(main) :where(.card, [class$="-card"], [class*="-card "]):not(:where([aria-hidden="true"] :is(i, span))) { box-sizing: border-box; padding: var(--space-m-l); }
+
+/* Share the desktop editor with the report only once a count exists. */
+.sc-hero-tool:has(.sc-tool[data-tool="sentence-counter"]) {
+  padding-block-start: clamp(24px, 3vw, 44px);
+}
+.sc-hero-tool:has(.sc-tool[data-tool="sentence-counter"]) .sc-hero-lede:empty { display: none; }
+.sc-tool[data-tool="sentence-counter"] {
+  margin-block-start: clamp(16px, 2vw, 26px);
+}
+.sc-tool > #sc-tool {
+  background: var(--surface);
+  border: 1px solid var(--line, #cdd6e1);
+  border-radius: var(--radius-panel, 14px);
+  padding: clamp(14px, 2vw, 28px);
+  row-gap: 16px;
+}
+#sc-tool .sc-editor-well { display: grid; gap: 8px; min-inline-size: 0; }
+#sc-tool .sc-editor-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+#sc-tool .sc-editor-label { font-weight: 700; }
+#sc-tool .sc-editor-hint { color: var(--text-muted); font-size: .9rem; }
+#sc-tool .sc-editor { inline-size: 100%; min-inline-size: 0; resize: vertical; max-block-size: none; }
+#sc-tool .sc-source { overflow-wrap: anywhere; max-block-size: 12rem; overflow: auto; }
+#sc-tool .sc-source:empty { display: none; }
+#sc-tool:not(:has(> .sc-result)) .sc-editor { min-block-size: clamp(160px, 24vh, 240px); }
+#sc-tool .sc-result { min-inline-size: 0; max-height: none; overflow: visible; }
+#sc-tool .stat-primary { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 10px; }
+#sc-tool .stat-primary .stat-value { font-size: clamp(1.4rem, 2vw, 1.8rem); overflow-wrap: anywhere; }
+#sc-tool .stat-primary .stat-label { font-size: .875rem; line-height: 1.4; }
+#sc-tool .sc-tool-actions > .ss-primary { min-inline-size: min(220px, 100%); }
+@media (min-width: 680px) {
+  #sc-tool:has(> .sc-result) { column-gap: 28px; }
+  #sc-tool .stat-primary { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  #sc-tool:not(:has(> .sc-result)) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
+  #sc-tool:not(:has(> .sc-result)) > * { grid-column: 1 / -1; }
+  #sc-tool:not(:has(> .sc-result)) > .sc-tool-row { grid-column: 1; }
+  #sc-tool:not(:has(> .sc-result)) > .sc-tool-actions { grid-column: 2; }
+}
