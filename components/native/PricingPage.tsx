@@ -181,7 +181,15 @@ export function PricingPage({ content }: NativeRouteProps) {
                     ))}
                   </ul>
                   {t.checkout ? (
-                    <span className="sc-tier-cta sc-tier-soon">Coming soon</span>
+                    <a
+                      className="sc-btn sc-btn-primary sc-tier-cta"
+                      href={`/api/pay/checkout?plan=${t.id}`}
+                      data-shipsite-checkout
+                      data-product={t.id}
+                      rel="nofollow"
+                    >
+                      {t.cta}
+                    </a>
                   ) : (
                     <a className="sc-btn sc-btn-quiet sc-tier-cta" href="/">
                       {t.cta}
