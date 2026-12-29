@@ -186,6 +186,10 @@ export function PricingPage({ content }: NativeRouteProps) {
                       href={`/api/pay/checkout?plan=${t.id}`}
                       data-shipsite-checkout
                       data-product={t.id}
+                      data-cta-monthly={t.id === "pro" ? "Start Pro — $7/month" : t.cta}
+                      data-cta-annual={t.cta}
+                      data-href-monthly={t.id === "pro" ? "/api/pay/checkout?plan=pro" : `/api/pay/checkout?plan=${t.id}`}
+                      data-href-annual={`/api/pay/checkout?plan=${t.id === "pro" ? "pro-annual" : t.id}`}
                       rel="nofollow"
                     >
                       {t.cta}
@@ -201,6 +205,13 @@ export function PricingPage({ content }: NativeRouteProps) {
                 </article>
               ))}
             </div>
+            <p className="sc-billing-portal-note">
+              Already on Pro?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal="true" rel="nofollow">
+                Manage or cancel your Pro subscription
+              </a>{" "}
+              — the same place renews, changes or cancels your plan.
+            </p>
           </div>
         </section>
 
@@ -299,6 +310,13 @@ function setBilling(button: HTMLButtonElement) {
     if (terms) {
       const value = period === "year" ? terms.dataset.termsAnnual : terms.dataset.termsMonthly;
       if (value) terms.textContent = value;
+    }
+    const cta = card.querySelector<HTMLAnchorElement>("a.sc-tier-cta[data-href-monthly]");
+    if (cta) {
+      const text = period === "year" ? cta.dataset.ctaAnnual : cta.dataset.ctaMonthly;
+      const href = period === "year" ? cta.dataset.hrefAnnual : cta.dataset.hrefMonthly;
+      if (text) cta.textContent = text;
+      if (href) cta.setAttribute("href", href);
     }
   }
 }

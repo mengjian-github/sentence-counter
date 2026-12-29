@@ -465,9 +465,14 @@ async function handlePayPortal(request, env) {
   const secret = paySecret(env);
   if (typeof secret !== "string" || secret.length === 0) return json({ error: "portal_not_available" }, 409);
   const session = await sessionForRow(request, env);
-  if (!session) return json({ error: "signed_out" }, 401);
-  const email = session.user_email ?? "";
-  if (!email) return json({ error: "signed_out" }, 401);
+  const email = session?.user_email ?? "";
+  if (!session || !email) {
+    // A visitor who clicks the pricing page's manage/cancel link is sent to
+    // sign in first, then back here — never a bare JSON 401 in the browser.
+    const returnTo = encodeURIComponent("/api/pay/portal");
+    if (isBrowser(request)) return redirect(`/api/auth/google/start?returnTo=${returnTo}`, 302);
+    return json({ error: "signed_out", signIn: `/api/auth/google/start?returnTo=${returnTo}` }, 401);
+  }
   try {
     let customer = null;
     const found = await stripeGet(secret, "/customers", { email, limit: 1 });

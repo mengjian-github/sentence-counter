@@ -226,6 +226,13 @@ export default {
       // /api/pay/webhook fall through to handleApi below.
       const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
       if (authResponse) return withApiHeaders(authResponse, env);
+      // When the platform's unified sign-in bridge pair is not bound yet the
+      // read-only kit returns null for /api/auth/config. The site still answers
+      // the config shape the kit itself would give (sign_in_ready: false), so
+      // pages never see a 404 for a question the API owns.
+      if (request.method === "GET" && new URL(request.url).pathname.replace(/\/+$/, "") === "/api/auth/config") {
+        return withApiHeaders(new Response(JSON.stringify({ sign_in_ready: false, unified_broker: true }), { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } }), env);
+      }
       const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
       if (relayResponse) return withApiHeaders(relayResponse, env);
       const apiResponse = await handleApi(request, env);

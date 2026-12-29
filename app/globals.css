@@ -552,6 +552,9 @@
      download and share controls on the right — one screen (platform P4). */
   .sc-tool-panel { display: grid; grid-template-columns: minmax(340px, 5fr) minmax(430px, 6fr); column-gap: 28px; align-items: start; }
   .sc-tool-panel > :not(.sc-result) { grid-column: 1; }
+  /* Before a result exists the editor spans both tracks; the side-by-side
+     layout resumes once .sc-result is in the DOM. */
+  .sc-tool-panel:not(:has(> .sc-result)) > * { grid-column: 1 / -1; }
   .sc-tool-panel > .sc-result { grid-column: 2; grid-row: 1 / span 5; max-block-size: none; padding-top: 0; border-top: none; margin-top: 0; }
   .sc-editor-well { display: grid; gap: 6px; }
   .sc-editor { display: block; inline-size: 100%; min-block-size: 120px; max-block-size: 140px; resize: vertical; }
