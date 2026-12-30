@@ -76,6 +76,7 @@ type Block = {
   title?: string;
   body?: string;
   items?: Item[];
+  steps?: { title?: string; body?: string }[];
   table?: SectionTable;
 };
 
@@ -129,6 +130,21 @@ export function PageSections({ sections }: { sections?: Item[] }) {
               </p>
             ) : null}
             {o.items?.length ? <ul>{o.items.map((it, j) => renderItem(it, String(j)))}</ul> : null}
+            {o.steps?.length ? (
+              <ol>
+                {o.steps.map((st, j) => (
+                  <li key={j}>
+                    {st.title ? <strong>{st.title}</strong> : null}
+                    {st.body ? (
+                      <span>
+                        {st.title ? " " : ""}
+                        <RichText text={st.body} />
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            ) : null}
             {table ? (
               <div className="ss-scroll sc-table-wrap">
                 <table className="sc-table">
