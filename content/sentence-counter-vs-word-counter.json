@@ -49,7 +49,7 @@
     {
       "id": "word-count-question",
       "title": "When a word count is the right tool",
-      "body": "A word counter is the right tool whenever the constraint is length. It gives one number you can compare against a limit, a quota or a previous version, and it does so instantly for any draft. These are the jobs where a word count is the whole answer:",
+      "body": "When choosing a sentence counter vs word counter for an abstract, check the submission box first. An abstract can include a separate title and keywords field. Verify which of those fields shares the word budget before you edit. A word counter is the right tool whenever the constraint is length. It gives one number you can compare against a limit, a quota or a previous version, and it does so instantly for any draft. These are the jobs where a word count is the whole answer:",
       "items": [
         {
           "title": "Staying inside a limit",
@@ -95,7 +95,7 @@
     {
       "id": "when-you-need-both",
       "title": "When you need both at once",
-      "body": "Most real editing jobs use both, in this order: count the words to know whether the draft fits, then count the sentences to know where to work. The word count sets the budget; the sentence count spends it. The same draft run through both tools gives two views of one document, and neither view is redundant — one says how much there is, the other says how it is arranged.\n\nA practical loop looks like this: paste the draft, read the total against your limit, then read the numbered sentence list for the sentences over your comfort threshold. Edit one sentence, paste again, and watch both numbers move. [Compare Documents](/compare-documents/) puts two versions of a draft side by side when you want the before and after statistics together rather than in two tabs.",
+      "body": "Try a sentence counter vs word counter experiment before your last edit. Give a friend only the word total and ask them to guess the length of your longest sentence. Now show them the bars. Most real editing jobs use both, in this order: count the words to know whether the draft fits, then count the sentences to know where to work. The word count sets the budget; the sentence count spends it. The same draft run through both tools gives two views of one document, and neither view is redundant — one says how much there is, the other says how it is arranged.\n\nA practical loop looks like this: paste the draft, read the total against your limit, then read the numbered sentence list for the sentences over your comfort threshold. Edit one sentence, paste again, and watch both numbers move. [Compare Documents](/compare-documents/) puts two versions of a draft side by side when you want the before and after statistics together rather than in two tabs.",
       "items": [
         {
           "title": "Word count first: does it fit?",
@@ -131,9 +131,69 @@
       ]
     },
     {
+      "id": "eight-word-test",
+      "title": "Sentence counter vs word counter in an eight-word test",
+      "body": "Take a notice that has to fit on a small sign. Start with “The gate opens at ten. Bring a ticket.” This gives you eight words, two sentences, an average of four words and a longest line of five words when you measure by sentence. Keep the text in an editor so you can try two small changes.",
+      "items": [
+        {
+          "title": "Change only a break",
+          "body": "Use “The gate opens at ten, bring a ticket.” The word total stays at eight, the sentence total drops to one and the average rises to eight. A word budget would accept both versions equally. An editor checking the comma and the two independent instructions would see a reason to keep the first version."
+        },
+        {
+          "title": "Add a link between the thoughts",
+          "body": "Try “The gate opens at ten and you need a ticket.” This gives you one ten-word sentence. A limit of eight words would reject it even though the number of sentences is lower than in the original. Count the words that make the connection explicit and decide whether the sign needs them."
+        },
+        {
+          "title": "Check the destination",
+          "body": "A sign installer might care about the width of the longest line on the board. Both counts miss that question. Set the words in the actual font at the intended size before making the final choice. A single wide word can spoil a carefully balanced line break."
+        }
+      ]
+    },
+    {
+      "id": "same-count-edits",
+      "title": "What both counters can miss",
+      "body": "Compare “We moved the meeting to Friday. Please bring your notes.” with “Please bring your notes. We moved the meeting to Monday.” Both have ten words, two sentences and a five-word average. Even the longest sentence is six words in each. Only a direct reading catches the new date and the new order of the instructions.",
+      "items": [
+        {
+          "title": "For two drafts of an email",
+          "body": "Keep a short checklist of details that must survive editing. Dates, amounts, names, links and words such as only and unless are good candidates. Check these against the draft itself. Then use the numbers to decide whether the revision changed the pace or saved any room."
+        },
+        {
+          "title": "For a collection of captions",
+          "body": "When evaluating a sentence counter vs word counter for captions, try a sample with the actual line breaks included. A caption can end in the middle of a sentence. Two lines of four words may make sense as one thought. Check duration and line breaks in the caption editor as a separate pass."
+        }
+      ]
+    },
+    {
+      "id": "different-submission-limits",
+      "title": "Sentence counter vs word counter for a short application",
+      "body": "Suppose the box accepts 100 words and the instructions ask for three sentences. A 96-word answer written as two sentences fits the box but misses the requested format. A 103-word answer in three sentences has the opposite problem. Write the three points you intend to cover first. Give the result or example the most space. Then count the final text with the same heading and sign-off you will submit.",
+      "items": [
+        {
+          "title": "Leave a little room",
+          "body": "If the destination counts a hyphenated term differently, a response at exactly 100 words might overflow. Paste the response into the destination before the deadline and check its own total. Keep an optional phrase you can remove without cutting evidence from the answer."
+        },
+        {
+          "title": "A quick way to repeat the test",
+          "body": "Save the passage with the three intended breaks. After another round of editing, compare it with the original selection. The sentence counter vs word counter decision becomes straightforward here. One number answers the format question, the other answers the space question. Read the answer once more to check that all three points are still easy to find."
+        }
+      ]
+    },
+    {
       "id": "choosing-tool",
       "title": "How to choose in one line",
       "body": "If your question contains a limit, a quota, a version or a reading time, use the word counter. If your question contains “which sentence”, “why does it read badly” or “is it easy to follow”, use the sentence counter. If the question is about a draft you intend to publish, use both — first for the budget, then for the structure — and let the two numbers agree before you call the edit finished."
+    },
+    {
+      "id": "repeatable-comparison",
+      "title": "A sentence counter vs word counter checklist for a shared draft",
+      "body": "Ask the person who requested the edit to mark the constraint that matters. Is there a fixed number of words, a limit on the number of complete statements, or a specific passage that feels dense? Record the opening and closing words of the selection. Have both editors use the same line breaks. If the totals disagree, compare the first place one program ends a sentence before the other. A small sample around that boundary usually explains more than another count of the whole chapter.",
+      "items": [
+        {
+          "title": "Keep the numbers with the decision",
+          "body": "“Saved six words, kept three sentences and put the new deadline first” tells the next editor what changed and why. It also gives them a short test to repeat when a late correction adds another sentence. Save your edited text alongside that note so they can verify it."
+        }
+      ]
     }
   ],
   "faq": [
@@ -156,6 +216,10 @@
     {
       "question": "When would a sentence count matter more than a word count?",
       "answer": "When the problem is how the text reads rather than how long it is. A paragraph can sit comfortably inside its word limit and still be hard to follow because a few very long sentences carry the whole passage. Sentence counts locate those sentences; word counts cannot."
+    },
+    {
+      "question": "Should I use a sentence counter vs word counter to price an editing job?",
+      "answer": "For a quote based on the number of words, agree on what the selection includes and use the word total. Inspect a sample of long sentences separately to see how much work the draft is likely to take."
     }
   ]
 }

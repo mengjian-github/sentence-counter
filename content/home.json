@@ -2,7 +2,7 @@
   "title": "Sentence Counter — Count Sentences, Words & Characters Online",
   "description": "Count sentences, words, characters and paragraphs free in your browser. Every sentence numbered with length bars, a long-sentence filter, and copy or CSV export.",
   "h1": "Sentence Counter",
-  "heroText": "Paste or type English text and see the sentence count, word count, characters with and without spaces, paragraph count and average words per sentence immediately. Free, no sign-up: everything runs in your browser and nothing you type is uploaded. Every sentence gets a number, and a Flesch Reading Ease estimate shows how easy the text reads.",
+  "heroText": "Paste a paragraph or choose a text file. Find the sentence that carries the most words, revise it here and check how the count changes.",
   "ctas": [
     {
       "label": "Count sentences now",
@@ -25,7 +25,7 @@
           "title": "Numbered sentences with length bars"
         },
         {
-          "body": "Set your own word threshold, 25 words by default. Sentences above it are highlighted where they sit in your text, so you can shorten them in context.",
+          "body": "Choose a threshold in words. The default is 25. A sentence exactly at the threshold is included, along with any longer ones. Follow its bar to see what you could edit.",
           "title": "Long-sentence filter"
         },
         {
@@ -40,7 +40,7 @@
       "id": "support",
       "items": [
         {
-          "body": "A sentence ends at a period, question mark or exclamation point, but abbreviations like Dr., initials like J. K., decimals like $3.50, links, quoted speech, ellipses and punctuation clusters do not end one. Trailing fragments without final punctuation still count.",
+          "body": "This sentence counter checks the text around each full stop. It can keep a title with a name and a decimal with its digits. A run of punctuation can mark a single break. A blank line can also separate two fragments. Counted fragments can lack a verb.",
           "title": "Sentence boundary rules"
         },
         {
@@ -114,6 +114,45 @@
       "title": "How the count is decided"
     },
     {
+      "id": "check-a-count",
+      "title": "Try the sentence counter on three small lines",
+      "body": "Copy just the words inside the quotation marks in each example. Start with a clean editor each time. Small examples make it easy to decide whether the result fits the way you intend the passage to be read.",
+      "items": [
+        {
+          "title": "A title and a decimal",
+          "body": "“Dr. Patel packed 3.5 kg of rice. Was it enough? Yes!” The sentence counter returns three sentences and eleven words. The first bar has seven words, the question has three and the last reply has one. Neither the dot after Dr nor the decimal point splits the first bar."
+        },
+        {
+          "title": "A file with an extension",
+          "body": "“R. Jones sent the file. Open report.txt before lunch.” Look for two sentences of five words each. The initial stays with Jones. The dot inside the filename stays between its two parts. A search for every period in the editor would pick up more dots than there are sentences."
+        },
+        {
+          "title": "A pause and a question",
+          "body": "“Wait... Did Jo call?! Yes.” This produces three bars. Wait stands alone, the question in the middle has three words, and Yes finishes the exchange. If you edit the pause to a comma, look at the beginning of the second bar again. Did you mean one speaker to keep talking?"
+        }
+      ]
+    },
+    {
+      "id": "line-or-break",
+      "title": "Why a pasted list can change the total",
+      "body": "Type “Two keys” and press Enter once. Type “One lock” underneath it. This sentence counter treats the four words as one unfinished sentence. Insert an extra line break between the two lines. You now have two paragraphs and two separate two-word fragments. Finally put both phrases on one line and add full stops, as in “Two keys. One lock.” The two sentences remain, but the paragraph count falls to one.",
+      "items": [
+        {
+          "title": "Keep the original layout handy",
+          "body": "A copied PDF can contain a blank line between two halves of one sentence. You might see an unexpected bar beginning with a lower-case word. Locate that word in the source and join the lines only if you can see that they belong together. A blank line between speakers may carry useful information."
+        },
+        {
+          "title": "Count only the passage you intend to submit",
+          "body": "An essay title, a pull quote copied from the text and a reference list can all add bars. If the assignment covers body paragraphs only, select those paragraphs in your editor and use that selection in the sentence counter. Keep a note of where your selection begins and ends."
+        }
+      ]
+    },
+    {
+      "id": "check-an-ending",
+      "title": "When the final line has no punctuation",
+      "body": "Try “We arrived at noon. The train had left” with no full stop after left. Both groups contain four words and the sentence counter shows two bars. It keeps the unfinished final line so you can work on a draft as you type. Adding the missing stop finishes the punctuation without adding a third sentence. That is why a clean total can coexist with an unfinished draft."
+    },
+    {
       "body": "Use the [sentence counter](/) as a sentence length checker: paste your draft above and each sentence gets a numbered length bar scaled to its word count, alongside the live sentence count and word count. Raise or lower the threshold (25 words by default) to highlight long sentences in place.",
       "id": "sentence-length-checker",
       "title": "Sentence length checker: what the bars and threshold show"
@@ -124,6 +163,40 @@
       "title": "Average sentence length: what the number does and does not mean"
     },
     {
+      "id": "punctuation-or-edit",
+      "title": "A one-mark change can double the average",
+      "body": "Run “The gate opens at ten. Bring a ticket.” through the sentence counter. The two bars contain five and three words. The eight words give an average of four. Replace the full stop with a comma and change Bring to bring. The sentence counter now sees one eight-word unit. You have doubled the average without adding a word. Read the revised line aloud. The two instructions may actually be easier to follow with the original pause.",
+      "items": [
+        {
+          "title": "For a word limit",
+          "body": "Count the words in the same selection before and after the edit. Joining lines can change a length chart without buying you any space. Removing an empty introduction usually saves more words than swapping punctuation. Keep dates, conditions and exceptions where readers can see them."
+        },
+        {
+          "title": "For a spoken script",
+          "body": "Follow the longest bar into the passage and mark the place where you naturally pause. Put a sentence break there in a spare copy. Read both versions at the same pace. Keep the break if the speaker can breathe and the next line still names the right person or object."
+        }
+      ]
+    },
+    {
+      "id": "edit-one-instruction",
+      "title": "Follow a delivery note through two edits",
+      "body": "Here is a short revision you can check without a calculator. Start with “The parcel arrived before noon, but the driver left it beside the side entrance because the new front door was locked.” The sentence counter finds one sentence of 21 words. On a screen the delivery time, the location and the reason compete for attention. The default filter has no reason to flag it. A reader looking for a missing parcel still has to sort through all three facts.",
+      "items": [
+        {
+          "title": "Put the facts in separate bars",
+          "body": "Try “The parcel arrived before noon. The front door was locked, so the driver left it beside the side entrance.” This version has 19 words. The first five give the time. The next fourteen explain why the driver chose a different door. The average becomes 9.5. You can see the change in both the bar heights and the sentence counter summary."
+        },
+        {
+          "title": "Put the reader’s question first",
+          "body": "If the reader is already standing outside, try beginning with the location. “Look beside the side entrance. The driver left the parcel there before noon because the front door was locked.” Read the first line by itself and decide if it gives enough information to act. A smaller average would tell you little about that decision."
+        },
+        {
+          "title": "Check the details that disappeared",
+          "body": "The first sentence called the front door new. In a building with two front doors that detail may matter. Put it back and compare the totals. Use the sentence counter to see the cost of the extra word. Keep the detail if it saves someone a walk around the building."
+        }
+      ]
+    },
+    {
       "body": "Try a five-sentence paragraph whose lengths are 18, 19, 32, 13 and 18 words: the sentence count is 5 and the total is 100 words, so the average sentence length is exactly 20 words. In the tool above, set the threshold to 25 and only the 32-word sentence is highlighted.",
       "id": "worked-32-word-example",
       "title": "Worked example: locate a 32-word sentence in a 20-word average text"
@@ -132,6 +205,36 @@
       "body": "Split that long sentence at its natural pause into two complete sentences with a period, while keeping abbreviations and decimals intact so boundary rules do not miscount them. Re-checking the worked five-sentence paragraph after that split gives 6 sentences instead of 5, with no other boundary shifted. For step-by-step rewrites, see our guide on [how to shorten a sentence](/how-to-shorten-sentences/).",
       "id": "shorten-keep-boundaries",
       "title": "Shorten long sentences without changing the count boundary rules"
+    },
+    {
+      "id": "at-the-cutoff",
+      "title": "Test a sentence exactly on the cutoff",
+      "body": "Paste “We will hold your table until the last train arrives, provided that you call before six and tell us that your train has been delayed.” This example has 25 words. With the sentence counter set to 25 it qualifies for the long list. Raise the threshold above 25 and the highlight goes away. Your original line still has the same number of words.",
+      "items": [
+        {
+          "title": "Find the promise first",
+          "body": "What is being held, and for how long? The table stays available until the last train arrives. The caller must also explain the delay before six. A rewrite that saves words by dropping that call changes the arrangement."
+        },
+        {
+          "title": "Read the result as the person receiving it",
+          "body": "Try “Call before six and tell us your train is delayed. We will then hold your table until the last train arrives.” The action now comes first. Check both bars with the sentence counter and read the two statements together. The word then links the promise to the call. Decide whether that dependency is clear enough for the intended reader."
+        }
+      ]
+    },
+    {
+      "id": "compare-results",
+      "title": "When another editor reports a different count",
+      "body": "Leave your working draft alone and copy a small region around the first disagreement. Start with two neighboring sentences. Compare the final word of the first bar here with the point where the other program splits the text. Shorten that sample until one character changes the result. A title ending in a period, a numbered label, or the blank space between paragraphs often becomes easy to spot at that size.",
+      "items": [
+        {
+          "title": "What belongs in a note to an editor",
+          "body": "Record the exact passage, the boundaries you used and the result you saw. For example, “Body from the opening greeting through the final instruction, signature excluded, blank line kept between speakers.” A colleague can repeat that test in the sentence counter and find the same passage without reading the entire file."
+        },
+        {
+          "title": "Which figure should go on a form?",
+          "body": "Use the method specified by the person or system accepting the work. For an online form, leave time to paste into the destination and check its own limit. If you have been asked for full sentences only, scan the numbered list for headings, labels and incomplete bullet points before sending your total."
+        }
+      ]
     },
     {
       "body": "Paste your edited draft back into the [sentence counter tool](/) and click Count now to confirm sentence count, average sentence length and the long-sentence filter result, plus the Flesch Reading Ease estimate. When the numbers look right, use Copy summary for a quick report or Export CSV to save every sentence's word count and review the changes in a spreadsheet.",

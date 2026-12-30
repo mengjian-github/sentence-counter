@@ -33,7 +33,7 @@
     {
       "id": "before-edit",
       "title": "Before the edit: find the sentence doing the most work",
-      "body": "Here is a short paragraph with one deliberately overloaded sentence. Paste the exact text, without this paragraph's formatting, into the [home-page counter](/). The tool reports 4 sentences. Its numbered sentence list gives the word counts below; the second sentence's length bar and long-sentence flag make it the obvious editing target.\n\nThe review team met on Monday to plan the spring newsletter. When the first draft came back from the printers, Maya realized that the opening paragraph, which she had written in a hurry before the meeting, repeated several points that the group had already agreed to cut, and she asked whether anyone could suggest a cleaner way to begin. Nobody answered at first, so she marked the paragraph in red and made a fresh pot of coffee. By noon, the team had a new opening.",
+      "body": "To see how to shorten a sentence inside a full paragraph, keep the paragraphs on either side of the line in view as you edit. Here is a short paragraph with one deliberately overloaded sentence. Paste the exact text, without this paragraph's formatting, into the [home-page counter](/). The tool reports 4 sentences. Its numbered sentence list gives the word counts below; the second sentence's length bar and long-sentence flag make it the obvious editing target.\n\nThe review team met on Monday to plan the spring newsletter. When the first draft came back from the printers, Maya realized that the opening paragraph, which she had written in a hurry before the meeting, repeated several points that the group had already agreed to cut, and she asked whether anyone could suggest a cleaner way to begin. Nobody answered at first, so she marked the paragraph in red and made a fresh pot of coffee. By noon, the team had a new opening.",
       "items": [
         {
           "title": "Sentence 1 — 11 words",
@@ -79,7 +79,7 @@
     {
       "id": "deletion-list",
       "title": "What you can delete without losing the point",
-      "body": "Cutting is easiest when you search for recognizable categories rather than trying to spot “extra words” in general. The micro-examples below were checked in the same counter; compare both the before and after counts when you make your own cuts. Delete cautiously where a qualifier carries a deliberate degree of uncertainty or emphasis.",
+      "body": "If you are deciding how to shorten a sentence without losing the writer’s voice, underline the most specific verb and noun. Leave those words in place for the first pass. Work around them. Cutting is easiest when you search for recognizable categories rather than trying to spot “extra words” in general. The micro-examples below were checked in the same counter; compare both the before and after counts when you make your own cuts. Delete cautiously where a qualifier carries a deliberate degree of uncertainty or emphasis.",
       "items": [
         {
           "title": "Filler openings",
@@ -124,9 +124,63 @@
       ]
     },
     {
+      "id": "trim-one-line",
+      "title": "How to shorten a sentence when every word costs space",
+      "body": "Imagine an application box with space for nine more words. Your last line reads “We were able to finish the second round of interviews in the month of May.” That is fifteen words. Paste the line by itself into the counter. Leave it open while you decide which facts the reviewer needs to see.",
+      "items": [
+        {
+          "title": "Keep a record of what happened",
+          "body": "Who did the work? We did. What reached completion? The second round of interviews. When? May. That gives you three checks for the revision. A version that says “We finished interviews” is shorter but implies that every round has ended."
+        },
+        {
+          "title": "Spend the nine words",
+          "body": "Try “We finished the second round of interviews in May.” The counter gives you nine words in one sentence. You saved six without dropping the round number or the date. When learning how to shorten a sentence, it helps to do this small experiment under a firm limit because you can see exactly what the extra words were buying."
+        },
+        {
+          "title": "Check for a change in meaning",
+          "body": "In another context, “were able to” could mean the interviewers finally had the permission or the equipment they needed. Then the newly acquired ability might be the point. Decide whether completion is actually the fact you meant to report. If the interviews have yet to take place, “We can now interview the second group” tells a different story and deserves a fresh check."
+        }
+      ]
+    },
+    {
+      "id": "preserve-a-condition",
+      "title": "How to shorten a sentence without dropping an exception",
+      "body": "Here is a promise with a condition. “If you submit your form by Friday, we can review it on Monday unless the office is closed.” This is one sentence of 18 words. Ask someone to name the submission deadline, the likely review day and the exception. That gives you a simple test of the revised version.",
+      "items": [
+        {
+          "title": "Split where the reader changes jobs",
+          "body": "“Submit your form by Friday. We can review it Monday unless the office is closed.” The two bars now show five and ten words. The writer saved three words overall. The longest stretch has fallen from eighteen to ten. The first line gives the reader an action. The second gives the office a responsibility."
+        },
+        {
+          "title": "Compare a tempting but misleading alternative",
+          "body": "“Submit by Friday for a Monday review.” That saves more space and sounds definite. It loses both the office closure and the difference between a possible review and a promised one. This is where knowing how to shorten a sentence matters most. Sometimes the few words that remain are the expensive ones to get wrong."
+        }
+      ]
+    },
+    {
+      "id": "practice-without-the-answer",
+      "title": "A quick exercise for your own paragraph",
+      "body": "Make a second copy of a paragraph you wrote yesterday. Circle one number, name or exception you must keep. Mark the beginning and end of its sentence in the counter. Write a version with a shorter verb phrase. Then try a two-sentence version. Record three figures for each attempt, the total words, the longest bar and the number of facts still present.",
+      "items": [
+        {
+          "title": "Choose the version for its destination",
+          "body": "For a narrow form, use the version with the smaller word total if it still conveys every condition. For an instruction read over the phone, try the version with two clear pauses. If a coworker asks how to shorten a sentence in a shared draft, show those two alternatives side by side. The difference makes the editorial decision much easier to explain."
+        },
+        {
+          "title": "Return to the full paragraph",
+          "body": "Put the chosen version back between its neighbors. Read the previous sentence and the next one as well. A new “it” might now point at a different object. Two adjacent lines might repeat the same deadline. Fix the transition before taking the last count."
+        }
+      ]
+    },
+    {
       "id": "scope",
       "title": "The counter measures; you make every edit",
       "body": "Sentence Counter counts sentences and words, numbers each sentence, draws length bars and flags long sentences. It does not rewrite prose or auto-shorten it. Every change in the worked example above was made by hand, using ordinary editorial choices you can apply to your own draft. Paste, read the numbered list, edit, and paste again: that loop gives you a verifiable result without pretending the tool made the writing decision for you."
+    },
+    {
+      "id": "name-the-reader",
+      "title": "How to shorten a sentence for someone reading on a phone",
+      "body": "Try this last test at the width where your message will appear. Hide the second half of the sentence with your hand. Can you still tell who needs to do what? If all you see is a long opening phrase, move the request forward. Add a line break only when the next instruction can stand on its own. Compare the phone and desktop versions with the same words before you choose a final layout."
     }
   ],
   "faq": [
@@ -149,6 +203,10 @@
     {
       "question": "When should I not shorten a sentence?",
       "answer": "Leave it alone when its length is already doing useful work: building a deliberate contrast, preserving a quoted speaker's rhythm, keeping a technical condition together, or avoiding a string of choppy statements. Do not cut a qualifier merely because it adds words; “may,” “usually” and “under these conditions” can be the difference between an accurate claim and an overstatement."
+    },
+    {
+      "question": "Where can I practice how to shorten a sentence?",
+      "answer": "Choose a message you sent last week. Rewrite the first line twice. For one version remove the introduction. For the other move a condition to the end. Count each version and ask which one a busy reader could act on fastest."
     }
   ]
 }
