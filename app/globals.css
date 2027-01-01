@@ -713,6 +713,7 @@
 #cd-tool .cd-doc-name { color: var(--text-muted); font-size: .9rem; overflow-wrap: anywhere; }
 #cd-tool .cd-remove { margin-inline-start: auto; }
 #cd-tool textarea { inline-size: 100%; min-inline-size: 0; }
+#cd-tool .ss-tool-more .cd-add-row { margin-block-start: 10px; }
 #cd-tool .sc-check { min-block-size: 44px; }
 #cd-tool .sc-threshold { flex-wrap: wrap; }
 /* Each document has its own visible file button. Keep the shared picker out of the tab order. */

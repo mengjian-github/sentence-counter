@@ -251,45 +251,49 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
         ))}
       </div>
 
-      <div className="cd-add-row">
-        {docs.length < 5 ? (
-          <button type="button" className="ss-secondary" onClick={addDoc}>
-            Add a document ({docs.length} of 5)
-          </button>
-        ) : (
-          <span className="status-line">Five documents is the Pro limit.</span>
-        )}
-      </div>
+      <details className="ss-tool-more">
+        <summary>More options</summary>
 
-      <div className="cd-add-row cd-options">
-        <label className="sc-check">
-          <input
-            type="checkbox"
-            checked={showLong}
-            onChange={(e) => setShowLong(e.target.checked)}
-          />
-          Long sentences
-        </label>
-      </div>
+        <div className="cd-add-row">
+          {docs.length < 5 ? (
+            <button type="button" className="ss-secondary" onClick={addDoc}>
+              Add a document ({docs.length} of 5)
+            </button>
+          ) : (
+            <span className="status-line">Five documents is the Pro limit.</span>
+          )}
+        </div>
 
-      {showLong ? (
         <div className="cd-add-row cd-options">
-          <label className="sc-threshold">
-            Threshold
+          <label className="sc-check">
             <input
-              type="number"
-              name="threshold"
-              data-tool-input="threshold"
-              min={1}
-              max={200}
-              value={threshold}
-              onChange={(e) => setThreshold(Math.max(1, Number(e.target.value) || 1))}
-              className="sc-threshold-input"
+              type="checkbox"
+              checked={showLong}
+              onChange={(e) => setShowLong(e.target.checked)}
             />
-            words
+            Long sentences
           </label>
         </div>
-      ) : null}
+
+        {showLong ? (
+          <div className="cd-add-row cd-options">
+            <label className="sc-threshold">
+              Threshold
+              <input
+                type="number"
+                name="threshold"
+                data-tool-input="threshold"
+                min={1}
+                max={200}
+                value={threshold}
+                onChange={(e) => setThreshold(Math.max(1, Number(e.target.value) || 1))}
+                className="sc-threshold-input"
+              />
+              words
+            </label>
+          </div>
+        ) : null}
+      </details>
 
       <div className="sc-tool-actions">
         <button
