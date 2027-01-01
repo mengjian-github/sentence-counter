@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* ---------- Self-hosted brand fonts (Public Sans, Newsreader) ----------
+ * Served from /fonts/*.woff2 so no page waits on an external font host. */
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/public-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin.woff2") format("woff2");
+}
+
 /*
  * Sentence Counter — the site's own stylesheet.
  * The design recipe (tokens, controls, the tool's readout) lives in
