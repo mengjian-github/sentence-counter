@@ -49,7 +49,8 @@ export function ShortenSentencesPage({ content }: NativeRouteProps) {
               Editing several drafts of the same paragraph?{" "}
               <a href="/compare-documents/">Compare Documents</a> puts their counts side by side so you can see which
               version reads lightest. Need to send the before and after to someone? Build a custom text report from the same
-              counts: <a href="/custom-reports/">custom text report</a>.
+              counts: <a href="/custom-reports/">custom text report</a>. To pick out the sentences worth cutting first, a{" "}
+              <a href="/long-sentence-finder/">long sentence finder</a> lists every sentence over 25 words with its word count.
             </p>
           </div>
         </div>

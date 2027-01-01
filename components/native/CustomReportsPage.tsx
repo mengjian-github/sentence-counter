@@ -29,7 +29,8 @@ export function CustomReportsPage({ content }: NativeRouteProps) {
           <div className="sc-prose">
             <p>
               New to Sentence Counter? <a href="/about/">Read about what it counts and how it works</a>, or{" "}
-              <a href="/#tool">count your text now</a>.
+              <a href="/#tool">count your text now</a>. To list the sentences over 25 words before you build the report, use the{" "}
+              <a href="/long-sentence-finder/">long sentence finder</a>.
             </p>
           </div>
         </div>

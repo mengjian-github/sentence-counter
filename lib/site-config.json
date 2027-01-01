@@ -298,6 +298,17 @@
       "index": true,
       "navLabel": "Sentence vs word counter",
       "canonical": "/sentence-counter-vs-word-counter/"
+    },
+    {
+      "path": "/long-sentence-finder/",
+      "contentKey": "long-sentence-finder",
+      "role": "tool_variant",
+      "title": "Long Sentence Finder — Find Sentences Over 25 Words",
+      "description": "Paste your text to list every sentence over 25 words with each sentence's word count, so you know which to rewrite first. Free, private, in your browser.",
+      "index": true,
+      "navLabel": "Long Sentence Finder",
+      "lastModified": "2027-01-01",
+      "canonical": "/long-sentence-finder/"
     }
   ],
   "nav": [],
@@ -305,6 +316,10 @@
     {
       "label": "Guides",
       "items": [
+        {
+          "label": "Long Sentence Finder",
+          "href": "/long-sentence-finder/"
+        },
         {
           "label": "Compare Documents",
           "href": "/compare-documents/"
@@ -1421,6 +1436,10 @@
         {
           "label": "Custom Reports",
           "href": "/custom-reports/"
+        },
+        {
+          "label": "Long Sentence Finder",
+          "href": "/long-sentence-finder/"
         },
         {
           "label": "Shorten sentences",

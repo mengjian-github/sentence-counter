@@ -16,6 +16,7 @@ import { PricingPage } from "./PricingPage";
 import { AboutPage } from "./AboutPage";
 import { ShortenSentencesPage } from "./ShortenSentencesPage";
 import { SentenceCounterVsWordCounterPage } from "./SentenceCounterVsWordCounterPage";
+import { LongSentenceFinderPage } from "./LongSentenceFinderPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -40,5 +41,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/about/": AboutPage,
   "/how-to-shorten-sentences/": ShortenSentencesPage,
   "/sentence-counter-vs-word-counter/": SentenceCounterVsWordCounterPage,
+  "/long-sentence-finder/": LongSentenceFinderPage,
 };
 

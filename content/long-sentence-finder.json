@@ -1,0 +1,135 @@
+{
+  "title": "Long Sentence Finder — Find Sentences Over 25 Words",
+  "description": "Paste your text to list every sentence over 25 words with each sentence's word count, so you know which to rewrite first. Free, private, in your browser.",
+  "h1": "Long Sentence Finder: List Sentences Over 25 Words",
+  "heroText": "Long sentences cost the reader the most effort, so the quickest revision starts with the longest one. A long sentence finder lists every sentence over 25 words in your text, numbered and sorted by length, so you know which sentence to fix first instead of guessing where the problem is.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "why-first",
+      "title": "Why find long sentences before revising",
+      "body": "Almost every unreadable draft has one or two sentences doing too much work. They hold three or four ideas together, keep the main verb waiting until the middle of the line, and leave the reader holding the opening in memory while the clause runs on. Readers do not count words as they read, but the effort is proportional to length: the longer the sentence, the more the reader has to carry. That makes a list ordered by length the most useful starting point for revision. Look at the longest sentence first, because rewriting it removes the biggest obstacle before you touch anything else. The words themselves are usually not the problem — the structure is. Our guide to [how to shorten a sentence](/how-to-shorten-sentences/) covers the cut, split and rebuild method and how to verify it; this page does the finding part, so you know exactly which sentence deserves that attention. Long sentence finder results point back into your own text, so a long sentence checker on this page is a map to the worst offenders rather than a general report."
+    },
+    {
+      "id": "tool",
+      "title": "Paste your text and see the long sentences",
+      "body": "The tool is preset to the long-sentence filter at 25 words: paste or type your text below and in the opening result you get every sentence at or over the threshold, numbered, with its word count and a length bar. Each result links back to the matching sentence in your text above, and a sentence exactly at 25 words is included. A find sentences over 25 words list like this is the reason you came; the shorter sentences are hidden instead of competing for your attention. Sentences shorter than the default stay in the text and are still counted in the statistics.",
+      "items": [
+        {
+          "title": "What counts as a sentence here",
+          "body": "Sentences end at a period, question mark, exclamation mark or ellipsis, with the site's documented rules for abbreviations, decimals, ellipses, links and quotation marks deciding where one sentence stops and the next begins. The counter splits your text the same way every time, so today's list and next week's list are comparable."
+        },
+        {
+          "title": "Taking the list with you",
+          "body": "Results stay in your working view while you edit. The statistics summary can be copied, and the sentence-by-sentence table can be exported as CSV, with cells that begin like a formula escaped so spreadsheets cannot read them as commands."
+        },
+        {
+          "title": "When the text is empty",
+          "body": "An empty box shows zero sentences and no results rather than a placeholder example — the tool only counts what you give it, and nothing is sent anywhere."
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "title": "Moving the threshold from 25 to 30",
+      "body": "The documented default is 25, which is why the filter starts there. Type 30 and the same text returns a shorter list: only sentences at or over 30 remain. A sentence exactly at the threshold is always included at the number you enter — 25 counts at 25, and 30 counts at 30. Lower the number and more sentences appear, raise it and fewer do. Raising the threshold does not change the statistics: the average sentence length of the text stays the same, because the average is calculated over every sentence in the text, and only which sentences are listed changes, not how long they are. That is what makes the threshold an editor's screening choice rather than a verdict — a sentence of 28 words might read fine after a two-clause split, and you would never see a 33-word sentence on a 25 filter.",
+      "items": [
+        {
+          "title": "Reading the drop in a 30-word filter",
+          "body": "If the list at 25 has five entries and at 30 it has two, the three sentences between 25 and 30 were long by default but not by the stricter standard you set. Look at those three first; the two above 30 are almost always worth opening."
+        },
+        {
+          "title": "When to reach for each",
+          "body": "Use 25 to find every candidate and to verify after an edit that no sentence slipped past the default. Use 30 when writing for an audience that tolerates long explanatory sentences, like a literature essay or a legal summary, and you want only the outliers."
+        }
+      ]
+    },
+    {
+      "id": "notice-example",
+      "title": "A worked notice with two long sentences",
+      "body": "Here is an original notice-style sample, editable so you can change it. Paste it into the tool above with the filter at 25 and you get two long sentences — the rest are shorter than the threshold and do not appear. The word counts are what the tool returns for this exact text, so the same paste returns the same numbers:\n\n> The residents' association reminds all tenants that the water boiler inspection has been moved from the second Monday of September to the third Thursday of October, and that anyone who plans to be away during that period should leave a note with the concierge so the work can be arranged around the absence.\n>\n> Residents with keys to the bicycle room should return the spares they have been holding for neighbours before the inspection, because the management cannot verify access for the contractor while unregistered copies are still in circulation.\n>\n> We apologise for the change and will post an update once the new date is confirmed.",
+      "items": [
+        {
+          "title": "Sentence 1 — 57 words, length bar full",
+          "body": "A date change, a conditional note about absence and a link to the contractor's schedule are jammed into one sentence. It is the longest entry, so it is first on the rewrite list."
+        },
+        {
+          "title": "Sentence 2 — 33 words, bar moderate",
+          "body": "Deadline, reason and consequence run together. The subject — residents — stays hidden behind three clauses before the reason arrives."
+        },
+        {
+          "title": "Sentence 3 — 13 words, not listed",
+          "body": "The apology and promise read cleanly, so the filter hides it. Keep short sentences untouched."
+        }
+      ]
+    },
+    {
+      "id": "recheck-export",
+      "title": "Re-check and export after the rewrite",
+      "body": "After you edit, run the new text through the same tool. The two sentences above reduced to one and a half sentences each come back on the same numbered list, with the new word counts and bars shorter than before;\n\n> The boiler inspection has moved to the third Thursday of October. Anyone who plans to be away should leave a note with the concierge before then.\n>\n> Please return spare bicycle room keys before the inspection. The contractor cannot be given access while unregistered copies are in circulation.\n>\n> We apologise for the change and will post an update once the new date is confirmed.\n\nThe long-sentence list now has no entry: every sentence is under 25. Re-check is also how you catch a sentence that started short and grew while you were editing around it; comparing the numbered lists before and after is the verification part of the cut, split and rebuild method. When the list is clean, copy the statistics summary to paste into a report, or export the sentence-by-sentence table as CSV — cells that start like a formula are escaped so spreadsheets treat them as text. If you need more than the single-text table, [custom reports](/custom-reports/) describes what a saved report holds; the table shown here is free and anonymous. This find long sentences workflow, list, edit, re-check, is repeatable on any text you paste.",
+      "items": [
+        {
+          "title": "Two counts to compare",
+          "body": "The filtered count answers whether any sentence is too long; the average answers whether the text as a whole reads long or short. If the average barely moves while the longest sentence drops, you have redistributed the same length more evenly, which is usually the goal."
+        },
+        {
+          "title": "The CSV, in a spreadsheet",
+          "body": "The table has one row per sentence with its number, word count and text. A sentence starting with an equals sign or a plus sign is escaped so it will not be evaluated as a formula. Imported into a spreadsheet, the rows sit beside each other for sorting by count."
+        }
+      ]
+    },
+    {
+      "id": "boundaries",
+      "title": "Where these numbers differ from another checker",
+      "body": "Sentence boundary rules decide where one sentence ends and the next starts, so two tools can split the same text differently. Abbreviations (Dr., etc., e.g.), decimals (3.50), ellipses, links and quotation marks can each tempt a naive splitter into either cutting too early or joining two sentences into one. This site applies its own documented rules: a full stop after a known abbreviation does not end a sentence, a decimal point never does, a quotation mark after a full stop belongs to the sentence that closed, and a link's internal dots are not boundaries. Our homepage's boundary-rules section lists each rule with an example you can paste, and [about](/about/) explains who maintains them. On the worked example above, another checker may report one more sentence if it splits at “Dr.” or “3.50,” and one fewer if it reads the two long clauses as one; neither is wrong about the grammar, they are just applying different splitting rules.",
+      "items": [
+        {
+          "title": "Why the totals can differ by whole sentences",
+          "body": "One misread boundary can merge two short sentences into one long one, or split one long sentence into two short ones. That can move a sentence on or off the long-sentence filter — the most common reason a too long sentences checker list does not match yours."
+        },
+        {
+          "title": "Reproducibility",
+          "body": "Paste the same text into the tool on this page and the numbering, word counts and bars are the same each time. If a different checker disagrees, the boundary-rules section and the sample library are the place to see exactly which rule explains the gap."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions about the long-sentence filter",
+      "body": "Short answers, based on how the filter behaves in this tool:"
+    },
+    {
+      "id": "start-checking",
+      "title": "Start checking",
+      "body": "The list of too long sentences is the fastest edit you can make to a draft, because the longest sentence is the one a reader has to work hardest on. Paste your text into the long sentence finder above, set the threshold to 25 or 30, and work down from the top. When no entry is left on the list, your text has no sentence at or over the threshold, and you can copy the summary or export the table to show the result. If you need a longer revision method, the guide on [how to shorten a sentence](/how-to-shorten-sentences/) takes each listed sentence from finding to final count.\n\nUse the sentence tool on this page — one paste, one list, sorted by length. Then take the same need a step further: open the tool and let the long sentence checker clear your list sentence by sentence."
+    },
+    {
+      "id": "worked-case-application",
+      "title": "A second worked case: a paragraph that hides one long sentence among short ones",
+      "body": "A long sentence finder earns its place when the offending sentence is not the obvious one. Take this editable paragraph, written in a single block so you can paste it as-is and check the words yourself:\n\n\"The committee asks that every applicant upload transcripts. Students should also attach a short statement. Applicants who have completed coursework at another institution must, before the deadline passes and regardless of how many credits were transferred, arrange for an official envelope to be sent directly by that institution and kept sealed until it arrives.\"\n\nThe first two sentences stay well under 25 words; the third is the one that hides its weight in the middle, where a reader cannot see the end of the sentence coming. Paste this into the tool above with the filter at 25. Measure it with a long sentence finder and the third sentence is the only entry on the list, with its length bar almost filling the row and its word count sitting beside it.\n\nYou do not need the number in advance. A long sentence finder matters here because the statement looks tidy on screen: three short-looking lines on a phone, nothing else to flag the problem. A long sentence checker that returned only a total would leave you hunting for which sentence to fix.\n\nThe point of the notice-style wording is that the reader notices the delay. Nothing inside the third sentence says \"too long sentences checker\", which is why scanning by eye fails and a list you can sort by length works.\n\nTo test how the word count changes, cut the parenthetical. Removing \"before the deadline passes and regardless of how many credits were transferred\" leaves the obligation intact and drops the sentence back under the threshold, which is the rewrite worth making. If you would rather keep the detail, split at \"Applicants who have completed coursework at another institution\" and put the enrollment verification in its own sentence; the length list then lists neither sentence, and the paragraph reads faster. For wording the cut, the section above on the rewrite method is the place to look; this page is about finding the sentence, not editing it."
+    },
+    {
+      "id": "limitations",
+      "title": "What this page cannot tell you",
+      "body": "A long sentence finder counts words inside sentences; it does not judge the sentence. Three limits are worth knowing before you rely on the list.\n\nThe filter compares a sentence's word count with the threshold, nothing more. A 24-word sentence that still buries the main verb scores the same as any other 24-word sentence, and one that is long only because of a list of names may read perfectly well. Use a long sentence finder to decide where to look first, and your own reading to decide whether the sentence is actually the problem.\n\nThe boundary rules only describe how this site decides where a sentence ends and where the next begins. Every number on the list follows those rules. If you compare this list with a number from somewhere else, remember that other counters are not wrong when they disagree; they apply different rules, and a long sentence checker whose boundary rules are documented can be checked sentence by sentence against a copy of the text.\n\nIf the threshold field is left empty, there is nothing to compare against and no sentence is listed. Restore the documented default by typing over whatever is there. A long sentence finder is only as useful as the number you type, so leave it at the threshold your goal actually names rather than the number that produces the shortest list.\n\nA single run is one snapshot of the text as it stands. Paste the same paragraph after an edit and compare the rows. That is the only way to see a rewrite worked, and it is how the worked cases above were built; each one can be reproduced by pasting it with the same settings a long sentence finder would use.\n\nFinally, the tool reads what you paste. Headings, footnotes or text inside a file or image only count once it is on the clipboard. A long sentence finder has no way to see text it was not given, which is also the reason it never asks you to make an account."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does exactly 25 words count as a long sentence here?",
+      "answer": "Yes. The filter includes a sentence whose word count is at or over the threshold you set, so a sentence of exactly 25 words appears at the default 25. At 30 it drops off the list, and a sentence of exactly 30 appears."
+    },
+    {
+      "question": "Why does another checker disagree on the sentence count?",
+      "answer": "The two tools use different sentence boundary rules. This site's rules cover abbreviations, decimals, ellipses, links and quotation marks, all shown with examples in the homepage's boundary-rules section. A checker that splits at an abbreviation or a decimal will report a different total for the same text, and a different list of long sentences along with it."
+    },
+    {
+      "question": "Can the threshold be changed?",
+      "answer": "Yes. Enter a number — 25 to 30 is a common range — and the list shows every sentence at or over that number. The average sentence length of the text stays the same; only which sentences are listed changes."
+    },
+    {
+      "question": "Does my pasted text leave the browser?",
+      "answer": "No. Counting is local in your browser, there is no account and no upload, and the text never leaves the device. Copying the summary and exporting CSV also happen in the browser."
+    }
+  ]
+}
