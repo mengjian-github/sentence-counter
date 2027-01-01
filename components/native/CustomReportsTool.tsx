@@ -280,7 +280,29 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
 
       <p className="status-line" role="status">
         {allowance.checking ? "Checking your plan…" : allowance.notice ? (
-          <>{allowance.notice} <a href="/pricing/">View plans</a> · <a href="/">Free counter</a></>
+          <>
+            {allowance.notice} <a href="/pricing/">View plans</a> · <a href="/">Free counter</a>
+            <PaywallProvider
+              rootId="cr-limit-offer"
+              moment="limit"
+              limitLabel="custom reports per month"
+              limit={{ free: 0, paid: 100, unit: "reports" }}
+              workaround="Use the free counter for the same figures without saving a report."
+              title="Build 100 reports a month"
+              bullets={[
+                "100 custom reports a month, formatted and CSV",
+                "Commercial use of every report you generate",
+                "The full free toolkit, still entirely in your browser",
+              ]}
+              offer={{
+                id: "pro",
+                tierId: "pro",
+                button: "Get Pro — $7/month",
+                terms: "Cancel anytime from your account.",
+                href: "/api/pay/checkout?plan=pro",
+              }}
+            />
+          </>
         ) : error ??
           (shown.length
             ? `Report ready · ${shown.length} section${shown.length === 1 ? "" : "s"}. Your text stays in your browser.`
@@ -323,9 +345,9 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
               offer ?? {
                 id: "pro",
                 tierId: "pro",
-                button: "Upgrade to Pro",
-                terms: "$7/month · cancel anytime",
-                href: "/pricing/",
+                button: "Get Pro — $7/month",
+                terms: "Cancel anytime from your account.",
+                href: "/api/pay/checkout?plan=pro",
               }
             }
           />

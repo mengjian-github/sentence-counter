@@ -25,11 +25,11 @@ type Tier = {
 const OFFER_ID = "pro-intro";
 
 const ENTRY: { id: string; tierId: string; button: string; terms: string; href: string } = {
-  id: OFFER_ID,
+  id: "pro",
   tierId: "pro",
-  button: "Start Pro — $7/month",
-  terms: "Cancel anytime from your account.",
-  href: "/pricing/",
+  button: "Get Pro — $7/month",
+  terms: "$7/month, renewed monthly. Cancel anytime from your account.",
+  href: "/api/pay/checkout?plan=pro",
 };
 
 const TIERS: Tier[] = [
@@ -59,22 +59,8 @@ const TIERS: Tier[] = [
       "Commercial use of your reports",
       "The free toolkit, still in your browser",
     ],
-    cta: "Start Pro — $7/month",
+    cta: "Get Pro — $7/month",
     popular: true,
-    checkout: true,
-  },
-  {
-    id: "pro-annual",
-    name: "Pro annual",
-    monthly: { price: "$60", terms: "per year — $5/mo" },
-    tagline: "The same Pro plan, billed once a year.",
-    bullets: [
-      "Everything in Pro",
-      "One payment of $60 a year instead of $7 a month",
-      "29% less than paying monthly",
-      "Compare, report and export across every draft",
-    ],
-    cta: "Start Pro annual — $60/year",
     checkout: true,
   },
 ];
@@ -186,10 +172,10 @@ export function PricingPage({ content }: NativeRouteProps) {
                       href={`/api/pay/checkout?plan=${t.id}`}
                       data-shipsite-checkout
                       data-product={t.id}
-                      data-cta-monthly={t.id === "pro" ? "Start Pro — $7/month" : t.cta}
-                      data-cta-annual={t.cta}
-                      data-href-monthly={t.id === "pro" ? "/api/pay/checkout?plan=pro" : `/api/pay/checkout?plan=${t.id}`}
-                      data-href-annual={`/api/pay/checkout?plan=${t.id === "pro" ? "pro-annual" : t.id}`}
+                      data-cta-monthly="Get Pro — $7/month"
+                      data-cta-annual="Get Pro annual — $60/year"
+                      data-href-monthly="/api/pay/checkout?plan=pro"
+                      data-href-annual="/api/pay/checkout?plan=pro-annual"
                       rel="nofollow"
                     >
                       {t.cta}
@@ -200,7 +186,9 @@ export function PricingPage({ content }: NativeRouteProps) {
                     </a>
                   )}
                   {t.checkout && t.id === "pro" ? (
-                    <p className="sc-tier-note">{ENTRY.terms}</p>
+                    <p className="sc-tier-note">
+                      {ENTRY.terms} Prefer yearly? Switch the billing toggle above for Pro annual at $60/year ($5/mo).
+                    </p>
                   ) : null}
                 </article>
               ))}

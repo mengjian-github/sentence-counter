@@ -303,7 +303,29 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
 
       <p className="status-line" role="status">
         {allowance.checking ? "Checking your plan…" : allowance.notice ? (
-          <>{allowance.notice} <a href="/pricing/">View plans</a> · <a href="/">Free counter</a></>
+          <>
+            {allowance.notice} <a href="/pricing/">View plans</a> · <a href="/">Free counter</a>
+            <PaywallProvider
+              rootId="cd-limit-offer"
+              moment="limit"
+              limitLabel="documents per comparison"
+              limit={{ free: 1, paid: 5, unit: "documents" }}
+              workaround="Count one document at a time for free."
+              title="Compare up to five documents at once"
+              bullets={[
+                "Up to five documents in one side-by-side table",
+                "CSV export of the whole comparison",
+                "100 comparisons a month, still running in your browser",
+              ]}
+              offer={{
+                id: "pro",
+                tierId: "pro",
+                button: "Get Pro — $7/month",
+                terms: "Cancel anytime from your account.",
+                href: "/api/pay/checkout?plan=pro",
+              }}
+            />
+          </>
         ) : error ??
           (result
             ? "Differences are highlighted; the wider number in each row leads."
@@ -412,9 +434,9 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
               offer ?? {
                 id: "pro",
                 tierId: "pro",
-                button: "Upgrade to Pro",
-                terms: "$7/month · cancel anytime",
-                href: "/pricing/",
+                button: "Get Pro — $7/month",
+                terms: "Cancel anytime from your account.",
+                href: "/api/pay/checkout?plan=pro",
               }
             }
           />

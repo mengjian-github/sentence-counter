@@ -182,7 +182,7 @@ export function publicHostRedirect(request, env) {
 // different version for a replay, or cache the HTML of a missing asset.
 async function retainedStyle(request, response, env, ctx) {
   const url = new URL(request.url);
-  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+  if (request.method !== "GET" || url.search ||
       request.headers.has("Authorization") || request.headers.has("Range") ||
       !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
   try {

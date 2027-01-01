@@ -7,7 +7,13 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import { preload } from "react-dom";
 import AnalyticsTags from "../components/AnalyticsTags";
+
+// Start both self-hosted web fonts with the document so the first paint already
+// uses the site's typefaces — no late swap, no reflow of headings and buttons.
+preload("/fonts/public-sans-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+preload("/fonts/newsreader-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
 export const metadata = {
   title: "Shipsite Generated Site",

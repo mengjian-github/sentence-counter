@@ -45,11 +45,11 @@ export type PaywallOffer = {
   id: string;
   /** The plan's tier id (data-product). */
   tierId: string;
-  /** The button's words with today's price: "Get Studio — $2 first month". */
+  /** The button's words with today's price: "Get Pro — $7/month". */
   button: string;
-  /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
+  /** The terms line under it: "Cancel anytime from your account."; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
+  /** Straight to the plan's checkout: "/api/pay/checkout?plan=pro". */
   href: string;
 };
 
