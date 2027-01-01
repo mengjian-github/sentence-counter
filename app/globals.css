@@ -678,3 +678,26 @@
   #sc-tool:not(:has(> .sc-result)) > .sc-tool-row { grid-column: 1; }
   #sc-tool:not(:has(> .sc-result)) > .sc-tool-actions { grid-column: 2; }
 }
+
+/* Document comparison shares the editor panel with the single-text tool. */
+#cd-tool .cd-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 20px;
+  min-inline-size: 0;
+}
+#cd-tool .cd-doc { display: grid; align-content: start; gap: 8px; min-inline-size: 0; }
+#cd-tool .cd-doc-head,
+#cd-tool .cd-add-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+#cd-tool .sc-tool-label { margin: 0; }
+#cd-tool .cd-doc-name { color: var(--text-muted); font-size: .9rem; overflow-wrap: anywhere; }
+#cd-tool .cd-remove { margin-inline-start: auto; }
+#cd-tool textarea { inline-size: 100%; min-inline-size: 0; }
+#cd-tool .sc-check { min-block-size: 44px; }
+#cd-tool .sc-threshold { flex-wrap: wrap; }
+/* Each document has its own visible file button. Keep the shared picker out of the tab order. */
+#cd-tool:has(.cd-doc .sc-tool-row > button.ss-secondary) > input[type="file"].sc-visually-hidden { display: none; }
+@media (max-width: 640px) {
+  #cd-tool .cd-add-row > button { inline-size: 100%; }
+  #cd-tool .sc-tool-row > .ss-secondary { inline-size: auto; flex: 1 1 auto; }
+}

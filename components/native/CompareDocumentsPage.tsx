@@ -37,7 +37,7 @@ export function CompareDocumentsPage({ content }: NativeRouteProps) {
       </section>
 
       {content.faq?.length ? (
-        <section className="sc-section" id="faq">
+        <section className="sc-section" id="comparison-questions">
           <div className="sc-container">
             <h2 className="sc-h2">Questions</h2>
             <Faq items={content.faq} />

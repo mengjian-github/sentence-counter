@@ -1,4 +1,5 @@
 "use client";
+import { useToolAllowance } from "./useToolAllowance";
 
 import { useMemo, useRef, useState } from "react";
 import {
@@ -65,6 +66,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
     readability: true,
     long: false,
   });
+  const allowance = useToolAllowance();
   const [counted, setCounted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -90,6 +92,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
     const reader = new FileReader();
     reader.onload = () => {
       setDoc({ name: file.name, text: String(reader.result ?? "") });
+      allowance.changed();
       setCounted(false);
     };
     reader.onerror = () => setError("The file could not be read. Try again.");
@@ -107,12 +110,13 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
       return;
     }
     setError(null);
-    setCounted(true);
+    if (counted) return;
+    void allowance.check("report", 1, () => setCounted(true));
   }
 
   function download() {
-    if (!sectionsOut.length) return;
-    const text = sectionsOut.map((s) => `${s.title}\n${s.body}`).join("\n\n");
+    if (!shown.length) return;
+    const text = shown.map((s) => `${s.title}\n${s.body}`).join("\n\n");
     const blob = new Blob([text], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -123,9 +127,13 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
   }
 
   function downloadCsv() {
-    if (!sectionsOut.length) return;
-    const cell = (v: string) => `"${v.replace(/"/g, '""')}"`;
-    const rows = sectionsOut.map((s) => [s.title, s.body].map(cell).join(","));
+    if (!shown.length) return;
+    const cell = (value: string) => {
+      // Long sentences can begin with spreadsheet formula characters.
+      const text = /^[\t\r\n]|^\s*[=+@-]/u.test(value) ? "'" + value : value;
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+    const rows = shown.map((s) => [s.title, s.body].map(cell).join(","));
     const blob = new Blob([rows.join("\n")], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -178,6 +186,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
           onChange={(e) => {
             setError(null);
             setDoc({ ...doc, text: e.target.value });
+            allowance.changed();
             setCounted(false);
           }}
           placeholder="Paste or type the text the report should describe…"
@@ -202,6 +211,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
             className="ss-quiet"
             onClick={() => {
               setDoc({ name: "sample.txt", text: SAMPLE });
+              allowance.changed();
               setCounted(false);
               setError(null);
             }}
@@ -214,6 +224,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
             className="ss-quiet"
             onClick={() => {
               setDoc({ name: "report-input.txt", text: "" });
+              allowance.changed();
               setCounted(false);
               setError(null);
             }}
@@ -235,6 +246,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
                 onChange={(e) => {
                   setError(null);
                   setSections({ ...sections, [key]: e.target.checked });
+                  allowance.changed();
                   setCounted(false);
                 }}
               />
@@ -252,6 +264,8 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
           data-jtbd-action="build-report"
           className="ss-primary sc-run"
           aria-disabled={!ready}
+          disabled={allowance.checking}
+          aria-busy={allowance.checking}
           onClick={run}
         >
           {ready ? "Build the report" : "Add some text first"}
@@ -265,12 +279,14 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
       </div>
 
       <p className="status-line" role="status">
-        {error ??
+        {allowance.checking ? "Checking your plan…" : allowance.notice ? (
+          <>{allowance.notice} <a href="/pricing/">View plans</a> · <a href="/">Free counter</a></>
+        ) : error ??
           (shown.length
-            ? `Report ready · ${shown.length} section${shown.length === 1 ? "" : "s"}. Nothing is uploaded.`
+            ? `Report ready · ${shown.length} section${shown.length === 1 ? "" : "s"}. Your text stays in your browser.`
             : ready
               ? "Choose the sections you need, then build the report."
-              : "Your report will appear here. Nothing is uploaded.")}
+              : "Your report will appear here. Your text stays in your browser.")}
       </p>
 
       {shown.length ? (
@@ -295,7 +311,7 @@ export function CustomReportsTool({ offer = null }: { offer?: PaywallOffer | nul
             rootId="cr-offer"
             moment="export"
             limitLabel="custom reports per month"
-            limit={{ free: 1, paid: 100, unit: "reports" }}
+            limit={{ free: 0, paid: 100, unit: "reports" }}
             workaround="Use the free counter for the same figures without saving a report."
             title="Build 100 reports a month"
             bullets={[

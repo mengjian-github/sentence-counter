@@ -61,7 +61,8 @@ function sentenceAtThreshold(list: { words: number }[], threshold: number, from:
 
 /** CSV: four columns, header included — the sentence's own text is the last field. */
 function csvCell(value: string | number): string {
-  const text = String(value);
+  const raw = String(value);
+  const text = typeof value === "string" && /^[\t\r\n]|^\s*[=+@-]/u.test(raw) ? "'" + raw : raw;
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 

@@ -59,7 +59,7 @@
       "body": "First cut the side detail about writing in a hurry before the meeting: it delays Maya's discovery without changing the later action. Next, rebuild around two clear subjects. “Maya” now performs the reading and discovery in the first new sentence, and “She” performs the asking in the second. Finally, split at the point where recognition turns into a request.\n\nPaste this rewritten paragraph back into the counter:\n\nThe review team met on Monday to plan the spring newsletter. Maya read the first draft after it came back from the printers. She saw that the opening paragraph repeated points the group had already agreed to cut, and she asked the team for a cleaner beginning. Nobody answered at first, so she marked the paragraph in red and made a fresh pot of coffee. By noon, the team had a new opening.",
       "items": [
         {
-          "title": "Sentence 1: 11 words to 11 words",
+          "title": "Sentence 1 stays at 11 words",
           "body": "Unchanged text keeps its original count. This is a useful control: an unchanged sentence should not acquire a different count merely because surrounding sentences changed."
         },
         {

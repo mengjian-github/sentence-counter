@@ -159,6 +159,12 @@ export function splitSentences(text: string): Sentence[] {
         i = j + 1;
         continue;
       }
+      // A pause before a lowercase continuation stays within the same line.
+      if (k === j + 1 && (src.slice(i, k) === "..." || src.slice(i, k) === "\u2026")
+        && /^[ \t]+[a-z]/.test(src.slice(k))) {
+        i = k;
+        continue;
+      }
       push(k);
       i = k;
       while (i < src.length && /\s/.test(src[i])) i++;

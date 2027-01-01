@@ -1,4 +1,5 @@
 "use client";
+import { useToolAllowance } from "./useToolAllowance";
 
 import { useMemo, useRef, useState } from "react";
 import {
@@ -67,6 +68,7 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
     { name: "draft-one.txt", text: "" },
     { name: "draft-two.txt", text: "" },
   ]);
+  const allowance = useToolAllowance();
   const [counted, setCounted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showLong, setShowLong] = useState(true);
@@ -85,6 +87,7 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
   function setText(i: number, text: string) {
     setError(null);
     setDocs((prev) => prev.map((d, j) => (j === i ? { ...d, text } : d)));
+    allowance.changed();
     setCounted(false);
   }
 
@@ -98,6 +101,7 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
     const reader = new FileReader();
     reader.onload = () => {
       setDocs((prev) => prev.map((d, j) => (j === i ? { ...d, name: file.name, text: String(reader.result ?? "") } : d)));
+      allowance.changed();
       setCounted(false);
     };
     reader.onerror = () => setError("The file could not be read. Try again.");
@@ -107,11 +111,13 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
   function addDoc() {
     if (docs.length >= 5) return;
     setDocs((prev) => [...prev, { name: `draft-${prev.length + 1}.txt`, text: "" }]);
+    allowance.changed();
     setCounted(false);
   }
 
   function removeDoc(i: number) {
     setDocs((prev) => prev.filter((_, j) => j !== i));
+    allowance.changed();
     setCounted(false);
     setError(null);
   }
@@ -122,7 +128,8 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
       return;
     }
     setError(null);
-    setCounted(true);
+    if (counted) return;
+    void allowance.check("compare", filled, () => setCounted(true));
   }
 
   function exportCsv() {
@@ -283,9 +290,11 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
           data-jtbd-action="compare-documents"
           className="ss-primary sc-run"
           aria-disabled={!ready}
+          disabled={allowance.checking}
+          aria-busy={allowance.checking}
           onClick={run}
         >
-          {ready ? `Compare ${filled} document${filled === 1 ? "" : "s"}` : "Add text to both documents"}
+          {ready ? `Compare ${filled} document${filled === 1 ? "" : "s"}` : "Add text to a document"}
         </button>
         <button type="button" className="ss-secondary" onClick={exportCsv} disabled={!result}>
           Export CSV
@@ -293,12 +302,14 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
       </div>
 
       <p className="status-line" role="status">
-        {error ??
+        {allowance.checking ? "Checking your plan…" : allowance.notice ? (
+          <>{allowance.notice} <a href="/pricing/">View plans</a> · <a href="/">Free counter</a></>
+        ) : error ??
           (result
             ? "Differences are highlighted; the wider number in each row leads."
             : ready
-              ? "Ready. Nothing is uploaded."
-              : "Your comparison will appear here. Nothing is uploaded.")}
+              ? "Ready. Your text stays in your browser."
+              : "Your comparison will appear here. Your text stays in your browser.")}
       </p>
 
       {result ? (
@@ -390,7 +401,7 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
             moment="result"
             limitLabel="documents per comparison"
             limit={{ free: 1, paid: 5, unit: "documents" }}
-            workaround="Compare two documents at a time on the free plan."
+            workaround="Count one document at a time for free."
             title="Compare up to five documents at once"
             bullets={[
               "Up to five documents in one side-by-side table",

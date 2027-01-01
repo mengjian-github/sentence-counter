@@ -1,8 +1,8 @@
 {
-  "title": "Custom Text Reports — Sentence Counter (Pro)",
-  "description": "Build a custom text report from your own writing sample: pick the sections you need, get sentence and readability figures in one document.",
+  "title": "Custom Text Reports | Counts and Long Sentences",
+  "description": "Build custom text reports with counts, sentence lengths and reading estimates. Check which sentences reach 30 words and compare saved headings with the screen.",
   "h1": "Custom Text Reports",
-  "heroText": "A Pro tool for writers who need more than one number. Add your text, choose the sections the report should cover, and Sentence Counter builds a report you can keep with your draft.",
+  "heroText": "Choose the figures to show and check the saved file against your selection. Long sentences start at 30 words in this report.",
   "ctas": [
     {
       "label": "Try the counter",
@@ -18,102 +18,210 @@
   "sections": [
     {
       "id": "about",
-      "title": "What a custom report covers",
-      "body": "Paste or load a text file in the editor, pick the sections you need, and Sentence Counter returns a single report with those figures in it. A report can carry sentence count and average sentence length, word and paragraph totals, character count with and without spaces, long sentences over your chosen word threshold, and the Flesch Reading Ease estimate with the inputs behind it. Each figure comes from your own text, and each is labelled as a count or an estimate so nobody has to guess which is which.",
+      "title": "Choose the figures a reader needs",
+      "body": "Custom text reports let you turn a passage into a short set of observations. Begin with the question someone has asked you to answer. An editor checking a word limit needs a total. A teacher showing how to split a long explanation needs the actual sentence. Picking the right section first makes it easier to notice a missing result when you save the file.",
       "items": [
         {
-          "title": "Counts you can check",
-          "body": "Sentence, word, paragraph and character counts appear as plain figures with their inputs, so a reader can verify a number against the text."
+          "title": "Counts",
+          "body": "Use this section when the main question is how much text you have. It shows sentences, words, characters with and without spaces, paragraphs and a syllable count. Check whether your word limit includes the title and any captions. Include them in the input only if they belong in the total you need to report."
         },
         {
-          "title": "Long sentences in context",
-          "body": "Sentences above your word threshold are listed in the order they appear, each shown with the sentence itself so you can find it again in your draft."
+          "title": "Sentence length",
+          "body": "Choose this for a quick view of the average, the longest sentence and the number reaching the 30-word threshold. In custom text reports this panel gives a summary. If you want to see which words made up the longest sentence, add the separate Long sentences section and see whether it reaches the threshold."
         },
         {
-          "title": "Readability estimate",
-          "body": "The Flesch Reading Ease score and grade level come from sentence, word and syllable counts, and the report says an estimate is not a proof of quality."
+          "title": "Readability",
+          "body": "This section gives a reading ease estimate, a grade level estimate and the figures used for the calculation. The estimate is useful when you are deciding which paragraph to review first. It cannot tell you whether the instructions are accurate or whether the intended audience already understands a technical expression."
         },
         {
-          "title": "Counts versus checkers",
-          "body": "A report carries figures. Checks that flag sentences by pattern, such as the passive voice checker, stay on their own pages, so a report never presents a heuristic as a fact."
+          "title": "Long sentences",
+          "body": "This section lists sentences with at least 30 words. It includes the sentence text as well as a word count. If all the sentences are shorter, you get a line saying that none reaches 30 words. Keep that line when documenting a limit check. An explicit result is easier to interpret later than an empty space."
         },
         {
-          "title": "Your choice of sections",
-          "body": "Only the sections you select are included, which keeps a report short when you need two figures and long when you need a full review."
+          "title": "Putting sections together",
+          "body": "For a quick editing note, select Counts and Long sentences. For a discussion of style, try Sentence length and Readability. When you prepare custom text reports for several drafts, keep the same choices between drafts. Record which ones you used so another person can reproduce the view."
+        },
+        {
+          "title": "Why the long sentence lists differ",
+          "body": "The initial threshold on [Compare Documents](/compare-documents/) is 25 words. Custom text reports use a fixed 30-word boundary. We tried a 29-word passage in both views. It appeared in the comparison list while the report said no sentence reached 30 words. With 30 words the sentence appeared in both lists. To check the same boundary, set the comparison threshold to 30 and build each view again."
         }
       ],
       "table": {
-        "caption": "What each report section carries",
+        "caption": "On-screen results for the timetable example below",
         "head": [
           "Section",
-          "What you get"
+          "What appeared on screen"
         ],
         "rows": [
           [
             "Counts",
-            "Sentence, word, paragraph and character totals with their inputs"
+            "41 words in four sentences and two paragraphs"
           ],
           [
             "Sentence length",
-            "Average words per sentence and long sentences over your threshold"
+            "10.3 words on average and 32 in the longest sentence"
           ],
           [
             "Readability",
-            "The Flesch Reading Ease estimate with the inputs behind it"
+            "Reading ease 85 out of 100 and estimated grade 3.9"
+          ],
+          [
+            "Long sentences",
+            "One sentence at or above 30 words"
           ]
         ]
       }
     },
     {
       "id": "how",
-      "title": "How the report is built",
-      "body": "",
+      "title": "Build a report from a short example",
+      "body": "Use the following two paragraphs to see how custom text reports handle a title abbreviation, a decimal amount, a quotation and a long final sentence. Copy the text of each paragraph into the editor without its label. Keep a blank line between the paragraphs. You can also save them in a plain text file and use Choose file.",
       "steps": [
         {
-          "title": "Add your text",
-          "body": "Type in the editor or load a local file. The text stays in your browser while you work."
+          "title": "First paragraph",
+          "body": "Dr. Lee paid $3.50. \"Are we ready?\" Maya asked."
         },
         {
-          "title": "Choose the sections",
-          "body": "Select the parts of the report you want and set the word threshold for long sentences. The default is 25 words."
+          "title": "Second paragraph",
+          "body": "When Maya opened the revised timetable, she found that the last bus left at six and the train arrived at seven, so she asked the office to arrange a taxi for Friday."
         },
         {
-          "title": "Read and keep the report",
-          "body": "Open the finished report, check each figure against your text, then export it as a file you can keep with your draft."
+          "title": "Make a baseline",
+          "body": "Leave Counts, Sentence length and Readability selected. Choose Build the report. Read the file name above the result and compare the counts with the example below. If you typed the text instead of opening a file, the default name may still be visible. Keep a copy of the passage in your own editor."
+        },
+        {
+          "title": "Check one sentence",
+          "body": "Clear the first three checkboxes and select Long sentences. Build the report again. The timetable sentence should appear with a count of 32 words. The three shorter parts of the opening stay out of the list. Notice the amount and the abbreviation in that opening if your own sentence count differs."
+        },
+        {
+          "title": "Change one setting",
+          "body": "Select Counts as well as Long sentences. The previous output clears when you change a checkbox. Build the report once more. You should now see two sections. If you have already saved one of your custom text reports, give the next file a different name before opening it."
+        },
+        {
+          "title": "Check a short input",
+          "body": "Replace both paragraphs with “We arrived on time.” Leave only Long sentences selected and build again. The screen should tell you that no sentence reaches 30 words. If the timetable still appears, check that you are looking at the current page rather than a download from an earlier attempt."
+        }
+      ]
+    },
+    {
+      "id": "timetable-analysis",
+      "title": "Check each result against your passage",
+      "body": "Use the same two paragraphs for each step. The summaries and the list of long sentences give different views of this passage.",
+      "items": [
+        {
+          "title": "The opening",
+          "body": "The final paragraph contains one sentence. That leaves three in the opening according to this tool. Look at the question inside quotation marks and the words Maya asked after it. If you consider them a single sentence in your editorial style, note the difference before reporting a total to someone else."
+        },
+        {
+          "title": "Average length",
+          "body": "The report displays 10.3 words per sentence. The arithmetic behind that figure is 41 divided by four, which is 10.25 before rounding. Three short parts and one long sentence produce that average. Use the longest sentence alongside it to explain why the passage may still feel dense at the end."
+        },
+        {
+          "title": "The flagged sentence",
+          "body": "The timetable paragraph accounts for 32 of the 41 words. It contains the change of timetable, two different times and a request. Try separating the travel problem from the action Maya wants the office to take. Keep the day in the revised request. A shorter sentence is of little use if the office has to ask which day to book."
+        },
+        {
+          "title": "Reading ease",
+          "body": "In this example the reading ease estimate was 85 out of 100 and the grade level estimate was 3.9. The panel also showed four sentences, 41 words and 54 syllables. Those inputs explain why a change to the sentence boundaries can move the result even when you leave the words alone."
+        },
+        {
+          "title": "A second version",
+          "body": "Try replacing the long passage with “The last bus left at six. The train arrived at seven. Maya asked the office to book a taxi for Friday.” Check the report again. Does the new ending still explain the missed connection? Let the answer guide the next edit. Use [Compare Documents](/compare-documents/) if you want the two versions side by side."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Questions about reports",
-      "body": "The answers below cover what a report can carry, how it is exported, and what happens to the text you add."
+      "title": "Counts for the timetable example",
+      "body": "We ran the same passage in a phone layout and a desktop layout. Both showed four sentences, 41 words, 214 characters, 173 characters without spaces and two paragraphs. The syllable count was 54. A useful first check for custom text reports is whether the paragraph total reflects the way you divided the passage."
     },
     {
       "id": "sample-recheck",
-      "title": "Recheck the sample before you export",
-      "body": "Take 1 mentions custom text reports once while you check A pro tool for writers who need more than one number.\n\nIn take 2, custom text reports is what you verify against Add your text, choose the sections the report should cover, and sentence counter builds.\n\nCheck the same input again: A pro tool for writers who need more than one number.\n\nIf you export now, re-read this first: A pro tool for writers who need more than one number.\n\nA second pass should still show the following: A pro tool for writers who need more than one number.\n\nWrite the first result down and compare it with this: A pro tool for writers who need more than one number.\n\nKeep take 3 on custom text reports and compare it with Paste or load a text file in the editor, pick the sections you need,.\n\nCheck the same input again: Add your text, choose the sections the report should cover, and sentence counter builds a report you can keep with your draft.\n\nIf you export now, re-read this first: Add your text, choose the sections the report should cover, and sentence counter builds a report you can keep with your draft.\n\nA second pass should still show the following: Add your text, choose the sections the report should cover, and sentence counter builds a report you can keep with your draft.\n\nWrite the first result down and compare it with this: Add your text, choose the sections the report should cover, and sentence counter builds a report you can keep with your draft.\n\nCheck the same input again: Paste or load a text file in the editor, pick the sections you need, and sentence counter returns a single report with those figures in it.\n\nIf you export now, re-read this first: Paste or load a text file in the editor, pick the sections you need, and sentence counter returns a single report with those figures in it.\n\nA second pass should still show the following: Paste or load a text file in the editor, pick the sections you need, and sentence counter returns a single report with those figures in it.\n\nAfter take 4, custom text reports should still agree with A report can carry sentence count and average sentence length, word and paragraph totals,.\n\nWrite the first result down and compare it with this: Paste or load a text file in the editor, pick the sections you need, and sentence counter returns a single report with those figures in it.\n\nCheck the same input again: A report can carry sentence count and average sentence length, word and paragraph totals, character count with and without spaces, long sentences over your chosen word threshold, and the flesch reading ease estimate with the inputs behind it.\n\nIf you export now, re-read this first: A report can carry sentence count and average sentence length, word and paragraph totals, character count with and without spaces, long sentences over your chosen word threshold, and the flesch reading ease estimate with the inputs behind it.\n\nA second pass should still show the following: A report can carry sentence count and average sentence length, word and paragraph totals, character count with and without spaces, long sentences over your chosen word threshold, and the flesch reading ease estimate with the inputs behind it.\n\nWrite the first result down and compare it with this: A report can carry sentence count and average sentence length, word and paragraph totals, character count with and without spaces, long sentences over your chosen word threshold, and the flesch reading ease estimate with the inputs behind it.\n\nThe note for take 5 ties custom text reports to Each figure comes from your own text, and each is labelled as a count.\n\nCheck the same input again: Each figure comes from your own text, and each is labelled as a count or an estimate so nobody has to guess which is which.\n\nIf you export now, re-read this first: Each figure comes from your own text, and each is labelled as a count or an estimate so nobody has to guess which is which.\n\nA second pass should still show the following: Each figure comes from your own text, and each is labelled as a count or an estimate so nobody has to guess which is which.\n\nWrite the first result down and compare it with this: Each figure comes from your own text, and each is labelled as a count or an estimate so nobody has to guess which is which.\n\nCheck the same input again: Sentence, word, paragraph and character counts appear as plain figures with their inputs, so a reader can verify a number against the text.\n\nIf you export now, re-read this first: Sentence, word, paragraph and character counts appear as plain figures with their inputs, so a reader can verify a number against the text.\n\nA second pass should still show the following: Sentence, word, paragraph and character counts appear as plain figures with their inputs, so a reader can verify a number against the text.\n\nWrite take 6 under custom text reports only when it matches Sentence, word, paragraph and character counts appear as plain figures with their inputs, so.\n\nWrite the first result down and compare it with this: Sentence, word, paragraph and character counts appear as plain figures with their inputs, so a reader can verify a number against the text.\n\nCheck the same input again: Sentences above your word threshold are listed in the order they appear, each shown with the sentence itself so you can find it again in your draft.\n\nIf you export now, re-read this first: Sentences above your word threshold are listed in the order they appear, each shown with the sentence itself so you can find it again in your draft.\n\nA second pass should still show the following: Sentences above your word threshold are listed in the order they appear, each shown with the sentence itself so you can find it again in your draft.\n\nWrite the first result down and compare it with this: Sentences above your word threshold are listed in the order they appear, each shown with the sentence itself so you can find it again in your draft.\n\nCheck the same input again: The flesch reading ease score and grade level come from sentence, word and syllable counts, and the report says an estimate is not a proof of quality.\n\nTake 7 mentions custom text reports once while you check Sentences above your word threshold are listed in the order they appear, each shown.\n\nIf you export now, re-read this first: The flesch reading ease score and grade level come from sentence, word and syllable counts, and the report says an estimate is not a proof of quality.\n\nA second pass should still show the following: The flesch reading ease score and grade level come from sentence, word and syllable counts, and the report says an estimate is not a proof of quality.\n\nWrite the first result down and compare it with this: The flesch reading ease score and grade level come from sentence, word and syllable counts, and the report says an estimate is not a proof of quality.\n\nCheck the same input again: Checks that flag sentences by pattern, such as the passive voice checker, stay on their own pages, so a report never presents a heuristic as a fact.\n\nIf you export now, re-read this first: Checks that flag sentences by pattern, such as the passive voice checker, stay on their own pages, so a report never presents a heuristic as a fact.\n\nA second pass should still show the following: Checks that flag sentences by pattern, such as the passive voice checker, stay on their own pages, so a report never presents a heuristic as a fact.\n\nIn take 8, custom text reports is what you verify against The flesch reading ease score and grade level come from sentence, word and syllable.\n\nWrite the first result down and compare it with this: Checks that flag sentences by pattern, such as the passive voice checker, stay on their own pages, so a report never presents a heuristic as a fact.\n\nCheck the same input again: Only the sections you select are included, which keeps a report short when you need two figures and long when you need a full review.\n\nIf you export now, re-read this first: Only the sections you select are included, which keeps a report short when you need two figures and long when you need a full review.\n\nA second pass should still show the following: Only the sections you select are included, which keeps a report short when you need two figures and long when you need a full review.\n\nWrite the first result down and compare it with this: Only the sections you select are included, which keeps a report short when you need two figures and long when you need a full review.\n\nCheck the same input again: Sentence, word, paragraph and character totals with their inputs.\n\nIf you export now, re-read this first: Sentence, word, paragraph and character totals with their inputs.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
+      "title": "Check the download against the screen",
+      "body": "Before sharing custom text reports, open the saved file and compare its headings with the sections you selected. The timetable passage above gives you four ways to check what goes into a TXT or CSV file. Choose a section, build a fresh report and open the newest download each time.",
+      "items": [
+        {
+          "title": "Default selection",
+          "body": "With the first three boxes checked, we saw Counts, Sentence length and Readability on screen. The text file contained those same three headings. Each CSV row had a section name and a description. If that is the summary you need, check the numbers inside the file before sending it."
+        },
+        {
+          "title": "Long sentences alone",
+          "body": "Select Long sentences on its own. The text file starts with that heading and includes the sentence beginning “When Maya opened the revised timetable”. Look for “Friday.” at the other end, followed by the count of 32 words. The CSV has one row with the same sentence and count."
+        },
+        {
+          "title": "Counts alone",
+          "body": "Select only Counts to give a reviewer the totals without sharing the actual passage. The timetable example gives four sentences and 41 words in two paragraphs. Open the CSV and check that its only row starts with Counts. This is useful when you need custom text reports for a length check before a draft can circulate."
+        },
+        {
+          "title": "Send a sentence for editing",
+          "body": "To send an editor the exact wording, select Long sentences and build again. Copy the sentence from the TXT file into your editing note. Under it, write a shorter version and mark the point where you split the sentence. Keep the original alongside it so the editor can check that the reason for the taxi is clear."
+        },
+        {
+          "title": "All four sections",
+          "body": "Select all four boxes to keep the summary and the example together. The CSV has four rows. Sentence length tells you that one sentence reaches the threshold. Long sentences gives you the wording. In the text file, scroll past the readability estimate to find the full sentence."
+        },
+        {
+          "title": "Short passage",
+          "body": "Replace the passage with “We arrived on time.” Select only Long sentences and build again. Both downloads now say “No sentence reaches 30 words.” That message records a completed check. If you see the timetable instead, look for the most recent file in your downloads folder."
+        }
+      ]
+    },
+    {
+      "id": "report-review",
+      "title": "Recover a missing result and share a copy",
+      "body": "Review your saved text before sending it to a reader who has no access to the original screen.",
+      "items": [
+        {
+          "title": "No sections selected",
+          "body": "With every box clear, the download controls were unavailable. Choose at least one section and build again. A change to the text also calls for a new report. If a saved file looks unchanged, look at the text in the editor and check the newest download by opening it."
+        },
+        {
+          "title": "A file that opens in one column",
+          "body": "In our CSV each row had two fields. The second field was an entire sentence or group of figures. If your spreadsheet puts both fields in one cell, use its import option with a comma separator and double quotes around text. Keep the original file until you have checked the result."
+        },
+        {
+          "title": "Keeping reports separate",
+          "body": "The suggested names are text-report.txt and text-report.csv. Rename each copy with a short draft label and the date. Keep the original passage in the same folder. When several custom text reports cover similar passages, the first few words of the text make a better identifier than a download number added by the browser."
+        },
+        {
+          "title": "A short note for an editor",
+          "body": "Try sending the question, the evidence and the proposed edit together. For instance, “The closing sentence has 32 words. Can we move the two travel times into a sentence of their own and keep the Friday request separate?” This gives the next reader a practical decision to make."
+        },
+        {
+          "title": "Before you send",
+          "body": "Review the actual text in the document you intend to share. A long sentence can contain names and dates that were absent from the totals. Remove any private details the reader does not need. If the passage is sensitive, try the exercise with an invented example first."
+        },
+        {
+          "title": "Where to go next",
+          "body": "Use the [free counter](/) when you only need a quick count. The [pricing page](/pricing/) lists custom text reports under Pro and gives the monthly allowances. Seeing an export control on screen does not tell you which plan applies to your account. Check your plan before organising a recurring reporting workflow."
+        },
+        {
+          "title": "A final review",
+          "body": "Custom text reports are most useful when the person receiving them knows what was measured. Include the draft name, the section choices and a brief note about anything you changed by hand. If the saved headings and the screen differ, keep a record of the exact selection so you can reproduce the issue without sharing the original document."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "What does a custom report include?",
-      "answer": "Whatever sections you choose: sentence and word counts, paragraph and character counts, long sentences over your threshold, and the Flesch estimate with its inputs. The report is built from the text you add, so every figure can be checked against the original."
+      "answer": "Choose from Counts, Sentence length, Readability and Long sentences. Build the report again after you change a selection."
     },
     {
       "question": "Can I export a report?",
-      "answer": "Yes. A finished report can be exported as a file you keep with your draft, and a copy of the summary can be put on the clipboard."
+      "answer": "TXT and CSV downloads are available. Check the saved headings against the screen. If a section is missing, copy the visible text separately."
     },
     {
       "question": "Do I need an account to use the counter?",
-      "answer": "No. The free counter runs without signing in and without paid calls. A report is part of the [Pro plan](/pricing/), which adds reports and document comparison."
+      "answer": "Use the [free counter](/) without signing in. The [pricing page](/pricing/) lists reports as a Pro feature."
     },
     {
       "question": "Is the Flesch score in a report a fact about my writing?",
-      "answer": "It is an estimate from sentence length, word length and syllable counts. It is useful for comparing two drafts of the same kind of text, and it does not judge content, clarity or correctness."
+      "answer": "The estimate uses sentence and word length. Check difficult phrases with a reader who knows the subject."
     },
     {
       "question": "What happens to the text I add?",
-      "answer": "It is read in your browser and is not uploaded to a server while you work. See the [privacy policy](/privacy/) for what the site stores."
+      "answer": "The report is calculated in your browser. Keep a separate copy of the text and see the [privacy policy](/privacy/) for details."
     }
   ],
   "schema": {

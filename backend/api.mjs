@@ -629,10 +629,8 @@ export async function handleApi(request, env) {
 
   if (path === "/api/auth/logout" && method === "POST") return handleLogout(request, env);
 
-  if (path === "/api/pay/plan") {
-    // Free tier is what every caller gets while the payment keys are absent.
-    return json({ plan: "free", limits: { documents_compared: 1 } });
-  }
+  if (path === "/api/pay/plan") return handleToolAllowance(request,env,false);
+  if (path === "/api/pay/use-tool") return handleToolAllowance(request,env,true);
 
   if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
 
@@ -702,4 +700,66 @@ export async function handleStripeEventDelivery(event, env) {
     throw error;
   }
   return json({ received: true });
+}
+
+// The editor stays local. Only an operation name and the number of input
+// documents reach this endpoint. An export of an existing result is free.
+async function toolPlan(request, env) {
+  const visitor = await sessionForRow(request, env);
+  if (!visitor) return { signedIn: false, plan: "free" };
+  const basic = { signedIn: true, plan: "free" };
+  if (!visitor.user_email || !visitor.user_sub) return basic;
+  const mode = paymentMode(env);
+  if (!mode) return basic;
+  const paid = await env.DB.prepare(
+    `SELECT COALESCE(NULLIF(o.tier,''),o.plan) AS plan FROM orders o
+     WHERE o.buyer_email = ? AND o.livemode = ? AND o.status IN ('paid','active')
+       AND COALESCE(NULLIF(o.tier,''),o.plan) IN ('pro','pro-annual')
+       AND NOT EXISTS (SELECT 1 FROM orders stop
+         WHERE stop.subscription_ref = o.subscription_ref AND stop.livemode = o.livemode
+           AND stop.status IN ('canceled','refunded') AND stop.updated_at_ms >= o.updated_at_ms)
+     ORDER BY o.updated_at_ms DESC LIMIT 1`
+  ).bind(visitor.user_email,mode === "live" ? 1 : 0).first();
+  return paid ? { signedIn: true, plan: paid.plan, subject: visitor.user_sub } : basic;
+}
+
+async function handleToolAllowance(request, env, use) {
+  const reply = (data,status = 200) => json(data,status,{"cache-control":"private, no-store"});
+  if (request.method !== (use ? "POST" : "GET")) return reply({error:"method"},405);
+  let action;
+  if (use) {
+    if (request.headers.get("Origin") !== new URL(request.url).origin ||
+        request.headers.get("Content-Type")?.split(";")[0] !== "application/json") {
+      return reply({error:"origin_or_type"},403);
+    }
+    const input = await request.json().catch(() => null);
+    action = input?.action;
+    if (Object.keys(input ?? {}).some(k => !["action","documents"].includes(k)) ||
+        !(action === "report" && input.documents === 1 ||
+          action === "compare" && Number.isInteger(input.documents) && input.documents >= 2 && input.documents <= 5)) {
+      return reply({error:"invalid_operation"},400);
+    }
+  }
+  try {
+    const {signedIn,plan,subject} = await toolPlan(request,env);
+    if (!use) return reply({signedIn,plan,limits:{
+      documents_compared:subject ? 5 : 1, comparisons_per_month:subject ? 100 : 0,
+      custom_reports_per_month:subject ? 100 : 0
+    }});
+    if (!subject) return reply({error:signedIn ? "pro_required" : "sign_in"},signedIn ? 403 : 401);
+    // Month is UTC. One row per account and operation, reset on the first use
+    // of the next month. Concurrent requests share the same atomic limit.
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS sentence_tool_usage (
+      subject TEXT NOT NULL, operation TEXT NOT NULL, month TEXT NOT NULL,
+      used INTEGER NOT NULL, PRIMARY KEY(subject,operation))`).run();
+    const row = await env.DB.prepare(`INSERT INTO sentence_tool_usage(subject,operation,month,used)
+      VALUES (?, ?, strftime('%Y-%m','now'), 1)
+      ON CONFLICT(subject,operation) DO UPDATE SET
+        used = CASE WHEN month = excluded.month THEN used+1 ELSE 1 END, month = excluded.month
+      WHERE month < excluded.month OR (month = excluded.month AND used < 100)
+      RETURNING used`).bind(subject,action).first();
+    return row ? reply({ok:true,remaining:100-row.used}) : reply({error:"monthly_limit"},429);
+  } catch {
+    return reply({error:"allowance_unavailable"},503);
+  }
 }

@@ -47,8 +47,8 @@
     {
       "path": "/compare-documents/",
       "contentKey": "compare-documents",
-      "title": "Compare Documents — Side-by-Side Text Statistics (Pro)",
-      "description": "Compare up to 5 documents side by side with Pro: sentences, words, characters, paragraphs, averages and reading-level estimates in one view. Part of the Pro plan.",
+      "title": "Compare Documents | Sentence and Word Counts by Draft",
+      "description": "Compare documents side by side. Check sentence lengths, character counts and reading ease with a 21-word delivery note and its 19-word revision.",
       "index": true,
       "canonical": "/compare-documents/",
       "navLabel": "Compare Documents",
@@ -75,8 +75,8 @@
     {
       "path": "/custom-reports/",
       "contentKey": "custom-reports",
-      "title": "Custom Text Reports — Sentence Counter (Pro)",
-      "description": "Build a custom text report from your own writing sample: pick the sections you need, get sentence and readability figures in one document.",
+      "title": "Custom Text Reports | Counts and Long Sentences",
+      "description": "Build custom text reports with counts, sentence lengths and reading estimates. Check which sentences reach 30 words and compare saved headings with the screen.",
       "index": true,
       "canonical": "/custom-reports/",
       "navLabel": "Custom Reports",
@@ -98,7 +98,7 @@
       ],
       "copyContractRef": "copy:a7c882c1441a15a42254ea815727bf0dc772705a58e931ba9bfd759ffafab372",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-30"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -286,7 +286,7 @@
       "description": "How to shorten a sentence in three moves — cut redundant words, split it, rebuild the subject and verb — then verify the new word counts per sentence.",
       "index": true,
       "navLabel": "Shorten sentences",
-      "lastModified": "2026-12-24",
+      "lastModified": "2026-12-31",
       "canonical": "/how-to-shorten-sentences/"
     },
     {
