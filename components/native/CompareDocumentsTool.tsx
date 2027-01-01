@@ -134,7 +134,10 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
 
   function exportCsv() {
     if (!result) return;
-    const cell = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const cell = (v: string) => {
+      const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
     const metrics: [string, (d: Doc) => string | number][] = [
       ["Sentences", (d) => d.sentences.length],
       ["Words", (d) => d.words],
@@ -256,6 +259,9 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
         ) : (
           <span className="status-line">Five documents is the Pro limit.</span>
         )}
+      </div>
+
+      <div className="cd-add-row cd-options">
         <label className="sc-check">
           <input
             type="checkbox"
@@ -264,7 +270,10 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
           />
           Long sentences
         </label>
-        {showLong ? (
+      </div>
+
+      {showLong ? (
+        <div className="cd-add-row cd-options">
           <label className="sc-threshold">
             Threshold
             <input
@@ -279,8 +288,8 @@ export function CompareDocumentsTool({ offer = null }: { offer?: PaywallOffer | 
             />
             words
           </label>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       <div className="sc-tool-actions">
         <button

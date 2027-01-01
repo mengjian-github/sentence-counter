@@ -9,7 +9,6 @@ import {
 } from "react";
 import {
   report,
-  longSentenceRanges,
   longSentences,
   type TextReport,
   type Sentence,
@@ -71,13 +70,15 @@ function csvCell(value: string | number): string {
 function SourceView({
   ref,
   text,
-  ranges,
+  list,
+  threshold,
   current,
   onPick,
 }: {
   ref: React.Ref<HTMLDivElement>;
   text: string;
-  ranges: Array<[number, number]>;
+  list: Array<{ index: number; start: number; end: number; words: number }>;
+  threshold: number;
   current: number;
   onPick: (start: number) => void;
 }) {
@@ -85,46 +86,51 @@ function SourceView({
   let at = 0;
   let key = 0;
 
-  const push = (slice: string, className?: string) => {
+  const pushPlain = (slice: string) => {
     if (!slice) return;
-    nodes.push(
-      className ? (
-        <span key={`t${key++}`} className={className}>
-          {slice}
-        </span>
-      ) : (
-        <span key={`t${key++}`}>{slice}</span>
-      ),
-    );
+    nodes.push(<span key={`t${key++}`}>{slice}</span>);
   };
 
-  for (const [start, end] of ranges) {
-    if (start > at) push(text.slice(at, start));
-    if (end <= at) continue;
-    const sliceStart = Math.max(start, at);
-    push(text.slice(sliceStart, end), "sc-source-flag");
-    at = Math.max(at, end);
+  // Every sentence is its own control, carrying its exact start offset in the
+  // text: a click (or Enter/Space) selects that occurrence, never a first match.
+  for (const sentence of list) {
+    if (sentence.start > at) pushPlain(text.slice(at, sentence.start));
+    if (sentence.end <= at) continue;
+    const start = Math.max(sentence.start, at);
+    const slice = text.slice(start, sentence.end);
+    if (!slice) continue;
+    const long = sentence.words >= threshold;
+    nodes.push(
+      <span
+        key={`s${key++}`}
+        className={long ? "sc-source-mark" : "sc-source-sentence"}
+        data-sentence-start={sentence.start}
+        data-current={sentence.index === current ? "true" : undefined}
+        role="button"
+        tabIndex={0}
+        onPointerDown={(event) => {
+          event.preventDefault();
+          onPick(sentence.start);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onPick(sentence.start);
+          }
+        }}
+      >
+        {slice}
+      </span>,
+    );
+    at = Math.max(at, sentence.end);
   }
-  if (at < text.length) push(text.slice(at));
-
-  // The bar's current sentence: the exact occurrence, by offset, never by matching words.
-  if (current >= 0 && at <= text.length) {
-    const i = current;
-    const s = text.slice(0, text.length).length; // placeholder, replaced below
-    void s;
-    void i;
-  }
+  if (at < text.length) pushPlain(text.slice(at));
 
   return (
     <div
       ref={ref}
       className="sc-source"
       data-test="source-view"
-      onPointerDown={(event) => {
-        const target = (event.target as HTMLElement | null)?.closest?.("[data-sentence-start]");
-        const start = Number((target as HTMLElement | null)?.dataset?.sentenceStart);
-        if (Number.isFinite(start)) onPick(start);
-      }}
       style={{ whiteSpace: "pre-wrap" }}
     >
       {nodes}
@@ -155,13 +161,6 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
   const maxWords = useMemo(
     () => sentences.list.reduce((max, s) => Math.max(max, s.words), 0),
     [sentences.list],
-  );
-
-  // The long-sentence marks: every sentence meeting the current threshold,
-  // by its own offset in the text the visitor is reading.
-  const ranges = useMemo(
-    () => (counted ? longSentenceRanges(countedText, threshold) : []),
-    [counted, countedText, threshold],
   );
 
   const flagged = useMemo(
@@ -408,7 +407,8 @@ export function SentenceCounterTool({ companion }: { companion?: string } = {}) 
             <SourceView
               ref={sourceRef}
               text={text}
-              ranges={ranges}
+              list={sentences.list}
+              threshold={threshold}
               current={current}
               onPick={pickByOffset}
             />

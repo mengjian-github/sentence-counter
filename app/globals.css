@@ -553,6 +553,9 @@
 }
 .sc-source-mark[data-current="true"] { outline: 2px solid var(--accent-deep); outline-offset: 1px; }
 .sc-source-mark:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 1px; }
+.sc-source-sentence { border-radius: 4px; cursor: pointer; }
+.sc-source-sentence[data-current="true"] { outline: 2px solid var(--accent-deep); outline-offset: 1px; }
+.sc-source-sentence:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 1px; }
 
 /* The tool's two action groups sit on one left axis; on phones every action
    fills the row so it is easy to tap. */
