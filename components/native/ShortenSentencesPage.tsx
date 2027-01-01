@@ -48,7 +48,8 @@ export function ShortenSentencesPage({ content }: NativeRouteProps) {
             <p>
               Editing several drafts of the same paragraph?{" "}
               <a href="/compare-documents/">Compare Documents</a> puts their counts side by side so you can see which
-              version reads lightest.
+              version reads lightest. Need to send the before and after to someone? Build a custom text report from the same
+              counts: <a href="/custom-reports/">custom text report</a>.
             </p>
           </div>
         </div>

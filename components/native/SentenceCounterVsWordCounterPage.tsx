@@ -49,7 +49,8 @@ export function SentenceCounterVsWordCounterPage({ content }: NativeRouteProps) 
               Want both numbers on one screen? The counter on the <a href="/">home page</a> reports a total word count and a
               numbered sentence list for the same draft. Compare two versions side by side in{" "}
               <a href="/compare-documents/">Compare Documents</a>, or follow{" "}
-              <a href="/how-to-shorten-sentences/">how to shorten a sentence</a> once you know which sentences to cut.
+              <a href="/how-to-shorten-sentences/">how to shorten a sentence</a> once you know which sentences to cut, or
+              turn one draft's counts into a <a href="/custom-reports/">custom text report</a>.
             </p>
           </div>
         </div>
