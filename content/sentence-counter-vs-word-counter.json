@@ -72,11 +72,11 @@
     {
       "id": "sentence-count-question",
       "title": "When a sentence count is the right tool",
-      "body": "A sentence counter is the right tool whenever the constraint is how the text reads. It reports how many sentences there are, how long each one is, and which ones stand out, so the answer points at a specific place in the draft. These are the jobs where structure is the question:",
+      "body": "A sentence counter is the right tool whenever the constraint is how the text reads. It reports how many sentences there are, how long each one is, and which ones stand out, so the answer points at a specific place in the draft. The free [sentence counter](/) on this site numbers every sentence with a length bar, so the dense spot is visible at a glance. These are the jobs where structure is the question:",
       "items": [
         {
           "title": "Finding the sentence doing too much",
-          "body": "A draft usually has one sentence carrying several ideas. A total word count hides it inside the sum; a per-sentence count puts it at the top of the list, ready to split."
+          "body": "A draft usually has one sentence carrying several ideas. A total word count hides it inside the sum; a per-sentence count puts it at the top of the list, ready to split. To find every candidate in one pass, the [long sentence finder](/long-sentence-finder/) lists each sentence over 25 words sorted by length."
         },
         {
           "title": "Checking rhythm, not just length",
